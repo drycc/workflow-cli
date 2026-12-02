@@ -1,6 +1,7 @@
 package commands
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"net/url"
@@ -165,8 +166,16 @@ const (
 
 func (d *DryccCmd) doToken(c *drycc.Client, key, alias string) (*api.AuthTokenResponse, error) {
 	deadline := time.Now().Add(d.tokenTimeout())
+	timeoutErr := errors.New("browser login timed out waiting for authorization")
 	for {
-		token, err := auth.Token(c, key, alias)
+		remaining := time.Until(deadline)
+		if remaining <= 0 {
+			return nil, timeoutErr
+		}
+		token, err := requestTokenWithTimeout(c, key, alias, remaining)
+		if errors.Is(err, context.DeadlineExceeded) {
+			return nil, timeoutErr
+		}
 		if err == nil || drycc.IsErrAPIMismatch(err) {
 			if err != nil {
 				d.checkAPICompatibility(c, err)
@@ -181,11 +190,30 @@ func (d *DryccCmd) doToken(c *drycc.Client, key, alias string) (*api.AuthTokenRe
 		if !errors.As(err, &notFound) {
 			return nil, fmt.Errorf("browser login failed: %w", err)
 		}
-		if !time.Now().Before(deadline) {
-			return nil, errors.New("browser login timed out waiting for authorization")
+		remaining = time.Until(deadline)
+		if remaining <= 0 {
+			return nil, timeoutErr
 		}
-		time.Sleep(d.tokenInterval())
+		sleep := d.tokenInterval()
+		if sleep > remaining {
+			sleep = remaining
+		}
+		time.Sleep(sleep)
+		if !time.Now().Before(deadline) {
+			return nil, timeoutErr
+		}
 	}
+}
+
+func requestTokenWithTimeout(c *drycc.Client, key, alias string, remaining time.Duration) (api.AuthTokenResponse, error) {
+	previousTimeout := c.HTTPClient.Timeout
+	if previousTimeout <= 0 || remaining < previousTimeout {
+		c.HTTPClient.Timeout = remaining
+	}
+	defer func() {
+		c.HTTPClient.Timeout = previousTimeout
+	}()
+	return auth.Token(c, key, alias)
 }
 
 func (d *DryccCmd) tokenInterval() time.Duration {

@@ -12,6 +12,7 @@ import (
 	"time"
 
 	drycc "github.com/drycc/controller-sdk-go"
+	"github.com/drycc/controller-sdk-go/api"
 	"github.com/drycc/workflow-cli/pkg/testutil"
 	"github.com/stretchr/testify/assert"
 )
@@ -346,5 +347,70 @@ func TestDoTokenReturnsExplicitTimeout(t *testing.T) {
 
 	assert.ErrorContains(t, err, "browser login timed out")
 	assert.Nil(t, token)
-	assert.Equal(t, int32(1), calls.Load())
+	assert.Equal(t, int32(0), calls.Load(), "an expired deadline must not start a request")
+}
+
+func TestDoTokenDoesNotRequestAfterPollingDeadline(t *testing.T) {
+	t.Parallel()
+
+	var calls atomic.Int32
+	client := newTokenClient(t, func(w http.ResponseWriter, _ *http.Request) {
+		testutil.SetHeaders(w)
+		if calls.Add(1) == 1 {
+			w.WriteHeader(http.StatusNotFound)
+			return
+		}
+		fmt.Fprint(w, `{"username":"test-user","token":"valid-token"}`)
+	})
+	cmdr := DryccCmd{tokenPollInterval: 100 * time.Millisecond, tokenPollTimeout: 20 * time.Millisecond}
+
+	token, err := cmdr.doToken(client, keyFixture, "extra")
+
+	assert.ErrorContains(t, err, "browser login timed out")
+	assert.Nil(t, token)
+	assert.Equal(t, int32(1), calls.Load(), "no request may start after the overall deadline")
+}
+
+func TestDoTokenBlockedTransportHonorsOverallDeadline(t *testing.T) {
+	t.Parallel()
+
+	client, err := drycc.New(false, "http://controller.invalid", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	const originalTimeout = 2 * time.Second
+	client.HTTPClient.Timeout = originalTimeout
+	release := make(chan struct{})
+	var calls atomic.Int32
+	client.HTTPClient.Transport = roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		calls.Add(1)
+		select {
+		case <-r.Context().Done():
+			return nil, r.Context().Err()
+		case <-release:
+			return nil, errors.New("transport released by test watchdog")
+		}
+	})
+	cmdr := DryccCmd{tokenPollInterval: time.Millisecond, tokenPollTimeout: 20 * time.Millisecond}
+	type result struct {
+		token *api.AuthTokenResponse
+		err   error
+	}
+	results := make(chan result, 1)
+	go func() {
+		token, err := cmdr.doToken(client, keyFixture, "extra")
+		results <- result{token: token, err: err}
+	}()
+
+	select {
+	case outcome := <-results:
+		assert.ErrorContains(t, outcome.err, "browser login timed out")
+		assert.Nil(t, outcome.token)
+		assert.Equal(t, int32(1), calls.Load())
+		assert.Equal(t, originalTimeout, client.HTTPClient.Timeout, "the caller's HTTP timeout must be restored")
+	case <-time.After(500 * time.Millisecond):
+		close(release)
+		outcome := <-results
+		t.Fatalf("blocked transport outlived the overall deadline; released by test watchdog (last error: %v)", outcome.err)
+	}
 }
