@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strconv"
 
 	drycc "github.com/drycc/controller-sdk-go"
 	"github.com/drycc/workflow-cli/version"
@@ -32,10 +33,17 @@ type Settings struct {
 	Limit     int
 	Client    *drycc.Client
 	Workspace string
+	readOnly  bool
 }
 
-// Load loads a new client from a settings file.
+// Load loads a new client from environment variables or a settings file.
 func Load(cf string) (*Settings, error) {
+	token, tokenSet := os.LookupEnv("DRYCC_TOKEN")
+	endpoint, endpointSet := os.LookupEnv("DRYCC_ENDPOINT")
+	if tokenSet || endpointSet {
+		return loadEnvironment(token, endpoint)
+	}
+
 	filename := locateSettingsFile(cf)
 
 	if _, err := os.Stat(filename); err != nil {
@@ -80,8 +88,50 @@ Are you logged in? Use 'drycc login' or 'drycc register' to get started`, filena
 	return &settings, nil
 }
 
+func loadEnvironment(token, endpoint string) (*Settings, error) {
+	if token == "" || endpoint == "" {
+		return nil, fmt.Errorf("DRYCC_TOKEN and DRYCC_ENDPOINT must both be set and non-empty")
+	}
+
+	verifySSL := true
+	if value, ok := os.LookupEnv("DRYCC_SSL_VERIFY"); ok {
+		parsed, err := strconv.ParseBool(value)
+		if err != nil {
+			return nil, fmt.Errorf("invalid DRYCC_SSL_VERIFY value %q: %w", value, err)
+		}
+		verifySSL = parsed
+	}
+
+	limit := DefaultResponseLimit
+	if value, ok := os.LookupEnv("DRYCC_RESPONSE_LIMIT"); ok {
+		parsed, err := strconv.Atoi(value)
+		if err != nil {
+			return nil, fmt.Errorf("invalid DRYCC_RESPONSE_LIMIT value %q: %w", value, err)
+		}
+		limit = parsed
+	}
+
+	client, err := drycc.New(verifySSL, endpoint, token)
+	if err != nil {
+		return nil, err
+	}
+	client.UserAgent = UserAgent
+
+	return &Settings{
+		Username:  os.Getenv("DRYCC_USER"),
+		Limit:     limit,
+		Client:    client,
+		Workspace: os.Getenv("DRYCC_WORKSPACE"),
+		readOnly:  true,
+	}, nil
+}
+
 // Save settings to a file
 func (s *Settings) Save(cf string) (string, error) {
+	if s.readOnly {
+		return "", fmt.Errorf("environment settings are read-only; set DRYCC_WORKSPACE to change the workspace")
+	}
+
 	settings := settingsFile{
 		Username: s.Username, VerifySSL: s.Client.VerifySSL,
 		Controller: s.Client.ControllerURL.String(), Token: s.Client.Token, Limit: s.Limit,
