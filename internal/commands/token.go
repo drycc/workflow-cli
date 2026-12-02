@@ -46,7 +46,7 @@ func (d *DryccCmd) TokensList(results int) error {
 }
 
 // TokensAdd creates a new authentication token.
-func (d *DryccCmd) TokensAdd(c *drycc.Client, username, password, alias, confirm string, render bool) (*api.AuthTokenResponse, error) {
+func (d *DryccCmd) TokensAdd(c *drycc.Client, alias, confirm string, render bool) (*api.AuthTokenResponse, error) {
 	if c == nil {
 		s, err := settings.Load(d.ConfigFile)
 		if err != nil {
@@ -66,39 +66,43 @@ func (d *DryccCmd) TokensAdd(c *drycc.Client, username, password, alias, confirm
 	}
 
 	if confirm != "yes" {
-		return nil, fmt.Errorf("cancel the creation of %s's token, aborting", username)
+		return nil, fmt.Errorf("cancel the creation of %s's token, aborting", alias)
 	}
 
-	key, err := auth.Login(c, username, password)
-	if d.checkAPICompatibility(c, err) != nil {
+	location, err := auth.Login(c)
+	if err != nil && d.checkAPICompatibility(c, err) != nil {
 		return nil, err
 	}
+	if location == "" {
+		return nil, errors.New("browser login response missing Location")
+	}
+	u, err := url.Parse(location)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("invalid browser login Location %q: %w", location, err)
 	}
-	if username == "" || password == "" {
-		fmt.Printf("Opening browser to %s\n", key)
-		d.Print("Waiting for login... ")
-		err = d.openBrower(key)
-		if err != nil {
-			d.Print("Cannot open browser, please visit the website in yourself")
-		}
-		u, err := url.Parse(key)
-		if err != nil {
-			return nil, err
-		}
-		key = u.Query()["key"][0]
+	key := u.Query().Get("key")
+	if key == "" {
+		return nil, errors.New("browser login Location missing key")
+	}
+
+	d.Printf("Opening browser to %s\n", location)
+	d.Print("Waiting for login... ")
+	if err = d.openBrower(location); err != nil {
+		d.Print("Cannot open browser, please visit the website in yourself")
 	}
 	quit := progress(d.WOut)
 	token, err := d.doToken(c, key, alias)
 	quit <- true
 	<-quit
+	if err != nil {
+		return nil, err
+	}
 	if render {
 		table := d.getDefaultFormatTable([]string{"USERNAME", "TOKEN"})
 		table.Append([]string{token.Username, token.Token})
 		table.Render()
 	}
-	return token, err
+	return token, nil
 }
 
 // TokensRemove deletes an authentication token.
@@ -132,6 +136,10 @@ func (d *DryccCmd) TokensRemove(id, confirm string) error {
 }
 
 func (d *DryccCmd) openBrower(URL string) error {
+	if d.browserOpener != nil {
+		return d.browserOpener(URL)
+	}
+
 	commands := map[string]string{
 		"windows": "start",
 		"darwin":  "open",
@@ -150,17 +158,46 @@ func (d *DryccCmd) openBrower(URL string) error {
 	return nil
 }
 
+const (
+	defaultTokenPollInterval = 5 * time.Second
+	defaultTokenPollTimeout  = 10 * time.Minute
+)
+
 func (d *DryccCmd) doToken(c *drycc.Client, key, alias string) (*api.AuthTokenResponse, error) {
-	var token api.AuthTokenResponse
-	for i := 0; i <= 120; i++ {
-		token, _ = auth.Token(c, key, alias)
-		time.Sleep(time.Duration(5) * time.Second)
-		if token.Token != "" && token.Username != "" {
-			break
+	deadline := time.Now().Add(d.tokenTimeout())
+	for {
+		token, err := auth.Token(c, key, alias)
+		if err == nil || drycc.IsErrAPIMismatch(err) {
+			if err != nil {
+				d.checkAPICompatibility(c, err)
+			}
+			if token.Token == "" || token.Token == "fail" {
+				return nil, errors.New("browser login returned an invalid token")
+			}
+			return &token, nil
 		}
+
+		var notFound drycc.ErrNotFound
+		if !errors.As(err, &notFound) {
+			return nil, fmt.Errorf("browser login failed: %w", err)
+		}
+		if !time.Now().Before(deadline) {
+			return nil, errors.New("browser login timed out waiting for authorization")
+		}
+		time.Sleep(d.tokenInterval())
 	}
-	if token.Token == "" || token.Token == "fail" {
-		return nil, errors.New("logged fail")
+}
+
+func (d *DryccCmd) tokenInterval() time.Duration {
+	if d.tokenPollInterval > 0 {
+		return d.tokenPollInterval
 	}
-	return &token, nil
+	return defaultTokenPollInterval
+}
+
+func (d *DryccCmd) tokenTimeout() time.Duration {
+	if d.tokenPollTimeout > 0 {
+		return d.tokenPollTimeout
+	}
+	return defaultTokenPollTimeout
 }

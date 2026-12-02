@@ -42,15 +42,10 @@ func tokensListCommand(cmdr *commands.DryccCmd) *cobra.Command {
 }
 
 func tokensAddCommand(cmdr *commands.DryccCmd) *cobra.Command {
-	var flags struct {
-		username string
-		password string
-	}
-
 	cmd := &cobra.Command{
 		Use: "add <alias>",
 		Example: template.CustomExample(
-			"drycc tokens add mytoken -u uname -p passwd",
+			"drycc tokens add mytoken",
 			map[string]string{
 				"<alias>": i18n.T("Provide a alias for controller authentication token"),
 			},
@@ -59,17 +54,9 @@ func tokensAddCommand(cmdr *commands.DryccCmd) *cobra.Command {
 		Args:  cobra.ExactArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
 			alias := args[0]
-			_, err := cmdr.TokensAdd(nil, flags.username, flags.password, alias, "", true)
+			_, err := cmdr.TokensAdd(nil, alias, "", true)
 			return err
 		},
-	}
-
-	cmd.Flags().StringVarP(&flags.username, "username", "u", "", i18n.T("Provide a username for the account"))
-	cmd.Flags().StringVarP(&flags.password, "password", "p", "", i18n.T("Provide a password for the account"))
-
-	mustFlags := []string{"username", "password"}
-	for _, mustFlag := range mustFlags {
-		cmd.MarkFlagRequired(mustFlag)
 	}
 
 	return cmd

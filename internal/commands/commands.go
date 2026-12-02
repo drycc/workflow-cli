@@ -40,11 +40,11 @@ type Commander interface {
 	AutoscaleList(string) error
 	AutoscaleSet(string, string, int, int, int) error
 	AutoscaleUnset(string, string) error
-	Login(string, bool, string, string) error
+	Login(string, bool) error
 	Logout() error
 	Whoami(bool) error
 	TokensList(int) error
-	TokensAdd(*drycc.Client, string, string, string, string, bool) (*api.AuthTokenResponse, error)
+	TokensAdd(*drycc.Client, string, string, bool) (*api.AuthTokenResponse, error)
 	TokensRemove(string, string) error
 	BuildsInfo(string, int) error
 	BuildsCreate(string, string, string, string, string, string) error
@@ -155,12 +155,15 @@ type Commander interface {
 // DryccCmd is a struct that implements the Commander interface and provides
 // methods for executing Drycc CLI commands.
 type DryccCmd struct {
-	ConfigFile string
-	Warned     bool
-	WOut       io.Writer
-	WErr       io.Writer
-	WIn        io.Reader
-	Location   *time.Location
+	ConfigFile        string
+	Warned            bool
+	WOut              io.Writer
+	WErr              io.Writer
+	WIn               io.Reader
+	Location          *time.Location
+	browserOpener     func(string) error
+	tokenPollInterval time.Duration
+	tokenPollTimeout  time.Duration
 }
 
 // Println prints a line to an output writer.
