@@ -6,6 +6,7 @@ import (
 	"io"
 	"net/http"
 	"testing"
+	"time"
 
 	"github.com/drycc/workflow-cli/pkg/settings"
 	"github.com/drycc/workflow-cli/pkg/testutil"
@@ -15,47 +16,66 @@ import (
 const keyFixture = "fdbf3b34742e4ed2be4dfa848af13007"
 
 func TestLogin(t *testing.T) {
-	t.Skip("Skip long running tests")
+	t.Parallel()
+
 	cf, server, err := testutil.NewTestServerAndClient()
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer server.Close()
+
+	const tokenFixture = "eaf2d1d85f6b410b81d94bfec159019b"
+	location := fmt.Sprintf("%s/v2/login/drycc/?key=%s", server.Server.URL, keyFixture)
+	loginBodies := make(chan []byte, 1)
+	var openedURL string
 	var b bytes.Buffer
-	cmdr := DryccCmd{WOut: &b, ConfigFile: cf}
+	cmdr := DryccCmd{
+		WOut:              &b,
+		WErr:              &b,
+		ConfigFile:        cf,
+		tokenPollInterval: time.Millisecond,
+		tokenPollTimeout:  time.Second,
+		browserOpener: func(URL string) error {
+			openedURL = URL
+			return nil
+		},
+	}
 
 	server.Mux.HandleFunc("/v2/", func(w http.ResponseWriter, _ *http.Request) {
 		testutil.SetHeaders(w)
 		w.WriteHeader(http.StatusUnauthorized)
-		fmt.Fprintf(w, `{}`)
+		fmt.Fprint(w, `{}`)
 	})
 
 	server.Mux.HandleFunc("/v2/auth/login/", func(w http.ResponseWriter, r *http.Request) {
 		body, err := io.ReadAll(r.Body)
 		if err != nil {
-			fmt.Println(err)
-			w.WriteHeader(http.StatusInternalServerError)
-			w.Write(nil)
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
 		}
+		loginBodies <- body
+		testutil.SetHeaders(w)
+		w.Header().Set("Location", location)
 		w.WriteHeader(http.StatusFound)
-		if len(body) == 0 {
-			testutil.SetHeaders(w)
-			w.Header().Add("Location", fmt.Sprintf("/v2/login/drycc/?key=%s/", keyFixture))
-			w.WriteHeader(http.StatusOK)
-			w.Write(nil)
-		} else {
-			fmt.Fprintf(w, `{"key": "%s"}`, keyFixture)
-		}
 	})
 
 	server.Mux.HandleFunc(fmt.Sprintf("/v2/auth/token/%s/", keyFixture), func(w http.ResponseWriter, _ *http.Request) {
 		testutil.SetHeaders(w)
 		w.WriteHeader(http.StatusOK)
-		w.Write([]byte(`{"username":"test-user","token":"eaf2d1d85f6b410b81d94bfec159019b"}`))
-		w.Write(nil)
+		fmt.Fprintf(w, `{"username":"test-user","token":%q}`, tokenFixture)
 	})
-	err = cmdr.Login(server.Server.URL, false, "", "")
+
+	err = cmdr.Login(server.Server.URL, false)
 	assert.NoError(t, err)
+	assert.Empty(t, <-loginBodies)
+	assert.Equal(t, location, openedURL)
+	assert.Contains(t, b.String(), "Logged in as test-user\n")
+	assert.NotContains(t, b.String(), tokenFixture)
+
+	s, err := settings.Load(cf)
+	assert.NoError(t, err)
+	assert.Equal(t, "test-user", s.Username)
+	assert.Equal(t, tokenFixture, s.Client.Token)
 }
 
 func TestLogout(t *testing.T) {

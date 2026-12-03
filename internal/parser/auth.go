@@ -22,8 +22,6 @@ func NewAuthCommand(cmdr *commands.DryccCmd) *cobra.Command {
 // AuthLogin creates the auth:login command
 func authLogin(cmdr *commands.DryccCmd) *cobra.Command {
 	var flags struct {
-		username  string
-		password  string
 		sslVerify bool
 	}
 
@@ -35,11 +33,9 @@ func authLogin(cmdr *commands.DryccCmd) *cobra.Command {
 		Long:    i18n.T("Logs in by authenticating against a controller"),
 		RunE: func(_ *cobra.Command, args []string) error {
 			controller := args[0]
-			return cmdr.Login(controller, flags.sslVerify, flags.username, flags.password)
+			return cmdr.Login(controller, flags.sslVerify)
 		},
 	}
-	cmd.Flags().StringVarP(&flags.username, "username", "u", "", i18n.T("Provide a username for the account"))
-	cmd.Flags().StringVarP(&flags.password, "password", "p", "", i18n.T("Provide a password for the account"))
 	cmd.Flags().BoolVar(&flags.sslVerify, "ssl-verify", true, i18n.T("Enables or disables SSL certificate verification for API requests"))
 	cmd.Flags().SortFlags = false
 	return cmd

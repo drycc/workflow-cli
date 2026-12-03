@@ -7,7 +7,7 @@ import (
 )
 
 // Login to a Drycc controller.
-func (d *DryccCmd) Login(controller string, sslVerify bool, username, password string) error {
+func (d *DryccCmd) Login(controller string, sslVerify bool) error {
 	c, err := drycc.New(sslVerify, controller, "")
 	if err != nil {
 		return err
@@ -20,7 +20,7 @@ func (d *DryccCmd) Login(controller string, sslVerify bool, username, password s
 		return err
 	}
 
-	token, err := d.TokensAdd(c, username, password, "workflow-cli", "yes", false)
+	token, err := d.TokensAdd(c, "workflow-cli", "yes", false)
 	if err != nil {
 		return err
 	}

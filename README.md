@@ -56,6 +56,42 @@ the client in the current directory.
 Running `drycc help` will give you a up to date list of `drycc` commands.
 To learn more about a command run `drycc help <command>`.
 
+### Interactive authentication
+
+Log in with the Controller URL provided by your administrator:
+
+```console
+$ drycc login https://drycc.example.com
+```
+
+Complete the sign-in in the browser window that opens. The CLI waits for authorization and then saves the session in `~/.drycc/client.json` by default.
+
+From an authenticated workstation, create an additional Controller token with `drycc tokens add ci`. After confirmation, this command also uses browser login. Copy the new token immediately: it is printed only once and cannot be displayed again later.
+
+### CI and other non-interactive environments
+
+The native CLI can authenticate directly from environment variables, so CI authentication does not require a profile or an interactive login:
+
+```console
+$ export DRYCC_TOKEN="raw-controller-token"
+$ export DRYCC_ENDPOINT="https://drycc.example.com"
+$ export DRYCC_WORKSPACE="team-a"
+$ drycc apps info --app example-go
+```
+
+Set `DRYCC_TOKEN` to the raw Controller token value and `DRYCC_ENDPOINT` to the Controller URL. Both must be set and non-empty when either one is present. Environment settings take precedence over a profile and are not mixed with it. In this mode the native CLI does not read or create a profile, and attempts to save settings fail rather than writing the token to disk.
+
+| Variable | Purpose |
+| --- | --- |
+| `DRYCC_TOKEN` | Required raw Controller token. |
+| `DRYCC_ENDPOINT` | Required Controller URL. |
+| `DRYCC_WORKSPACE` | Optional default workspace. Commands that already require a workspace read this value in environment mode; use it instead of saving a workspace with `drycc workspaces switch`. |
+| `DRYCC_SSL_VERIFY` | Optional boolean for TLS certificate verification; defaults to `true`. |
+| `DRYCC_USER` | Optional username used when displaying the current session. |
+| `DRYCC_RESPONSE_LIMIT` | Optional integer default for paginated responses; defaults to `100`. |
+
+Commands that operate on an existing application also need an app name. Pass it explicitly with `--app` (or `-a`) in CI, or run from a Git checkout with a Drycc remote from which the CLI can detect it.
+
 ## License
 
 see [LICENSE](https://github.com/drycc/workflow-cli/blob/main/LICENSE)
