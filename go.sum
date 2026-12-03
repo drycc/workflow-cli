@@ -22,6 +22,8 @@ github.com/drycc/controller-sdk-go v0.0.0-20261120073348-6152f6e4a9de h1:CIHaNPD
 github.com/drycc/controller-sdk-go v0.0.0-20261120073348-6152f6e4a9de/go.mod h1:o4uhn/JcQy/9BBZ+T8GfzzevBFv55cFoIy8kXC33aFE=
 github.com/drycc/controller-sdk-go v0.0.0-20261202180718-98f9489af6c3 h1:QVNkOtrUrH6/GSVccM94zoiF0agoKiLrOtGbhxuxTdg=
 github.com/drycc/controller-sdk-go v0.0.0-20261202180718-98f9489af6c3/go.mod h1:o4uhn/JcQy/9BBZ+T8GfzzevBFv55cFoIy8kXC33aFE=
+github.com/drycc/controller-sdk-go v0.0.0-20261203010831-30cfd98f516f h1:fB0t1iBtjptPswedDEukClF6zjIrJJFBDDXXrgNBbDQ=
+github.com/drycc/controller-sdk-go v0.0.0-20261203010831-30cfd98f516f/go.mod h1:o4uhn/JcQy/9BBZ+T8GfzzevBFv55cFoIy8kXC33aFE=
 github.com/drycc/pkg v0.0.0-20261119022624-5732d8e5557b h1:J62uFTsagIZt0+rX7a5sC14cF3nBS5QTAGwZA8So/d8=
 github.com/drycc/pkg v0.0.0-20261119022624-5732d8e5557b/go.mod h1:vnRR14RSfGP8sO6c5Vg+WeRuH4yUGh/oSjp39ZC0l6w=
 github.com/fatih/color v1.19.0 h1:Zp3PiM21/9Ld6FzSKyL5c/BULoe/ONr9KlbYVOfG8+w=
