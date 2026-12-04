@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL\n"
-"POT-Creation-Date: 2026-11-20 15:39+0800\n"
+"POT-Creation-Date: 2026-12-04 23:28+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -45,7 +45,7 @@ msgstr "ACME账户邮箱"
 msgid "ACME server URL"
 msgstr "ACME服务器URL"
 
-#: internal/parser/volumes.go:93
+#: internal/parser/volumes.go:109
 msgid "Access key id for authentication"
 msgstr "用于身份验证的访问密钥ID"
 
@@ -53,7 +53,7 @@ msgstr "用于身份验证的访问密钥ID"
 msgid "Action to perform, 'enable' or 'disable'"
 msgstr "要执行的操作，'enable' 或 'disable'"
 
-#: internal/parser/tokens.go:58
+#: internal/parser/tokens.go:53
 msgid "Add a token for controller authentication"
 msgstr "添加用于控制器身份验证的令牌"
 
@@ -142,7 +142,7 @@ msgstr "将证书附加到域名"
 msgid "Attach an SSL certificate to a domain"
 msgstr "将SSL证书附加到域名"
 
-#: internal/parser/auth.go:34
+#: internal/parser/auth.go:32
 msgid "Authenticate against a controller"
 msgstr "对控制器进行身份验证"
 
@@ -154,7 +154,7 @@ msgstr "自动证书管理"
 msgid "Bind a domain to an application"
 msgstr "将域名绑定到应用程序"
 
-#: internal/parser/volumes.go:92
+#: internal/parser/volumes.go:108
 msgid "Bucket name in object storage"
 msgstr "对象存储中的存储桶名称"
 
@@ -170,7 +170,7 @@ msgstr "CA密钥机密"
 msgid "Clean process types of not used"
 msgstr "清理未使用的进程类型"
 
-#: internal/parser/auth.go:53
+#: internal/parser/auth.go:49
 msgid "Clear the current user session"
 msgstr "清除当前用户会话"
 
@@ -195,7 +195,7 @@ msgstr "配置自动证书管理颁发者详情"
 msgid "Create a new application"
 msgstr "创建新应用"
 
-#: internal/parser/volumes.go:62
+#: internal/parser/volumes.go:65
 msgid "Create a volume for the application"
 msgstr "创建应用卷"
 
@@ -221,7 +221,7 @@ msgstr ""
 "若当前目录存在Procfile或drycc.yaml文件，\n"
 "将作为该应用的默认配置文件使用"
 
-#: internal/parser/volumes.go:190
+#: internal/parser/volumes.go:209
 msgid "Delete a volume from the application"
 msgstr "从应用中删除卷"
 
@@ -273,7 +273,7 @@ msgstr "显示客户端版本"
 msgid "Display help information"
 msgstr "显示帮助信息"
 
-#: internal/parser/auth.go:71
+#: internal/parser/auth.go:67
 msgid "Display the current user"
 msgstr "显示当前登录用户"
 
@@ -281,7 +281,7 @@ msgstr "显示当前登录用户"
 msgid "Displays the client version"
 msgstr "显示客户端版本信息"
 
-#: internal/parser/auth.go:72
+#: internal/parser/auth.go:68
 msgid "Displays the currently logged in user"
 msgstr "显示当前登录用户信息"
 
@@ -309,11 +309,11 @@ msgstr "启用应用路由功能"
 msgid "Enables autodeploy for an app"
 msgstr "启用应用自动部署"
 
-#: internal/parser/auth.go:43
+#: internal/parser/auth.go:39
 msgid "Enables or disables SSL certificate verification for API requests"
 msgstr "启用/禁用API请求的SSL证书验证"
 
-#: internal/parser/volumes.go:91
+#: internal/parser/volumes.go:107
 msgid "Endpoint url for object storage service"
 msgstr "对象存储服务端点URL"
 
@@ -321,7 +321,7 @@ msgstr "对象存储服务端点URL"
 msgid "Execute a command in a container"
 msgstr "在容器中执行命令"
 
-#: internal/parser/volumes.go:122
+#: internal/parser/volumes.go:141
 msgid "Expand a volume capacity for the application"
 msgstr "扩展应用卷容量"
 
@@ -341,7 +341,7 @@ msgstr ""
 "或存储在本地名为.env的文件中。该文件可被foreman读取\n"
 "以加载应用的本地环境。"
 
-#: internal/parser/auth.go:78
+#: internal/parser/auth.go:74
 msgid "Fetch detailed user information"
 msgstr "获取用户详细信息"
 
@@ -353,7 +353,7 @@ msgstr "获取证书详细信息"
 msgid "Force TLS settings to HTTPS-only redirection"
 msgstr "强制TLS设置为HTTPS重定向"
 
-#: internal/parser/volumes.go:95
+#: internal/parser/volumes.go:111
 msgid "Force a path-style endpoint to be used"
 msgstr "强制使用路径风格的端点"
 
@@ -485,7 +485,7 @@ msgstr "列出服务器规格信息"
 msgid "List tags for an application"
 msgstr "列出应用标签"
 
-#: internal/parser/volumes.go:138
+#: internal/parser/volumes.go:157
 msgid "List volumes in the application"
 msgstr "列出应用卷"
 
@@ -526,11 +526,11 @@ msgstr "列出控制器可见的令牌"
 msgid "Lists workspaces for current user"
 msgstr "列出当前用户的工作空间"
 
-#: internal/parser/auth.go:35
+#: internal/parser/auth.go:33
 msgid "Logs in by authenticating against a controller"
 msgstr "通过控制器身份验证登录"
 
-#: internal/parser/auth.go:54
+#: internal/parser/auth.go:50
 msgid "Logs out from a controller and clears the user session"
 msgstr "退出控制器并清除用户会话"
 
@@ -646,7 +646,7 @@ msgstr "管理应用容器标签"
 msgid "Manage user tokens"
 msgstr "管理用户令牌"
 
-#: internal/parser/volumes.go:15
+#: internal/parser/volumes.go:17
 msgid "Manage volumes for your applications"
 msgstr "管理应用卷"
 
@@ -678,11 +678,11 @@ msgid ""
 "after having failed"
 msgstr "探测失败后需连续成功的最小次数（判定为成功）"
 
-#: internal/parser/volumes.go:238
+#: internal/parser/volumes.go:257
 msgid "Mount a volume to process of the application"
 msgstr "将卷挂载到应用进程"
 
-#: internal/parser/git.go:42 internal/parser/apps.go:58
+#: internal/parser/apps.go:58 internal/parser/git.go:42
 msgid "Name of remote to create"
 msgstr "要创建的远程名称"
 
@@ -718,7 +718,7 @@ msgstr "若远程名称已存在则覆盖"
 msgid "Pass stdin to the container"
 msgstr "将标准输入传递给容器"
 
-#: internal/parser/volumes.go:89
+#: internal/parser/volumes.go:105
 msgid "Path that is exported by the nfs server"
 msgstr "NFS服务器导出的路径"
 
@@ -726,7 +726,7 @@ msgstr "NFS服务器导出的路径"
 msgid "Path to configuration file"
 msgstr "配置文件的路径"
 
-#: internal/parser/routes.go:65 internal/parser/addons.go:104
+#: internal/parser/addons.go:104 internal/parser/routes.go:65
 msgid "Path to the TOML configuration file"
 msgstr "TOML 配置文件路径"
 
@@ -746,7 +746,7 @@ msgstr "显示特定构建版本信息"
 msgid "Print information about a specific release"
 msgstr "显示特定版本信息"
 
-#: internal/parser/volumes.go:164
+#: internal/parser/volumes.go:183
 msgid "Print information about a volume"
 msgstr "显示卷信息"
 
@@ -808,17 +808,9 @@ msgstr "显示当前应用的资源配额和用量"
 msgid "Prompts for each value to be overwritten"
 msgstr "逐项提示覆盖值"
 
-#: internal/parser/tokens.go:55
+#: internal/parser/tokens.go:50
 msgid "Provide a alias for controller authentication token"
 msgstr "提供控制器认证令牌别名"
-
-#: internal/parser/auth.go:42 internal/parser/tokens.go:68
-msgid "Provide a password for the account"
-msgstr "提供账户密码"
-
-#: internal/parser/auth.go:41 internal/parser/tokens.go:67
-msgid "Provide a username for the account"
-msgstr "提供账户用户名"
 
 #: internal/parser/plugins.go:14
 msgid "Provides utilities for interacting with plugins"
@@ -875,7 +867,7 @@ msgstr "从应用移除路由"
 msgid "Remove a service"
 msgstr "移除服务"
 
-#: internal/parser/tokens.go:94
+#: internal/parser/tokens.go:81
 msgid "Remove a token for controller authentication"
 msgstr "移除控制器认证令牌"
 
@@ -965,7 +957,7 @@ msgid ""
 "specified."
 msgstr "以逗号分隔的搜索关键词，需满足所有指定条件"
 
-#: internal/parser/volumes.go:94
+#: internal/parser/volumes.go:110
 msgid "Secret access key for authentication"
 msgstr "认证密钥（Secret Access Key）"
 
@@ -977,7 +969,7 @@ msgstr "选择要附加配置组的环境组"
 msgid "Selects environment groups to detach an app ptype"
 msgstr "选择要分离配置组的环境组"
 
-#: internal/parser/volumes.go:209
+#: internal/parser/volumes.go:228
 msgid "Serve a WebDAV service for the volume"
 msgstr "为卷提供WebDAV服务"
 
@@ -1362,6 +1354,12 @@ msgstr "目标CPU使用率百分比"
 msgid "The Drycc command-line client issues API calls to a Drycc controller"
 msgstr "Drycc命令行客户端向Drycc控制器发出API调用"
 
+#: internal/parser/volumes.go:112
+msgid ""
+"The FUSE backend for object storage mounts: mountpoint or geesefs (default "
+"mountpoint)"
+msgstr "对象存储挂载使用的 FUSE 后端：mountpoint 或 geesefs（默认 mountpoint）"
+
 #: internal/parser/lifecycles.go:185
 msgid "The HTTP headers to send for 'http_get' actions, separated by commas"
 msgstr "The HTTP headers to send for 'http_get' actions, separated by commas"
@@ -1408,8 +1406,8 @@ msgstr "工作空间的联系邮箱"
 msgid "The email address of the user to invite"
 msgstr "要邀请用户的邮箱地址"
 
-#: internal/parser/shortcuts.go:53 internal/parser/volumes.go:235
-#: internal/parser/apps.go:150
+#: internal/parser/apps.go:150 internal/parser/shortcuts.go:53
+#: internal/parser/volumes.go:254
 msgid "The filesystem path"
 msgstr "文件系统路径"
 
@@ -1449,11 +1447,11 @@ msgstr ""
 "The healthcheck probe, such as 'startup_probe' 'liveness_probe' or "
 "'readiness_probe'"
 
-#: internal/parser/volumes.go:88
+#: internal/parser/volumes.go:104
 msgid "The hostname or ip address of the nfs server"
 msgstr "NFS服务器的主机名或IP地址"
 
-#: internal/parser/tokens.go:91
+#: internal/parser/tokens.go:78
 msgid "The id of the token for controller authentication"
 msgstr "控制器认证的令牌ID"
 
@@ -1469,18 +1467,18 @@ msgstr "The lifecycle handler, such as 'post_start' 'pre_stop'"
 msgid "The limit plan id to apply to the process type"
 msgstr "要应用到进程类型的配额方案ID"
 
-#: internal/parser/certs.go:23 internal/parser/certs.go:48
-#: internal/parser/domains.go:22 internal/parser/domains.go:43
-#: internal/parser/gateways.go:22 internal/parser/gateways.go:45
-#: internal/parser/limits.go:127 internal/parser/limits.go:151
-#: internal/parser/routes.go:23 internal/parser/routes.go:88
-#: internal/parser/services.go:22 internal/parser/services.go:45
-#: internal/parser/tokens.go:22 internal/parser/tokens.go:40
-#: internal/parser/volumes.go:23 internal/parser/volumes.go:145
-#: internal/parser/releases.go:33 internal/parser/releases.go:62
-#: internal/parser/workspaces.go:24 internal/parser/workspaces.go:47
-#: internal/parser/workspaces.go:94 internal/parser/addons.go:24
-#: internal/parser/addons.go:48 internal/parser/addons.go:154
+#: internal/parser/addons.go:24 internal/parser/addons.go:48
+#: internal/parser/addons.go:154 internal/parser/certs.go:23
+#: internal/parser/certs.go:48 internal/parser/domains.go:22
+#: internal/parser/domains.go:43 internal/parser/gateways.go:22
+#: internal/parser/gateways.go:45 internal/parser/limits.go:127
+#: internal/parser/limits.go:151 internal/parser/releases.go:33
+#: internal/parser/releases.go:62 internal/parser/routes.go:23
+#: internal/parser/routes.go:88 internal/parser/services.go:22
+#: internal/parser/services.go:45 internal/parser/tokens.go:22
+#: internal/parser/tokens.go:40 internal/parser/volumes.go:25
+#: internal/parser/volumes.go:164 internal/parser/workspaces.go:24
+#: internal/parser/workspaces.go:47 internal/parser/workspaces.go:94
 msgid "The maximum number of results to display"
 msgstr "最多显示结果数量"
 
@@ -1503,7 +1501,7 @@ msgstr "工作空间名称"
 msgid "The number of lines to display, -1 showing all log lines"
 msgstr "要显示的日志行数（-1 表示显示全部）"
 
-#: internal/parser/shortcuts.go:95 internal/parser/pts.go:121
+#: internal/parser/pts.go:121 internal/parser/shortcuts.go:95
 msgid "The number of processes"
 msgstr "进程数量"
 
@@ -1524,11 +1522,11 @@ msgstr "应用Pod名称"
 msgid "The private key of the SSL certificate"
 msgstr "SSL证书私钥"
 
-#: internal/parser/shortcuts.go:94 internal/parser/tags.go:26
-#: internal/parser/tags.go:60 internal/parser/tags.go:100
-#: internal/parser/tags.go:131 internal/parser/volumes.go:234
-#: internal/parser/volumes.go:259 internal/parser/pts.go:62
-#: internal/parser/pts.go:120 internal/parser/pts.go:157
+#: internal/parser/pts.go:62 internal/parser/pts.go:120
+#: internal/parser/pts.go:157 internal/parser/shortcuts.go:94
+#: internal/parser/tags.go:26 internal/parser/tags.go:60
+#: internal/parser/tags.go:100 internal/parser/tags.go:131
+#: internal/parser/volumes.go:253 internal/parser/volumes.go:278
 msgid "The process name as defined in your Procfile"
 msgstr "Procfile中定义的进程名称"
 
@@ -1633,7 +1631,7 @@ msgstr "应用版本（如 '1'）"
 msgid "The role to assign: admin, member, or viewer"
 msgstr "要分配的角色：admin、member 或 viewer"
 
-#: internal/parser/shortcuts.go:54 internal/parser/apps.go:151
+#: internal/parser/apps.go:151 internal/parser/shortcuts.go:54
 msgid "The shell command to run inside the container"
 msgstr "容器内要执行的Shell命令"
 
@@ -1661,23 +1659,23 @@ msgstr "标签值"
 msgid "The unique name of the route"
 msgstr "路由唯一名称"
 
-#: internal/parser/autodeploy.go:20 internal/parser/autorollback.go:19
-#: internal/parser/autoscale.go:21 internal/parser/builds.go:21
-#: internal/parser/builds.go:64 internal/parser/certs.go:22
-#: internal/parser/config.go:29 internal/parser/domains.go:21
-#: internal/parser/gateways.go:21 internal/parser/git.go:18
-#: internal/parser/labels.go:21 internal/parser/limits.go:21
-#: internal/parser/ps.go:21 internal/parser/ps.go:112
-#: internal/parser/registry.go:26 internal/parser/routes.go:22
+#: internal/parser/addons.go:23 internal/parser/apps.go:91
+#: internal/parser/apps.go:109 internal/parser/apps.go:127
+#: internal/parser/apps.go:162 internal/parser/apps.go:182
+#: internal/parser/apps.go:199 internal/parser/apps.go:222
+#: internal/parser/apps.go:245 internal/parser/autodeploy.go:20
+#: internal/parser/autorollback.go:19 internal/parser/autoscale.go:21
+#: internal/parser/builds.go:21 internal/parser/builds.go:64
+#: internal/parser/certs.go:22 internal/parser/config.go:29
+#: internal/parser/domains.go:21 internal/parser/gateways.go:21
+#: internal/parser/git.go:18 internal/parser/labels.go:21
+#: internal/parser/limits.go:21 internal/parser/ps.go:21
+#: internal/parser/ps.go:112 internal/parser/pts.go:21
+#: internal/parser/pts.go:134 internal/parser/registry.go:26
+#: internal/parser/releases.go:32 internal/parser/routes.go:22
 #: internal/parser/routing.go:20 internal/parser/services.go:21
 #: internal/parser/tags.go:25 internal/parser/timeouts.go:21
-#: internal/parser/volumes.go:22 internal/parser/pts.go:21
-#: internal/parser/pts.go:134 internal/parser/releases.go:32
-#: internal/parser/apps.go:91 internal/parser/apps.go:109
-#: internal/parser/apps.go:127 internal/parser/apps.go:162
-#: internal/parser/apps.go:182 internal/parser/apps.go:199
-#: internal/parser/apps.go:222 internal/parser/apps.go:245
-#: internal/parser/addons.go:23
+#: internal/parser/volumes.go:24
 msgid "The uniquely identifiable name for the application"
 msgstr "应用唯一标识名称"
 
@@ -1738,32 +1736,32 @@ msgstr "要查询对应版本的标签"
 msgid "The version for which the timeout needs to be listed"
 msgstr "要查询对应版本的超时设置"
 
-#: internal/parser/shortcuts.go:52 internal/parser/volumes.go:58
-#: internal/parser/volumes.go:118 internal/parser/volumes.go:213
-#: internal/parser/volumes.go:233 internal/parser/volumes.go:258
-#: internal/parser/apps.go:149
+#: internal/parser/apps.go:149 internal/parser/shortcuts.go:52
+#: internal/parser/volumes.go:61 internal/parser/volumes.go:137
+#: internal/parser/volumes.go:232 internal/parser/volumes.go:252
+#: internal/parser/volumes.go:277
 msgid "The volume name"
 msgstr "卷名称"
 
-#: internal/parser/volumes.go:161
+#: internal/parser/volumes.go:180
 msgid "The volume name to be info"
 msgstr "要查询信息的卷名称"
 
-#: internal/parser/volumes.go:187
+#: internal/parser/volumes.go:206
 msgid "The volume name to be removed"
 msgstr "要移除的卷名称"
 
-#: internal/parser/volumes.go:59 internal/parser/volumes.go:119
+#: internal/parser/volumes.go:62 internal/parser/volumes.go:138
 msgid "The volume size, such as '500G'"
 msgstr "卷容量（如 '500G'）"
 
-#: internal/parser/volumes.go:87
+#: internal/parser/volumes.go:103
 msgid "The volume type, such as csi, nfs, oss"
 msgstr "卷类型（如 csi, nfs, oss）"
 
 #: internal/parser/builds.go:68 internal/parser/builds.go:115
-#: internal/parser/tokens.go:103 internal/parser/pts.go:99
-#: internal/parser/releases.go:117
+#: internal/parser/pts.go:99 internal/parser/releases.go:117
+#: internal/parser/tokens.go:90
 msgid "To proceed, type \"yes\""
 msgstr "继续操作请输入 \"yes\""
 
@@ -1796,7 +1794,7 @@ msgstr "恢复已归档的应用"
 msgid "Unbinds a domain for an application"
 msgstr "解除应用与域名的绑定"
 
-#: internal/parser/volumes.go:262
+#: internal/parser/volumes.go:281
 msgid "Unmount a volume from process of the application"
 msgstr "从应用进程卸载卷"
 
@@ -2025,6 +2023,12 @@ msgstr "the lifecycle handler type, such as 'post_start' or 'pre_stop'"
 
 #~ msgid "Protocol specifies the network protocol this listener received"
 #~ msgstr "网关监听器接收的网络协议"
+
+#~ msgid "Provide a password for the account"
+#~ msgstr "提供账户密码"
+
+#~ msgid "Provide a username for the account"
+#~ msgstr "提供账户用户名"
 
 #~ msgid "Remove gateways from an application"
 #~ msgstr "从应用移除网关"

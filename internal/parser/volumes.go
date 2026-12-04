@@ -1,6 +1,8 @@
 package parser
 
 import (
+	"fmt"
+
 	"github.com/drycc/workflow-cli/internal/commands"
 	"github.com/drycc/workflow-cli/internal/completion"
 	"github.com/drycc/workflow-cli/internal/template"
@@ -48,6 +50,7 @@ func volumesAddCommand(cmdr *commands.DryccCmd) *cobra.Command {
 		ossPathStyle bool
 		ossAccessKey string
 		ossSecretKey string
+		ossBackend   string
 	}
 
 	cmd := &cobra.Command{
@@ -64,6 +67,14 @@ func volumesAddCommand(cmdr *commands.DryccCmd) *cobra.Command {
 		RunE: func(_ *cobra.Command, args []string) error {
 			flags.name = args[0]
 			flags.size = args[1]
+			if flags.ossBackend != "" {
+				if flags.vtype != "oss" {
+					return fmt.Errorf("--oss-backend only applies to --type=oss")
+				}
+				if flags.ossBackend != "mountpoint" && flags.ossBackend != "geesefs" {
+					return fmt.Errorf("invalid --oss-backend %q: must be mountpoint or geesefs", flags.ossBackend)
+				}
+			}
 			parameters := make(map[string]any)
 			switch flags.vtype {
 			case "nfs":
@@ -72,13 +83,18 @@ func volumesAddCommand(cmdr *commands.DryccCmd) *cobra.Command {
 					"path":   flags.nfsPath,
 				}
 			case "oss":
-				parameters["oss"] = map[string]any{
+				ossParameters := map[string]any{
 					"server":     flags.ossServer,
 					"bucket":     flags.ossBucket,
 					"access_key": flags.ossAccessKey,
 					"secret_key": flags.ossSecretKey,
 					"path_style": flags.ossPathStyle,
 				}
+				// 缺省不写 backend：driver 默认 mountpoint，避免把实现细节固化进存量记录。
+				if flags.ossBackend != "" {
+					ossParameters["backend"] = flags.ossBackend
+				}
+				parameters["oss"] = ossParameters
 			}
 			return cmdr.VolumesCreate(app, flags.name, flags.vtype, flags.size, parameters)
 		},
@@ -93,6 +109,7 @@ func volumesAddCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.Flags().StringVar(&flags.ossAccessKey, "oss-access-key", "", i18n.T("Access key id for authentication"))
 	cmd.Flags().StringVar(&flags.ossSecretKey, "oss-secret-key", "", i18n.T("Secret access key for authentication"))
 	cmd.Flags().BoolVar(&flags.ossPathStyle, "oss-path-style", false, i18n.T("Force a path-style endpoint to be used"))
+	cmd.Flags().StringVar(&flags.ossBackend, "oss-backend", "", i18n.T("The FUSE backend for object storage mounts: mountpoint or geesefs (default mountpoint)"))
 
 	cmd.Flags().SortFlags = false
 	cmd.MarkFlagsRequiredTogether("nfs-server", "nfs-path")
@@ -100,6 +117,8 @@ func volumesAddCommand(cmdr *commands.DryccCmd) *cobra.Command {
 
 	volumeTypeCompletion := completion.VolumeTypeCompletion{ArgsLen: -1, ConfigFile: &cmdr.ConfigFile}
 	cmd.RegisterFlagCompletionFunc("type", volumeTypeCompletion.CompletionFunc)
+	ossBackendCompletion := completion.OssBackendCompletion{ArgsLen: -1, ConfigFile: &cmdr.ConfigFile}
+	cmd.RegisterFlagCompletionFunc("oss-backend", ossBackendCompletion.CompletionFunc)
 	return cmd
 }
 

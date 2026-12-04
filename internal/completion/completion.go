@@ -841,6 +841,27 @@ func (c *VolumeTypeCompletion) CompletionFunc(_ *cobra.Command, args []string, t
 	return nil, cobra.ShellCompDirectiveNoFileComp
 }
 
+// OssBackendCompletion provides completion for oss FUSE backends
+type OssBackendCompletion struct {
+	ArgsLen    int
+	ConfigFile *string
+}
+
+// CompletionFunc returns a list of oss backends for completion
+func (c *OssBackendCompletion) CompletionFunc(_ *cobra.Command, args []string, toComplete string) ([]string, cobra.ShellCompDirective) {
+	backends := []string{"mountpoint", "geesefs"}
+	if c.ArgsLen < 0 || len(args) == c.ArgsLen {
+		var results []string
+		for _, b := range backends {
+			if strings.HasPrefix(b, toComplete) {
+				results = append(results, b)
+			}
+		}
+		return results, cobra.ShellCompDirectiveNoFileComp
+	}
+	return nil, cobra.ShellCompDirectiveNoFileComp
+}
+
 // VolumesMountCompletion provides completion for volume mounts
 type VolumesMountCompletion struct {
 	AppID      *string
