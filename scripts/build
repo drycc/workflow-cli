@@ -12,26 +12,16 @@ BUILD_TARGETS=(
   "darwin/arm64"
 )
 
-# Define targets that should be compressed with UPX
-COMPRESS_TARGETS=(
-  "linux/amd64"
-  "linux/arm"
-  "linux/arm64"
-  "windows/amd64"
-)
-
+# Strip symbol table and DWARF debug info to shrink binaries.
+# Unlike upx, linker flags work uniformly on every GOOS/GOARCH.
 go-build(){
   CGO_ENABLED=0 \
     GOOS=$GOOS \
     GOARCH=$GOARCH \
     go build \
+    -ldflags "-s -w" \
     -o _dist/drycc-$1-$GOOS-$GOARCH \
     drycc.go
-  # Check if current target is in COMPRESS_TARGETS list
-  target="$GOOS/$GOARCH"
-  if [[ ${COMPRESS_TARGETS[@]/$target/} != ${COMPRESS_TARGETS[@]} ]]; then
-    upx --lzma --best _dist/drycc-$1-$GOOS-$GOARCH
-  fi
 }
 
 # Process each target
