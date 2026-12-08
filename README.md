@@ -103,4 +103,4 @@ see [LICENSE](https://github.com/drycc/workflow-cli/blob/main/LICENSE)
 [prs]: https://github.com/drycc/workflow/pulls
 [Drycc website]: http://drycc.com/
 [blog]: https://blog.drycc.info/blog/
-[slack community]: https://slack.drycc.com/
+[slack community]: https://github.com/orgs/drycc/discussions
