@@ -209,7 +209,7 @@ func TestTokensAddDoesNotRenderFailedToken(t *testing.T) {
 		WOut:              &b,
 		WErr:              &b,
 		tokenPollInterval: time.Millisecond,
-		tokenPollTimeout:  5 * time.Millisecond,
+		tokenPollTimeout:  time.Second,
 		browserOpener:     func(string) error { return nil },
 	}
 	token, err := cmdr.TokensAdd(client, "extra", "yes", true)
@@ -264,7 +264,7 @@ func TestDoTokenFailsImmediatelyOnNon404Status(t *testing.T) {
 		calls.Add(1)
 		w.WriteHeader(http.StatusUnauthorized)
 	})
-	cmdr := DryccCmd{tokenPollInterval: time.Millisecond, tokenPollTimeout: 5 * time.Millisecond}
+	cmdr := DryccCmd{tokenPollInterval: time.Millisecond, tokenPollTimeout: time.Second}
 
 	token, err := cmdr.doToken(client, keyFixture, "extra")
 
@@ -293,7 +293,7 @@ func TestDoTokenRejectsMalformedOrInvalidSuccess(t *testing.T) {
 				calls.Add(1)
 				fmt.Fprint(w, tt.body)
 			})
-			cmdr := DryccCmd{tokenPollInterval: time.Millisecond, tokenPollTimeout: 5 * time.Millisecond}
+			cmdr := DryccCmd{tokenPollInterval: time.Millisecond, tokenPollTimeout: time.Second}
 
 			token, err := cmdr.doToken(client, keyFixture, "extra")
 
@@ -323,7 +323,7 @@ func TestDoTokenFailsImmediatelyOnTransportError(t *testing.T) {
 		calls.Add(1)
 		return nil, transportErr
 	})
-	cmdr := DryccCmd{tokenPollInterval: time.Millisecond, tokenPollTimeout: 5 * time.Millisecond}
+	cmdr := DryccCmd{tokenPollInterval: time.Millisecond, tokenPollTimeout: time.Second}
 
 	token, err := cmdr.doToken(client, keyFixture, "extra")
 
