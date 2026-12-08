@@ -7,8 +7,6 @@ import (
 )
 
 func TestAppsCommandsWithAppFlag(t *testing.T) {
-	t.Parallel()
-
 	cmd := NewAppsCommand(&commands.DryccCmd{})
 	for _, name := range []string{"archive", "unarchive", "quota"} {
 		t.Run(name, func(t *testing.T) {

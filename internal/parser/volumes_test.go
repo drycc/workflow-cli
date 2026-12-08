@@ -12,8 +12,6 @@ import (
 )
 
 func TestVolumesAddOssBackendFlagRegistered(t *testing.T) {
-	t.Parallel()
-
 	cmd := NewVolumesCommand(&commands.DryccCmd{})
 	add, _, err := cmd.Find([]string{"add"})
 	if err != nil {

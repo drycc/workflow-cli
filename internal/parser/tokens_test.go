@@ -8,8 +8,6 @@ import (
 )
 
 func TestTokensAddAcceptsAliasWithoutPasswordFlags(t *testing.T) {
-	t.Parallel()
-
 	cmd := tokensAddCommand(&commands.DryccCmd{})
 	assert.NoError(t, cmd.ParseFlags(nil))
 	assert.NoError(t, cmd.ValidateArgs([]string{"mytoken"}))

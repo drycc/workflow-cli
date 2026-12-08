@@ -8,8 +8,6 @@ import (
 )
 
 func TestAuthLoginAcceptsControllerWithoutPasswordFlags(t *testing.T) {
-	t.Parallel()
-
 	cmd := authLogin(&commands.DryccCmd{})
 	assert.NoError(t, cmd.ParseFlags(nil))
 	assert.NoError(t, cmd.ValidateArgs([]string{"http://drycc.local3.dryccapp.com/"}))
