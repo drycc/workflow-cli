@@ -21,7 +21,7 @@ build-binary:
 	${DEV_ENV_CMD} scripts/build ${VERSION}
 
 podman-build:
-	podman build . --build-arg VERSION=${VERSION} --build-arg CODENAME=${CODENAME} -f docker/Dockerfile -t ${IMAGE}
+	podman build . --build-arg VERSION=${VERSION} --build-arg CODENAME=${CODENAME} --build-arg DEV_REGISTRY=${DEV_REGISTRY} -f docker/Dockerfile -t ${IMAGE}
 	podman tag ${IMAGE} ${MUTABLE_IMAGE}
 
 test-style:

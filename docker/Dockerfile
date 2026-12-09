@@ -1,14 +1,15 @@
 ARG VERSION
 ARG CODENAME
+ARG DEV_REGISTRY
 
-FROM registry.drycc.cc/drycc/go-dev:latest AS build
+FROM ${DEV_REGISTRY}/drycc/go-dev:latest AS build
 ADD . /workspace
 RUN export GO111MODULE=on \
   && cd /workspace \
   && sed -i "s#canary#$VERSION#g" version/version.go \
   && CGO_ENABLED=0 init-stack go build -o /usr/local/bin/drycc drycc.go
 
-FROM registry.drycc.cc/drycc/base:$CODENAME
+FROM ${DEV_REGISTRY}/drycc/base:${CODENAME}
 
 ENV DRYCC_UID=1001 \
   DRYCC_GID=1001 \
