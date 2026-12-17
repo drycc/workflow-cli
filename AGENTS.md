@@ -1,8 +1,11 @@
 # AGENTS.md — workflow-cli
 
-> **When you change code patterns, conventions, or architecture, update this file
-> in the same commit.** AGENTS.md is the single source of truth for project
-> conventions — if it's stale, the next agent will follow wrong patterns.
+> Component of the Drycc Workflow platform. `../workflow/AGENTS.md` defines
+> the platform-wide rules — Language, commit format, design and test
+> discipline, the Controller API contract, CI-injected build variables
+> (DEV_REGISTRY/CODENAME), and the integration architecture — and they
+> apply in full here. This file adds only the rules specific to this
+> repository; update it in the same commit that changes them.
 
 `drycc` is the command line utility for the Drycc PaaS. This Go project is the
 **user-facing tier** of a three-repo stack — it talks to a controller over HTTP
@@ -59,10 +62,11 @@ scripts/
 version/               version constants
 ```
 
-## Command architecture — the 5 layers of a feature
+## Command layers
 
-Every domain (addons, apps, certs, gateways, ...) is spread across **five**
-files. To add a subcommand you touch all of them. Example for `addons conn`:
+Every domain (addons, apps, certs, gateways, ...) is spread across the files
+below. To add a subcommand you touch the ones that apply. Example for
+`addons conn`:
 
 | Layer | File | Responsibility |
 |-------|------|----------------|
@@ -89,11 +93,6 @@ it in the interface is the #1 missed step.
   `Connection` something else in the CLI).
 - `addon` / `AddOn` / `addon` — the project spells it **lowercase "addon"** in
   prose and identifiers (`addons`, `AddonInstance`, `AddonClass`). Keep it.
-- **All API-related field names and CLI parameters use snake_case.** K8s
-  camelCase names (e.g., `livenessProbe`, `httpGet`, `postStart`, `backendRefs`)
-  are converted to snake_case by the controller's `CamelCaseJSONField`. CLI
-  command arguments and display labels must also use snake_case:
-  `liveness_probe`, `http_get`, `post_start`, `backend_refs`, etc.
 
 ### i18n — every user-facing string goes through `i18n.T()`
 All `Short`/`Long`/flag descriptions/`<name>` arg descriptions must be wrapped:
@@ -120,11 +119,6 @@ technical term "addon" untranslated in zh_CN to match the identifiers.
   SDK structs keeps the field order, json tags name the keys); `Decode` is
   `UnmarshalTOML` (TOML -> map -> JSON -> SDK request struct) - no field
   renaming, no duplicated struct definitions.
-- **info <-> apply round-trip**: the TOML printed by `<domain> info` must be
-  saveable as-is as the input of `<domain> apply`. Fields that apply ignores or
-  overrides (e.g. `app`, which the command context determines) must be blanked
-  before `Encode()`. Read-only fields (addresses, routable, multiplier) are
-  fine: `UnmarshalTOML` drops unknown keys, so they round-trip safely.
 - **Connection/secret-style key->value blobs** -> KEY/VALUE table, keys sorted.
 - **Mutating ops** (apply/remove/upsert) -> print `"<verb> <obj> ... "`,
   call `progress(d.WOut)` for a spinner, then `done`.
@@ -135,6 +129,8 @@ vars reused across command constructors. Set via `PersistentFlags` / `Flags`.
 `commands.ResponseLimit(limit)` resolves `0` → user's configured default.
 
 ### Testing
+- Tests are hermetic per `../workflow/AGENTS.md` (Test Discipline); the fake
+  HTTP server below is how this repo satisfies that rule.
 - `pkg/testutil.NewTestServerAndClient()` spins up an `httptest` server + writes
   a temp client config. Register handlers with `server.Mux.HandleFunc(...)`.
 - `internal/commands/main_test.go` sets `LANG=LC_ALL=LC_MESSAGES=en_US.UTF-8`
@@ -156,10 +152,6 @@ commit**. When you change the SDK locally and want to test here:
    then `go mod vendor`, then `go build ./...`.
 3. Commit `go.mod` + `go.sum`. `vendor/` stays untracked (gitignored).
 
-Do **not** leave a `replace github.com/drycc/controller-sdk-go => ../controller-sdk-go`
-directive in `go.mod` — it's a dev-only shortcut that breaks everyone else's
-build. If you add it temporarily, remove it before committing.
-
 ## Build / test / vet commands
 
 ```bash
@@ -177,10 +169,6 @@ There is no `go generate` step in normal builds. CI (`Makefile`) runs inside a
 
 ## Git conventions
 
-- Commit subject format: `type(scope): subject`, e.g.
-  `feat(addons): add addons support`, `chore(api): add uid for app`.
-  Common types: `feat`, `chore`, `fix`. Scope is the domain (`addons`, `gateway`,
-  `cli`, `resources`, ...).
 - A single feature spans both `controller-sdk-go` and `workflow-cli`. Land it as
   **one commit per repo** with the **same subject** in both. If you iterate on
   the feature after the initial commit, `git commit --amend --no-edit` to fold
