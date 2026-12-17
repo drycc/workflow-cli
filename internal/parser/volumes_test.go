@@ -22,11 +22,12 @@ func TestVolumesAddOssBackendFlagRegistered(t *testing.T) {
 		t.Fatal("expected --oss-backend flag")
 	}
 	if flag.DefValue != "" {
-		t.Errorf("default = %q, want empty（缺省由 driver 决定）", flag.DefValue)
+		t.Errorf("default = %q, want empty (unset is left for the driver to decide)", flag.DefValue)
 	}
 }
 
-// 以下用例串行执行：parser 的 app/limit 是包级共享变量，并行 Execute 会互相覆盖。
+// The cases below run serially: the parser's app/limit are package-level shared variables,
+// and parallel Execute calls would overwrite each other.
 func TestVolumesAddOssBackend(t *testing.T) {
 	cf, server, err := testutil.NewTestServerAndClient()
 	if err != nil {
@@ -62,11 +63,11 @@ func TestVolumesAddOssBackend(t *testing.T) {
 		t.Helper()
 		parameters, ok := body["parameters"].(map[string]any)
 		if !ok {
-			t.Fatalf("body 缺 parameters: %v", body)
+			t.Fatalf("body missing parameters: %v", body)
 		}
 		oss, ok := parameters["oss"].(map[string]any)
 		if !ok {
-			t.Fatalf("parameters 缺 oss: %v", parameters)
+			t.Fatalf("parameters missing oss: %v", parameters)
 		}
 		return oss
 	}
@@ -79,7 +80,7 @@ func TestVolumesAddOssBackend(t *testing.T) {
 	t.Run("default omits backend", func(t *testing.T) {
 		assert.NoError(t, execute(t))
 		_, exists := ossParameters(t)["backend"]
-		assert.False(t, exists, "缺省不应写 backend 键（由 driver 默认 mountpoint）")
+		assert.False(t, exists, "the backend key must not be written when unset (the driver defaults the mountpoint)")
 	})
 
 	t.Run("invalid backend rejected", func(t *testing.T) {
@@ -87,7 +88,7 @@ func TestVolumesAddOssBackend(t *testing.T) {
 		err := execute(t, "--oss-backend=s3fs")
 		assert.ErrorContains(t, err, "mountpoint")
 		assert.ErrorContains(t, err, "geesefs")
-		assert.Equal(t, before, requests, "非法值不应发出 HTTP 请求")
+		assert.Equal(t, before, requests, "an invalid value must not send an HTTP request")
 	})
 
 	t.Run("backend requires oss type", func(t *testing.T) {

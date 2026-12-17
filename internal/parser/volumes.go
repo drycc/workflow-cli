@@ -90,7 +90,7 @@ func volumesAddCommand(cmdr *commands.DryccCmd) *cobra.Command {
 					"secret_key": flags.ossSecretKey,
 					"path_style": flags.ossPathStyle,
 				}
-				// 缺省不写 backend：driver 默认 mountpoint，避免把实现细节固化进存量记录。
+				// Omit backend when unset: the driver defaults the mountpoint, avoiding baking implementation details into existing records.
 				if flags.ossBackend != "" {
 					ossParameters["backend"] = flags.ossBackend
 				}

@@ -57,11 +57,11 @@ func TestLifecyclesList(t *testing.T) {
 	err = cmdr.LifecyclesList("foo", "web", -1)
 	assert.NoError(t, err)
 
-	// 获取实际输出并打印，以便我们可以查看正确的格式
+	// Get the actual output and print it so we can inspect the correct format
 	actual := b.String()
 	t.Logf("Actual output:\n%s", actual)
 
-	// 使用assert.Contains来检查关键部分，而不是完全匹配
+	// Use assert.Contains to check the key parts instead of a full match
 	assert.Contains(t, actual, "App:          foo")
 	assert.Contains(t, actual, "UUID:         c039a380-6068-4511-b35a-535a73b86ef5")
 	assert.Contains(t, actual, "Created:      2016-09-12T22:20:14Z")
@@ -165,7 +165,7 @@ func TestLifecyclesListAllLifecycles(t *testing.T) {
 	actual := b.String()
 	t.Logf("Actual output:\n%s", actual)
 
-	// 检查关键部分
+	// Check the key parts
 	assert.Contains(t, actual, "App:          foo")
 	assert.Contains(t, actual, "UUID:         c039a380-6068-4511-b35a-535a73b86ef5")
 	assert.Contains(t, actual, "Created:      2016-09-12T22:20:14Z")

@@ -41,8 +41,8 @@ func tomlType(t reflect.Type) reflect.Type {
 			tomlTag := `json:"` + jsonTag + `" toml:"` + name + `"`
 			if strings.Contains(jsonTag, "omitempty") {
 				tomlTag = `json:"` + jsonTag + `" toml:"` + name + `,omitempty"`
-				// BurntSushi/toml 编码不支持 omitempty；标量提升为指针，
-				// JSON 中缺省时保持 nil，编码器即跳过
+				// BurntSushi/toml encoding does not support omitempty; scalars are promoted to pointers,
+				// which stay nil when absent from the JSON so the encoder skips them
 				switch fieldType.Kind() {
 				case reflect.String, reflect.Bool,
 					reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64,

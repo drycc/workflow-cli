@@ -58,7 +58,7 @@ weight = 100
 func TestRouteCoderDecodeDottedKeys(t *testing.T) {
 	t.Parallel()
 
-	// path 用点号键写法
+	// path uses dotted-key notation
 	input := `
 name = "my-route"
 kind = "HTTPRoute"
@@ -132,7 +132,7 @@ func TestRouteCoderDecodeInvalid(t *testing.T) {
 func TestRouteCoderDecodeMissingRulesHeader(t *testing.T) {
 	t.Parallel()
 
-	// 忘记 [[rules]] 表头时 rules 会变成对象而不是数组，必须报错
+	// when the [[rules]] table header is forgotten, rules becomes an object instead of an array — this must error
 	input := `
 name = "my-route"
 kind = "HTTPRoute"
