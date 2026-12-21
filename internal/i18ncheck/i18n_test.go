@@ -16,14 +16,14 @@ import (
 
 const repoRoot = "../.."
 
-var sourceDirs = []string{
-	"cmd",
-	"internal/commands",
-	"internal/parser",
-	"internal/loader",
-	"pkg/settings",
-	"pkg/git",
-	"pkg/ssh",
+var sourceRoots = []string{"cmd", "internal", "pkg"}
+
+// excludedDirs hold non-user-facing packages: the translation loader and its
+// tests, test helpers, and this gate itself.
+var excludedDirs = map[string]bool{
+	"pkg/i18n":           true,
+	"pkg/testutil":       true,
+	"internal/i18ncheck": true,
 }
 
 // identicalTranslations are technical strings that intentionally stay identical
@@ -392,22 +392,28 @@ func forEachGoFile(t *testing.T, fn func(path string, f *ast.File)) {
 	t.Helper()
 
 	fset := token.NewFileSet()
-	for _, dir := range sourceDirs {
+	for _, dir := range sourceRoots {
 		root := filepath.Join(repoRoot, dir)
 		err := filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
 			if err != nil {
 				return err
 			}
-			if info.IsDir() || !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") {
+			rel, err := filepath.Rel(repoRoot, path)
+			if err != nil {
+				return err
+			}
+			if info.IsDir() {
+				if excludedDirs[rel] {
+					return filepath.SkipDir
+				}
+				return nil
+			}
+			if !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") {
 				return nil
 			}
 			f, err := parser.ParseFile(fset, path, nil, 0)
 			if err != nil {
 				return fmt.Errorf("parse %s: %w", path, err)
-			}
-			rel, err := filepath.Rel(repoRoot, path)
-			if err != nil {
-				return err
 			}
 			fn(rel, f)
 			return nil

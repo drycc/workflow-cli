@@ -158,9 +158,9 @@ bash scripts/update-translations.sh -xkg                   # extract + merge + b
 bash scripts/update-translations.sh -g                     # sort + rebuild .mo
 go test ./internal/i18ncheck                               # gate (also runs via go test ./...)
 ```
-A new top-level package is covered by extraction (`scripts/update-translations.sh`
-scans `cmd`, `internal`, `pkg`) but must also be added to `sourceDirs` in
-`internal/i18ncheck/i18n_test.go` so the gate scans it.
+The gate and extraction both scan all of `cmd`, `internal` and `pkg`, excluding
+`pkg/i18n`, `pkg/testutil` and `internal/i18ncheck`; a new package is covered
+automatically.
 
 **New-feature i18n walkthrough** (do it with the feature, not after):
 1. Grep the new code for user-facing literals (`fmt.Errorf`, `errors.New`,
@@ -295,8 +295,6 @@ There is no `go generate` step in normal builds. CI (`Makefile`) runs inside a
 - Changing `%s`/`%w` placeholders while translating, or splitting one message
   into concatenated `i18n.T` fragments (split translations break word order and
   format checks).
-- Adding a new top-level package but forgetting it in `sourceDirs` of
-  `internal/i18ncheck/i18n_test.go`, so its strings are never scanned.
 - Translating command syntax, flag names, or machine formats such as
   `http_get`, `post_start`, `key=value` and `type=#unit`.
 - Leaving the `replace` directive in `go.mod` (breaks CI / other clones).
