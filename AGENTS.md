@@ -192,6 +192,11 @@ automatically.
 vars reused across command constructors. Set via `PersistentFlags` / `Flags`.
 `commands.ResponseLimit(limit)` resolves `0` → user's configured default.
 
+Flags render in declaration order (`cmd.Flags().SortFlags = false` is the repo
+convention). Declare the recommended/safe flags first and unsafe opt-outs (for
+example `--insecure`) last, so `--help` reads in the order users should consider
+them.
+
 ### Testing
 - Tests are hermetic per `../workflow/AGENTS.md` (Test Discipline); the fake
   HTTP server below is how this repo satisfies that rule.

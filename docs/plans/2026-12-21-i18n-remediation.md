@@ -61,7 +61,7 @@
 4. 同一文案在多处使用时抽成包内常量/辅助函数（如 workspace 提示），避免重复 msgid。
 5. 技术标识（`http_get`、`post_start`、`key=value` 格式示例）在译文中保持原样。
 6. `en_US` 目录的 `msgstr` 必须与 `msgid` 完全一致（测试以 `en_US` 断言输出）。
-7. 保留 `--ssl-verify`、`--ca-cert` 等 flag 名称不译。
+7. 保留 `--insecure`、`--ca-cert` 等 flag 名称不译。
 
 ### 3.2 工具链整改
 

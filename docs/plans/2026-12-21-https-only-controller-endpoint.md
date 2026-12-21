@@ -10,6 +10,9 @@
 
 **Spec:** `docs/specs/2026-12-21-https-only-controller-endpoint-design.md`
 
+> **Update (v2):** the CLI flag is now `--insecure`; `--ssl-verify` is removed
+> entirely. The `--ssl-verify=false` examples below describe the v1 CLI.
+
 ## Global Constraints
 
 - Cross-repo change: one commit per repo with the same subject; bump the SDK pseudo-version in `go.mod`, never commit `replace` or `vendor/`.

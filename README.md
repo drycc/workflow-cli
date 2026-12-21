@@ -74,7 +74,7 @@ $ kubectl get secret drycc-tls -o jsonpath='{.data.tls\.crt}' | base64 -d > dryc
 $ drycc login https://drycc.example.com --ca-cert drycc-ca.crt
 
 # or accept an unverified connection
-$ drycc login https://drycc.example.com --ssl-verify=false
+$ drycc login https://drycc.example.com --insecure
 ```
 
 From an authenticated workstation, create an additional Controller token with `drycc tokens add ci`. After confirmation, this command also uses browser login. Copy the new token immediately: it is printed only once and cannot be displayed again later.

@@ -61,7 +61,7 @@ func tlsHintError(err error) error {
 	var certVerifyErr *tls.CertificateVerificationError
 	var unknownAuthorityErr x509.UnknownAuthorityError
 	if errors.As(err, &certVerifyErr) || errors.As(err, &unknownAuthorityErr) {
-		return fmt.Errorf("%w\n%s", err, i18n.T("The controller certificate could not be verified. If the platform uses the default self-signed certificate, pass the platform CA with --ca-cert or retry with --ssl-verify=false."))
+		return fmt.Errorf("%w\n%s", err, i18n.T("The controller certificate could not be verified. If the platform uses the default self-signed certificate, pass the platform CA with --ca-cert or retry with --insecure."))
 	}
 	return err
 }

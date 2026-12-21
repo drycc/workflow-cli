@@ -17,10 +17,10 @@ platform certificate without disabling verification entirely:
   no scheme. A scheme-less login therefore hits port 80, follows the `301`,
   loses `DRYCC_API_VERSION` on the redirect chain, and fails with
   `API Version Mismatch`.
-- `drycc login https://<controller> --ssl-verify` fails with
-  `x509: certificate signed by unknown authority` because `--ssl-verify` is a
-  positive boolean that defaults to `true`; the documented self-signed login is
-  `--ssl-verify=false`. The error gives no hint.
+- Before v2, `drycc login https://<controller> --ssl-verify` failed with
+  `x509: certificate signed by unknown authority` because `--ssl-verify` was a
+  positive boolean that defaulted to `true`; the self-signed login needed
+  verification disabled. The error gave no hint.
 - Stored profiles and `DRYCC_ENDPOINT` keep `http://` URLs after a platform
   upgrade; GET requests appear to work through the `301`, but POST requests are
   rewritten to GET by Go's redirect handling and fail.
@@ -39,9 +39,10 @@ platform certificate without disabling verification entirely:
    a `ca_cert` profile field. The SDK gains `(*Client).SetCACertFile(path)` that
    loads a PEM certificate into the transport's root pool (system roots plus the
    file).
-4. **Keep `--ssl-verify` semantics.** Default `true`; `--ssl-verify=false`
-   disables verification. No `--insecure` alias. TLS verification failures print
-   actionable guidance mentioning `--ca-cert` and `--ssl-verify=false`.
+4. **Use `--insecure` only.** `--insecure` (default `false`) skips
+   verification. v2 removes `--ssl-verify` outright; there is no compatibility
+   alias. TLS verification failures print actionable guidance mentioning
+   `--ca-cert` and `--insecure`.
 5. **`drycc open` is unchanged.** It opens the application's user domain; the
    scheme policy of application domains is not part of this change.
 

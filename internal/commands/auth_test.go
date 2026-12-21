@@ -149,7 +149,7 @@ func TestLoginTLSFailureHint(t *testing.T) {
 		var certVerifyErr *tls.CertificateVerificationError
 		assert.ErrorAs(t, err, &certVerifyErr)
 		assert.Contains(t, err.Error(), "--ca-cert")
-		assert.Contains(t, err.Error(), "--ssl-verify=false")
+		assert.Contains(t, err.Error(), "--insecure")
 	}
 }
 

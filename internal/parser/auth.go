@@ -1,6 +1,8 @@
 package parser
 
 import (
+	"errors"
+
 	"github.com/drycc/workflow-cli/internal/commands"
 	"github.com/drycc/workflow-cli/pkg/i18n"
 	"github.com/spf13/cobra"
@@ -22,8 +24,8 @@ func NewAuthCommand(cmdr *commands.DryccCmd) *cobra.Command {
 // AuthLogin creates the auth:login command
 func authLogin(cmdr *commands.DryccCmd) *cobra.Command {
 	var flags struct {
-		sslVerify bool
-		caCert    string
+		insecure bool
+		caCert   string
 	}
 
 	cmd := &cobra.Command{
@@ -32,13 +34,15 @@ func authLogin(cmdr *commands.DryccCmd) *cobra.Command {
 		Example: "drycc auth login https://drycc.local3.dryccapp.com/",
 		Short:   i18n.T("Authenticate against a controller"),
 		Long:    i18n.T("Logs in by authenticating against a controller"),
-		RunE: func(_ *cobra.Command, args []string) error {
-			controller := args[0]
-			return cmdr.Login(controller, flags.sslVerify, flags.caCert)
+		RunE: func(cmd *cobra.Command, args []string) error {
+			if cmd.Flags().Changed("insecure") && cmd.Flags().Changed("ca-cert") {
+				return errors.New(i18n.T("--insecure cannot be used together with --ca-cert"))
+			}
+			return cmdr.Login(args[0], !flags.insecure, flags.caCert)
 		},
 	}
-	cmd.Flags().BoolVar(&flags.sslVerify, "ssl-verify", true, i18n.T("Enables or disables SSL certificate verification for API requests"))
 	cmd.Flags().StringVar(&flags.caCert, "ca-cert", "", i18n.T("Path to a PEM CA certificate file used to verify the controller"))
+	cmd.Flags().BoolVar(&flags.insecure, "insecure", false, i18n.T("Skip TLS certificate verification (not recommended; prefer --ca-cert)"))
 	cmd.Flags().SortFlags = false
 	return cmd
 }

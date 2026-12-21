@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL\n"
-"POT-Creation-Date: 2026-12-21 17:19+0800\n"
+"POT-Creation-Date: 2026-12-21 17:57+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -40,7 +40,7 @@ msgstr ""
 "\n"
 "> "
 
-#: internal/commands/builds.go:214
+#: internal/commands/builds.go:213
 msgid ""
 " !    WARNING: Potentially Build Create Action\n"
 " !    The Procfile or drycc file is empty, not last time\n"
@@ -54,7 +54,7 @@ msgstr ""
 "\n"
 "> "
 
-#: internal/commands/builds.go:232
+#: internal/commands/builds.go:231
 #, c-format
 msgid ""
 " !    WARNING: Potentially Build Fetch Action\n"
@@ -69,7 +69,7 @@ msgstr ""
 "\n"
 "> "
 
-#: internal/commands/config.go:435 internal/commands/config.go:471
+#: internal/commands/config.go:434 internal/commands/config.go:470
 msgid ""
 " !    WARNING: Potentially Config Action\n"
 " !    This command will deploy all processes of the application\n"
@@ -83,7 +83,7 @@ msgstr ""
 "\n"
 "> "
 
-#: internal/commands/releases.go:103
+#: internal/commands/releases.go:102
 msgid ""
 " !    WARNING: Potentially Deploy Action\n"
 " !    This command will deploy all processes of the application ptype\n"
@@ -127,7 +127,7 @@ msgstr ""
 "\n"
 "> "
 
-#: internal/commands/pts.go:94
+#: internal/commands/pts.go:93
 msgid ""
 " !    WARNING: Potentially Restart Action\n"
 " !    This command will restart all processes of the application ptype\n"
@@ -179,11 +179,11 @@ msgid ""
 "using %s"
 msgstr "!    警告：控制器 URL %s 使用了 http，已不再支持；正在改用 %s"
 
-#: internal/commands/config.go:97
+#: internal/commands/config.go:96
 msgid "## env"
 msgstr "## 环境变量"
 
-#: internal/commands/config.go:106
+#: internal/commands/config.go:105
 msgid "## ref"
 msgstr "## 引用"
 
@@ -192,7 +192,7 @@ msgstr "## 引用"
 msgid "%d is not a valid option"
 msgstr "%d 不是有效选项"
 
-#: internal/commands/config.go:237
+#: internal/commands/config.go:236
 #, c-format
 msgid "%s already exists, pass -o to overwrite"
 msgstr "%s 已存在，请传入 -o 覆盖"
@@ -224,7 +224,7 @@ msgstr ""
 "%s 不符合 type=#unit 或 type=# 格式\n"
 "示例：web=std1.large.c1m1"
 
-#: internal/commands/pts.go:196
+#: internal/commands/pts.go:195
 #, c-format
 msgid "%s from %s"
 msgstr "%s（来自 %s）"
@@ -262,7 +262,7 @@ msgstr "%s 不是有效的 SSH 公钥"
 msgid "%s is not in the form 'v#'"
 msgstr "%s 的格式必须为 'v#'"
 
-#: internal/commands/config.go:251
+#: internal/commands/config.go:250
 #, c-format
 msgid "%s: overwrite %s with %s? (y/N) "
 msgstr "%s：是否用 %s 覆盖 %s？(y/N) "
@@ -272,21 +272,21 @@ msgstr "%s：是否用 %s 覆盖 %s？(y/N) "
 msgid "'%s' does not match the pattern 'key:var', ex: MODE:test"
 msgstr "'%s' 不符合 'key:var' 模式，示例：MODE:test"
 
-#: internal/commands/volumes.go:266 internal/commands/config.go:395
+#: internal/commands/volumes.go:266 internal/commands/config.go:394
 #, c-format
 msgid "'%s' does not match the pattern 'key=var', ex: MODE=test"
 msgstr "'%s' 不符合 'key=var' 模式，示例：MODE=test"
 
-#: internal/commands/ps.go:355 internal/commands/pts.go:250
+#: internal/commands/ps.go:355 internal/commands/pts.go:249
 #, c-format
 msgid "'%s' does not match the pattern 'ptype=num', ex: web=2"
 msgstr "'%s' 不符合 'ptype=num' 模式，示例：web=2"
 
-#: internal/commands/releases.go:85
+#: internal/commands/releases.go:84
 msgid "- created:"
 msgstr "- 创建时间："
 
-#: internal/commands/config.go:85
+#: internal/commands/config.go:84
 msgid ""
 "---\n"
 "# Group:"
@@ -294,7 +294,7 @@ msgstr ""
 "---\n"
 "# 分组："
 
-#: internal/commands/config.go:94
+#: internal/commands/config.go:93
 #, c-format
 msgid ""
 "---\n"
@@ -303,8 +303,8 @@ msgstr ""
 "---\n"
 "# 进程类型 %s 配置\n"
 
-#: internal/commands/builds.go:133 internal/commands/builds.go:173
-#: internal/commands/builds.go:193
+#: internal/commands/builds.go:132 internal/commands/builds.go:172
+#: internal/commands/builds.go:192
 msgid ""
 "---\n"
 "# Source:"
@@ -312,7 +312,11 @@ msgstr ""
 "---\n"
 "# 来源："
 
-#: internal/parser/volumes.go:74
+#: internal/parser/auth.go:39
+msgid "--insecure cannot be used together with --ca-cert"
+msgstr "--insecure 不能与 --ca-cert 同时使用"
+
+#: internal/parser/volumes.go:73
 msgid "--oss-backend only applies to --type=oss"
 msgstr "--oss-backend 仅适用于 --type=oss"
 
@@ -321,7 +325,7 @@ msgid "0) Enter path to pubfile (or use keys:add <key_path>)"
 msgstr "0) 输入公钥文件路径（或使用 keys:add <key_path>）"
 
 #: internal/commands/ps.go:152 internal/commands/ps.go:168
-#: internal/commands/releases.go:77 internal/commands/releases.go:81
+#: internal/commands/releases.go:76 internal/commands/releases.go:80
 #: internal/commands/utils.go:256
 msgid "<none>"
 msgstr "<无>"
@@ -355,7 +359,7 @@ msgstr "ACME账户邮箱"
 msgid "ACME server URL"
 msgstr "ACME服务器URL"
 
-#: internal/commands/gateways.go:34
+#: internal/commands/gateways.go:33
 msgid "ADDRESSES"
 msgstr "地址"
 
@@ -367,11 +371,11 @@ msgstr "别名"
 msgid "APP"
 msgstr "应用"
 
-#: internal/commands/pts.go:153
+#: internal/commands/pts.go:152
 msgid "AVAILABLE"
 msgstr "可用"
 
-#: internal/parser/volumes.go:111
+#: internal/parser/volumes.go:110
 msgid "Access key id for authentication"
 msgstr "用于身份验证的访问密钥ID"
 
@@ -430,9 +434,9 @@ msgstr "允许将拉取的密钥覆盖到指定路径"
 msgid "An app config info"
 msgstr "应用程序配置信息"
 
-#: internal/commands/releases.go:58 internal/commands/healthchecks.go:75
+#: internal/commands/releases.go:57 internal/commands/healthchecks.go:75
 #: internal/commands/healthchecks.go:92 internal/commands/lifecycles.go:59
-#: internal/commands/apps.go:111 internal/commands/builds.go:30
+#: internal/commands/apps.go:111 internal/commands/builds.go:29
 msgid "App:"
 msgstr "应用："
 
@@ -485,7 +489,7 @@ msgstr "应用服务配置"
 msgid "Applying %s healthcheck... "
 msgstr "正在应用 %s 健康检查... "
 
-#: internal/commands/addons.go:118
+#: internal/commands/addons.go:117
 #, c-format
 msgid "Applying addon %s to %s... "
 msgstr "正在将 addon %s 应用到 %s... "
@@ -495,7 +499,7 @@ msgstr "正在将 addon %s 应用到 %s... "
 msgid "Applying autoscale settings for process type %s on %s... "
 msgstr "正在为进程类型 %s 应用自动伸缩设置（%s）... "
 
-#: internal/commands/gateways.go:90
+#: internal/commands/gateways.go:89
 #, c-format
 msgid "Applying gateway %s to %s... "
 msgstr "正在将 gateway %s 应用到 %s... "
@@ -517,7 +521,7 @@ msgstr "正在应用资源限制... "
 msgid "Applying registry information... "
 msgstr "正在应用 registry 信息... "
 
-#: internal/commands/routes.go:112
+#: internal/commands/routes.go:111
 #, c-format
 msgid "Applying route %s to %s... "
 msgstr "正在将 route %s 应用到 %s... "
@@ -544,7 +548,7 @@ msgstr "归档应用"
 msgid "Archiving %s... "
 msgstr "正在归档 %s... "
 
-#: internal/commands/ps.go:128 internal/commands/pts.go:182
+#: internal/commands/ps.go:128 internal/commands/pts.go:181
 msgid "Args:"
 msgstr "参数："
 
@@ -556,7 +560,7 @@ msgstr "将证书附加到域名"
 msgid "Attach an SSL certificate to a domain"
 msgstr "将SSL证书附加到域名"
 
-#: internal/commands/config.go:325
+#: internal/commands/config.go:324
 msgid "Attach config... "
 msgstr "正在附加配置... "
 
@@ -565,7 +569,7 @@ msgstr "正在附加配置... "
 msgid "Attaching certificate %s to domain %s... "
 msgstr "正在将证书 %s 附加到域名 %s... "
 
-#: internal/parser/auth.go:33
+#: internal/parser/auth.go:35
 msgid "Authenticate against a controller"
 msgstr "对控制器进行身份验证"
 
@@ -597,11 +601,11 @@ msgstr "加速"
 msgid "Bind a domain to an application"
 msgstr "将域名绑定到应用程序"
 
-#: internal/parser/volumes.go:110
+#: internal/parser/volumes.go:109
 msgid "Bucket name in object storage"
 msgstr "对象存储中的存储桶名称"
 
-#: internal/commands/releases.go:61
+#: internal/commands/releases.go:60
 msgid "Build:"
 msgstr "构建："
 
@@ -633,8 +637,8 @@ msgstr "CPU"
 msgid "CREATE"
 msgstr "创建时间"
 
-#: internal/commands/ps.go:188 internal/commands/pts.go:225
-#: internal/commands/domains.go:27 internal/commands/releases.go:33
+#: internal/commands/ps.go:188 internal/commands/pts.go:224
+#: internal/commands/domains.go:27 internal/commands/releases.go:32
 #: internal/commands/apps.go:77 internal/commands/workspaces.go:29
 msgid "CREATED"
 msgstr "创建时间"
@@ -651,12 +655,12 @@ msgstr "自动证书："
 msgid "Clean process types of not used"
 msgstr "清理未使用的进程类型"
 
-#: internal/commands/pts.go:129
+#: internal/commands/pts.go:128
 #, c-format
 msgid "Cleaning process types... but first, %s!\n"
 msgstr "正在清理进程类型...但首先，%s！\n"
 
-#: internal/parser/auth.go:51
+#: internal/parser/auth.go:55
 msgid "Clear the current user session"
 msgstr "清除当前用户会话"
 
@@ -664,7 +668,7 @@ msgstr "清除当前用户会话"
 msgid "Command execution timeout in seconds"
 msgstr "命令执行超时时间（秒）"
 
-#: internal/commands/ps.go:124 internal/commands/pts.go:176
+#: internal/commands/ps.go:124 internal/commands/pts.go:175
 msgid "Command:"
 msgstr "命令："
 
@@ -681,11 +685,11 @@ msgstr "要附加到的域名通用名称（需已存在于系统中）"
 msgid "Common name of the domain to detach from"
 msgstr "要解绑的域名通用名称"
 
-#: internal/commands/releases.go:75
+#: internal/commands/releases.go:74
 msgid "Conditions:"
 msgstr "条件："
 
-#: internal/commands/releases.go:62
+#: internal/commands/releases.go:61
 msgid "Config:"
 msgstr "配置："
 
@@ -702,7 +706,7 @@ msgstr "配置自动证书管理颁发者详情"
 msgid "Connected Domains:"
 msgstr "关联域名："
 
-#: internal/commands/ps.go:122 internal/commands/pts.go:173
+#: internal/commands/ps.go:122 internal/commands/pts.go:172
 msgid "Container:"
 msgstr "容器："
 
@@ -718,7 +722,7 @@ msgstr "未找到任何存储卷。"
 msgid "Create a new application"
 msgstr "创建新应用"
 
-#: internal/parser/volumes.go:67
+#: internal/parser/volumes.go:66
 msgid "Create a volume for the application"
 msgstr "创建应用卷"
 
@@ -726,11 +730,11 @@ msgstr "创建应用卷"
 msgid "Create a workspace"
 msgstr "创建工作空间"
 
-#: internal/commands/certs.go:136 internal/commands/releases.go:63
+#: internal/commands/certs.go:136 internal/commands/releases.go:62
 #: internal/commands/healthchecks.go:77 internal/commands/healthchecks.go:94
 #: internal/commands/lifecycles.go:61 internal/commands/apps.go:118
 #: internal/commands/apps.go:151 internal/commands/workspaces.go:80
-#: internal/commands/builds.go:35
+#: internal/commands/builds.go:34
 msgid "Created:"
 msgstr "创建时间："
 
@@ -769,15 +773,15 @@ msgstr "正在创建应用... "
 msgid "Creating Workspace... "
 msgstr "正在创建工作空间... "
 
-#: internal/commands/builds.go:77
+#: internal/commands/builds.go:76
 msgid "Creating build... "
 msgstr "正在创建构建... "
 
-#: internal/commands/config.go:140
+#: internal/commands/config.go:139
 msgid "Creating config... "
 msgstr "正在创建配置... "
 
-#: internal/commands/addons.go:169
+#: internal/commands/addons.go:168
 msgid "DESCRIPTION"
 msgstr "描述"
 
@@ -789,12 +793,12 @@ msgstr "域名"
 msgid "DOMAINS"
 msgstr "域名"
 
-#: pkg/settings/settings.go:132
+#: pkg/settings/settings.go:131
 #, c-format
 msgid "DRYCC_CA_CERT: %w"
 msgstr "DRYCC_CA_CERT: %w"
 
-#: pkg/settings/settings.go:104
+#: pkg/settings/settings.go:103
 msgid "DRYCC_TOKEN and DRYCC_ENDPOINT must both be set and non-empty"
 msgstr "DRYCC_TOKEN 与 DRYCC_ENDPOINT 必须同时设置且非空"
 
@@ -802,7 +806,7 @@ msgstr "DRYCC_TOKEN 与 DRYCC_ENDPOINT 必须同时设置且非空"
 msgid "Default (30 sec) or controlled by drycc controller."
 msgstr "默认 30 秒，或由 drycc controller 控制。"
 
-#: internal/parser/volumes.go:211
+#: internal/parser/volumes.go:210
 msgid "Delete a volume from the application"
 msgstr "从应用中删除卷"
 
@@ -828,7 +832,7 @@ msgstr "正在删除 git remote %s。\n"
 msgid "Deploy the latest release by process types"
 msgstr "按进程类型部署最新版本"
 
-#: internal/commands/releases.go:114
+#: internal/commands/releases.go:113
 #, c-format
 msgid "Deploying process types... but first, %s!\n"
 msgstr "正在部署进程类型...但首先，%s！\n"
@@ -859,7 +863,7 @@ msgstr "从域名解绑SSL证书"
 msgid "Detach certificate from a domain"
 msgstr "从域名解绑证书"
 
-#: internal/commands/config.go:352
+#: internal/commands/config.go:351
 msgid "Detach config... "
 msgstr "正在分离配置... "
 
@@ -913,7 +917,7 @@ msgstr "显示客户端版本"
 msgid "Display help information"
 msgstr "显示帮助信息"
 
-#: internal/parser/auth.go:69
+#: internal/parser/auth.go:73
 msgid "Display the current user"
 msgstr "显示当前登录用户"
 
@@ -921,7 +925,7 @@ msgstr "显示当前登录用户"
 msgid "Displays the client version"
 msgstr "显示客户端版本信息"
 
-#: internal/parser/auth.go:70
+#: internal/parser/auth.go:74
 msgid "Displays the currently logged in user"
 msgstr "显示当前登录用户信息"
 
@@ -970,10 +974,6 @@ msgstr "启用应用路由功能"
 msgid "Enables autodeploy for an app"
 msgstr "启用应用自动部署"
 
-#: internal/parser/auth.go:40
-msgid "Enables or disables SSL certificate verification for API requests"
-msgstr "启用/禁用API请求的SSL证书验证"
-
 #: internal/commands/autodeploy.go:37
 #, c-format
 msgid "Enabling autodeploy for %s... "
@@ -999,7 +999,7 @@ msgstr "正在为 %s 启用仅 HTTPS 请求... "
 msgid "Enabling routing for %s... "
 msgstr "正在为 %s 启用路由... "
 
-#: internal/parser/volumes.go:109
+#: internal/parser/volumes.go:108
 msgid "Endpoint url for object storage service"
 msgstr "对象存储服务端点URL"
 
@@ -1016,12 +1016,12 @@ msgstr "请输入公钥文件路径： "
 msgid "Error when running 'git %s'\n"
 msgstr "运行 'git %s' 时出错\n"
 
-#: internal/commands/ps.go:187 internal/commands/pts.go:224
+#: internal/commands/ps.go:187 internal/commands/pts.go:223
 #: internal/commands/tls.go:33
 msgid "Events:"
 msgstr "事件："
 
-#: internal/commands/releases.go:67
+#: internal/commands/releases.go:66
 msgid "Exception:"
 msgstr "异常："
 
@@ -1034,7 +1034,7 @@ msgstr "在容器中执行命令"
 msgid "Expand %s to %s... "
 msgstr "正在将 %s 扩容到 %s... "
 
-#: internal/parser/volumes.go:143
+#: internal/parser/volumes.go:142
 msgid "Expand a volume capacity for the application"
 msgstr "扩展应用卷容量"
 
@@ -1063,7 +1063,7 @@ msgstr ""
 msgid "FEATURES"
 msgstr "特性"
 
-#: internal/parser/auth.go:76
+#: internal/parser/auth.go:80
 msgid "Fetch detailed user information"
 msgstr "获取用户详细信息"
 
@@ -1079,7 +1079,7 @@ msgstr "指纹："
 msgid "Force TLS settings to HTTPS-only redirection"
 msgstr "强制TLS设置为HTTPS重定向"
 
-#: internal/parser/volumes.go:113
+#: internal/parser/volumes.go:112
 msgid "Force a path-style endpoint to be used"
 msgstr "强制使用路径风格的端点"
 
@@ -1091,11 +1091,11 @@ msgstr "强制部署"
 msgid "Found the following SSH public keys:"
 msgstr "找到以下 SSH 公钥："
 
-#: internal/commands/pts.go:153
+#: internal/commands/pts.go:152
 msgid "GARBAGE"
 msgstr "待清理"
 
-#: internal/commands/routes.go:34
+#: internal/commands/routes.go:33
 msgid "GATEWAYS"
 msgstr "网关"
 
@@ -1142,8 +1142,8 @@ msgid ""
 "%s`\n"
 msgstr "如果之后想为此应用添加 git remote，请使用 `drycc git remote -a %s`\n"
 
-#: internal/commands/ps.go:123 internal/commands/pts.go:174
-#: internal/commands/builds.go:33
+#: internal/commands/ps.go:123 internal/commands/pts.go:173
+#: internal/commands/builds.go:32
 msgid "Image:"
 msgstr "镜像："
 
@@ -1161,13 +1161,13 @@ msgid "Issuer:"
 msgstr "颁发者："
 
 #: internal/commands/tags.go:38 internal/commands/keys.go:35
-#: internal/commands/labels.go:28 internal/commands/addons.go:84
+#: internal/commands/labels.go:28 internal/commands/addons.go:83
 #: internal/commands/token.go:35
 msgid "KEY"
 msgstr "键"
 
-#: internal/commands/routes.go:34 internal/commands/addons.go:34
-#: internal/commands/addons.go:169
+#: internal/commands/routes.go:33 internal/commands/addons.go:33
+#: internal/commands/addons.go:168
 msgid "KIND"
 msgstr "类型"
 
@@ -1191,7 +1191,7 @@ msgstr "上次状态："
 msgid "Lifecycle:"
 msgstr "生命周期："
 
-#: internal/commands/pts.go:188
+#: internal/commands/pts.go:187
 msgid "Limits:"
 msgstr "资源限制："
 
@@ -1307,7 +1307,7 @@ msgstr "列出服务器规格信息"
 msgid "List tags for an application"
 msgstr "列出应用标签"
 
-#: internal/parser/volumes.go:159
+#: internal/parser/volumes.go:158
 msgid "List volumes in the application"
 msgstr "列出应用卷"
 
@@ -1348,7 +1348,7 @@ msgstr "列出控制器可见的令牌"
 msgid "Lists workspaces for current user"
 msgstr "列出当前用户的工作空间"
 
-#: internal/commands/pts.go:205
+#: internal/commands/pts.go:204
 msgid "Liveness:"
 msgstr "存活探针："
 
@@ -1361,11 +1361,11 @@ msgstr "已登录为 %s\n"
 msgid "Logged out"
 msgstr "已登出"
 
-#: internal/parser/auth.go:34
+#: internal/parser/auth.go:36
 msgid "Logs in by authenticating against a controller"
 msgstr "通过控制器身份验证登录"
 
-#: internal/parser/auth.go:52
+#: internal/parser/auth.go:56
 msgid "Logs out from a controller and clears the user session"
 msgstr "退出控制器并清除用户会话"
 
@@ -1377,7 +1377,7 @@ msgstr "最大值"
 msgid "MEMORY"
 msgstr "内存"
 
-#: internal/commands/ps.go:188 internal/commands/pts.go:225
+#: internal/commands/ps.go:188 internal/commands/pts.go:224
 msgid "MESSAGE"
 msgstr "消息"
 
@@ -1413,7 +1413,7 @@ msgstr "管理应用生命周期"
 msgid "Manage applications used to provide services"
 msgstr "管理服务型应用"
 
-#: internal/parser/auth.go:13
+#: internal/parser/auth.go:15
 msgid "Manage authentication"
 msgstr "管理身份验证"
 
@@ -1497,7 +1497,7 @@ msgstr "管理应用容器标签"
 msgid "Manage user tokens"
 msgstr "管理用户令牌"
 
-#: internal/parser/volumes.go:19
+#: internal/parser/volumes.go:18
 msgid "Manage volumes for your applications"
 msgstr "管理应用卷"
 
@@ -1537,7 +1537,7 @@ msgid ""
 "after having failed"
 msgstr "探测失败后需连续成功的最小次数（判定为成功）"
 
-#: internal/parser/volumes.go:259
+#: internal/parser/volumes.go:258
 msgid "Mount a volume to process of the application"
 msgstr "将卷挂载到应用进程"
 
@@ -1545,15 +1545,15 @@ msgstr "将卷挂载到应用进程"
 msgid "Mounting volume... "
 msgstr "正在挂载存储卷... "
 
-#: internal/commands/pts.go:194
+#: internal/commands/pts.go:193
 msgid "Mounts:"
 msgstr "挂载点："
 
-#: internal/commands/ps.go:228 internal/commands/pts.go:153
+#: internal/commands/ps.go:228 internal/commands/pts.go:152
 #: internal/commands/services.go:40 internal/commands/certs.go:36
 #: internal/commands/volumes.go:275 internal/commands/workspaces.go:29
-#: internal/commands/gateways.go:34 internal/commands/routes.go:34
-#: internal/commands/addons.go:34 internal/commands/addons.go:169
+#: internal/commands/gateways.go:33 internal/commands/routes.go:33
+#: internal/commands/addons.go:33 internal/commands/addons.go:168
 msgid "NAME"
 msgstr "名称"
 
@@ -1596,11 +1596,11 @@ msgstr ""
 "名称：%s\n"
 "\n"
 
-#: internal/commands/addons.go:167
+#: internal/commands/addons.go:166
 msgid "No addon classes found."
 msgstr "未找到 addon 类别。"
 
-#: internal/commands/addons.go:32
+#: internal/commands/addons.go:31
 #, c-format
 msgid "No addons found in %s app."
 msgstr "在 %s 应用中未找到 addon。"
@@ -1626,7 +1626,7 @@ msgstr "无证书"
 msgid "No domains found in %s app."
 msgstr "在 %s 应用中未找到域名。"
 
-#: internal/commands/gateways.go:32
+#: internal/commands/gateways.go:31
 #, c-format
 msgid "No gateways found in %s app."
 msgstr "在 %s 应用中未找到网关。"
@@ -1650,7 +1650,7 @@ msgstr "在 %s 应用中未找到生命周期处理器。"
 msgid "No limits found in %s app."
 msgstr "在 %s 应用中未找到资源限制。"
 
-#: internal/commands/ps.go:226 internal/commands/pts.go:151
+#: internal/commands/ps.go:226 internal/commands/pts.go:150
 #, c-format
 msgid "No processes found in %s app."
 msgstr "在 %s 应用中未找到进程。"
@@ -1660,12 +1660,12 @@ msgstr "在 %s 应用中未找到进程。"
 msgid "No registries found in %s app."
 msgstr "在 %s 应用中未找到 registry。"
 
-#: internal/commands/releases.go:31
+#: internal/commands/releases.go:30
 #, c-format
 msgid "No releases found in %s app."
 msgstr "在 %s 应用中未找到发布。"
 
-#: internal/commands/routes.go:32
+#: internal/commands/routes.go:31
 #, c-format
 msgid "No routes found in %s app."
 msgstr "在 %s 应用中未找到路由。"
@@ -1684,7 +1684,7 @@ msgstr "在 %s 应用中未找到标签。"
 msgid "No workspaces found."
 msgstr "未找到工作空间。"
 
-#: internal/commands/pts.go:212
+#: internal/commands/pts.go:211
 msgid "Node-Selectors:"
 msgstr "节点选择器："
 
@@ -1692,8 +1692,8 @@ msgstr "节点选择器："
 msgid "OWNER"
 msgstr "所有者"
 
-#: internal/commands/config.go:209 internal/commands/config.go:426
-#: internal/commands/config.go:463
+#: internal/commands/config.go:208 internal/commands/config.go:425
+#: internal/commands/config.go:462
 msgid "Only one of ptype and group can be selected."
 msgstr "ptype 和 group 只能指定其中一个。"
 
@@ -1726,15 +1726,15 @@ msgstr "路径"
 msgid "PERCENT"
 msgstr "百分比"
 
-#: internal/commands/limits.go:29 internal/commands/addons.go:34
+#: internal/commands/limits.go:29 internal/commands/addons.go:33
 msgid "PLAN"
 msgstr "套餐"
 
-#: internal/commands/services.go:40 internal/commands/gateways.go:34
+#: internal/commands/services.go:40 internal/commands/gateways.go:33
 msgid "PORT"
 msgstr "端口"
 
-#: internal/commands/services.go:40 internal/commands/gateways.go:34
+#: internal/commands/services.go:40 internal/commands/gateways.go:33
 msgid "PROTOCOL"
 msgstr "协议"
 
@@ -1758,11 +1758,11 @@ msgstr "将标准输入传递给容器"
 msgid "Password:"
 msgstr "密码："
 
-#: internal/parser/volumes.go:107
+#: internal/parser/volumes.go:106
 msgid "Path that is exported by the nfs server"
 msgstr "NFS服务器导出的路径"
 
-#: internal/parser/auth.go:41
+#: internal/parser/auth.go:45
 msgid "Path to a PEM CA certificate file used to verify the controller"
 msgstr "用于验证控制器的 PEM CA 证书文件路径"
 
@@ -1794,7 +1794,7 @@ msgstr "显示特定构建版本信息"
 msgid "Print information about a specific release"
 msgstr "显示特定版本信息"
 
-#: internal/parser/volumes.go:185
+#: internal/parser/volumes.go:184
 msgid "Print information about a volume"
 msgstr "显示卷信息"
 
@@ -1911,15 +1911,15 @@ msgstr "查询符合指定CPU核心数的配额方案"
 msgid "Query plans that meet the specified spec id, see [specs] subcommand."
 msgstr "查询符合指定规格ID的配额方案，使用[specs]子命令查看可用规格"
 
-#: internal/commands/ps.go:228 internal/commands/pts.go:153
+#: internal/commands/ps.go:228 internal/commands/pts.go:152
 msgid "READY"
 msgstr "就绪"
 
-#: internal/commands/ps.go:188 internal/commands/pts.go:225
+#: internal/commands/ps.go:188 internal/commands/pts.go:224
 msgid "REASON"
 msgstr "原因"
 
-#: internal/commands/ps.go:228 internal/commands/pts.go:153
+#: internal/commands/ps.go:228 internal/commands/pts.go:152
 msgid "RELEASE"
 msgstr "发布"
 
@@ -1931,7 +1931,7 @@ msgstr "资源"
 msgid "RESTARTS"
 msgstr "重启次数"
 
-#: internal/commands/pts.go:209
+#: internal/commands/pts.go:208
 msgid "Readiness:"
 msgstr "就绪探针："
 
@@ -2034,7 +2034,7 @@ msgstr "正在移除 %s（%s）... "
 msgid "Removing %s... "
 msgstr "正在移除 %s... "
 
-#: internal/commands/addons.go:138
+#: internal/commands/addons.go:137
 #, c-format
 msgid "Removing addon %s from %s... "
 msgstr "正在移除 addon %s（%s）... "
@@ -2044,11 +2044,11 @@ msgstr "正在移除 addon %s（%s）... "
 msgid "Removing autoscale for process type %s on %s... "
 msgstr "正在移除进程类型 %s 的自动伸缩配置（%s）... "
 
-#: internal/commands/config.go:169
+#: internal/commands/config.go:168
 msgid "Removing config... "
 msgstr "正在移除配置... "
 
-#: internal/commands/gateways.go:110
+#: internal/commands/gateways.go:109
 #, c-format
 msgid "Removing gateway %s from %s... "
 msgstr "正在移除 gateway %s（%s）... "
@@ -2062,7 +2062,7 @@ msgstr "正在移除健康检查... "
 msgid "Removing labels on %s... "
 msgstr "正在移除 %s 上的标签... "
 
-#: internal/commands/routes.go:132
+#: internal/commands/routes.go:131
 #, c-format
 msgid "Removing route %s from %s... "
 msgstr "正在移除 route %s（%s）... "
@@ -2084,7 +2084,7 @@ msgstr "重启应用或进程类型"
 msgid "Restart application process types"
 msgstr "重启应用进程类型"
 
-#: internal/commands/pts.go:105
+#: internal/commands/pts.go:104
 #, c-format
 msgid "Restarting process types... but first, %s!\n"
 msgstr "正在重启进程类型...但首先，%s！\n"
@@ -2101,11 +2101,11 @@ msgstr "回滚到之前版本"
 msgid "Role:"
 msgstr "角色："
 
-#: internal/commands/releases.go:141
+#: internal/commands/releases.go:140
 msgid "Rolling back one release... "
 msgstr "正在回滚一个发布... "
 
-#: internal/commands/releases.go:143
+#: internal/commands/releases.go:142
 #, c-format
 msgid "Rolling back to v%d... "
 msgstr "正在回滚到 v%d... "
@@ -2139,7 +2139,7 @@ msgstr "在临时应用容器内部运行命令"
 msgid "SAN"
 msgstr "SAN"
 
-#: internal/commands/routes.go:34
+#: internal/commands/routes.go:33
 msgid "SERVICES"
 msgstr "服务"
 
@@ -2151,15 +2151,15 @@ msgstr "大小"
 msgid "SPEC"
 msgstr "规格"
 
-#: internal/commands/ps.go:228 internal/commands/pts.go:153
+#: internal/commands/ps.go:228 internal/commands/pts.go:152
 msgid "STARTED"
 msgstr "启动时间"
 
-#: internal/commands/ps.go:228 internal/commands/releases.go:33
+#: internal/commands/ps.go:228 internal/commands/releases.go:32
 msgid "STATE"
 msgstr "状态"
 
-#: internal/commands/releases.go:33
+#: internal/commands/releases.go:32
 msgid "SUMMARY"
 msgstr "摘要"
 
@@ -2175,7 +2175,7 @@ msgstr "缩放进程类型的副本数"
 msgid "Scales an application's processes by type"
 msgstr "按类型缩放应用进程"
 
-#: internal/commands/pts.go:71
+#: internal/commands/pts.go:70
 #, c-format
 msgid "Scaling process types... but first, %s!\n"
 msgstr "正在伸缩进程类型...但首先，%s！\n"
@@ -2186,7 +2186,7 @@ msgid ""
 "specified."
 msgstr "以逗号分隔的搜索关键词，需满足所有指定条件"
 
-#: internal/parser/volumes.go:112
+#: internal/parser/volumes.go:111
 msgid "Secret access key for authentication"
 msgstr "认证密钥（Secret Access Key）"
 
@@ -2198,7 +2198,7 @@ msgstr "选择要附加配置组的环境组"
 msgid "Selects environment groups to detach an app ptype"
 msgstr "选择要分离配置组的环境组"
 
-#: internal/parser/volumes.go:230
+#: internal/parser/volumes.go:229
 msgid "Serve a WebDAV service for the volume"
 msgstr "为卷提供WebDAV服务"
 
@@ -2455,7 +2455,7 @@ msgstr ""
 msgid "Sets termination grace period for an application"
 msgstr "设置应用终止宽限期"
 
-#: internal/commands/builds.go:31
+#: internal/commands/builds.go:30
 msgid "Sha:"
 msgstr "Sha："
 
@@ -2513,6 +2513,10 @@ msgstr "显示附加到应用程序的 addon 的连接详情（如主机、端�
 msgid "Simulate an update, only print the version info."
 msgstr "模拟更新，仅显示版本信息"
 
+#: internal/parser/auth.go:44
+msgid "Skip TLS certificate verification (not recommended; prefer --ca-cert)"
+msgstr "跳过 TLS 证书校验（不推荐；优先使用 --ca-cert）"
+
 #: internal/parser/apps.go:223
 msgid ""
 "Skips the prompt for the application name. \n"
@@ -2529,7 +2533,7 @@ msgstr "跳过工作空间名称提示"
 msgid "Specify if the logs should be streamed"
 msgstr "指定是否实时流式输出日志"
 
-#: internal/commands/builds.go:34
+#: internal/commands/builds.go:33
 msgid "Stack:"
 msgstr "构建栈："
 
@@ -2545,11 +2549,11 @@ msgstr "正在启动 WebDAV 文件访问服务 "
 msgid "Starts At:"
 msgstr "生效时间："
 
-#: internal/commands/pts.go:201
+#: internal/commands/pts.go:200
 msgid "Startup:"
 msgstr "启动探针："
 
-#: internal/commands/ps.go:144 internal/commands/releases.go:60
+#: internal/commands/ps.go:144 internal/commands/releases.go:59
 #: internal/commands/apps.go:132
 msgid "State:"
 msgstr "状态："
@@ -2570,7 +2574,7 @@ msgstr "主题备用名称："
 msgid "Subject:"
 msgstr "主题："
 
-#: internal/commands/releases.go:65
+#: internal/commands/releases.go:64
 msgid "Summary:"
 msgstr "摘要："
 
@@ -2615,7 +2619,7 @@ msgstr "目标CPU使用率百分比"
 msgid "The Drycc command-line client issues API calls to a Drycc controller"
 msgstr "Drycc命令行客户端向Drycc控制器发出API调用"
 
-#: internal/parser/volumes.go:114
+#: internal/parser/volumes.go:113
 msgid ""
 "The FUSE backend for object storage mounts: mountpoint or geesefs (default "
 "mountpoint)"
@@ -2665,17 +2669,17 @@ msgstr "工作空间的联系邮箱"
 msgid ""
 "The controller certificate could not be verified. If the platform uses the "
 "default self-signed certificate, pass the platform CA with --ca-cert or "
-"retry with --ssl-verify=false."
+"retry with --insecure."
 msgstr ""
 "无法验证控制器证书。如果平台使用默认自签名证书，请通过 --ca-cert 提供平台 "
-"CA，或使用 --ssl-verify=false 重试。"
+"CA，或使用 --insecure 重试。"
 
 #: internal/parser/workspaces.go:133
 msgid "The email address of the user to invite"
 msgstr "要邀请用户的邮箱地址"
 
 #: internal/parser/shortcuts.go:53 internal/parser/apps.go:150
-#: internal/parser/volumes.go:256
+#: internal/parser/volumes.go:255
 msgid "The filesystem path"
 msgstr "文件系统路径"
 
@@ -2714,7 +2718,7 @@ msgid ""
 msgstr ""
 "健康检查探针，例如 'startup_probe'、'liveness_probe' 或 'readiness_probe'"
 
-#: internal/parser/volumes.go:106
+#: internal/parser/volumes.go:105
 msgid "The hostname or ip address of the nfs server"
 msgstr "NFS服务器的主机名或IP地址"
 
@@ -2745,7 +2749,7 @@ msgstr "要应用到进程类型的配额方案ID"
 #: internal/parser/workspaces.go:94 internal/parser/addons.go:24
 #: internal/parser/addons.go:48 internal/parser/addons.go:154
 #: internal/parser/tokens.go:22 internal/parser/tokens.go:40
-#: internal/parser/volumes.go:27 internal/parser/volumes.go:166
+#: internal/parser/volumes.go:26 internal/parser/volumes.go:165
 msgid "The maximum number of results to display"
 msgstr "最多显示结果数量"
 
@@ -2797,7 +2801,7 @@ msgstr "SSL证书私钥"
 #: internal/parser/tags.go:60 internal/parser/tags.go:100
 #: internal/parser/tags.go:131 internal/parser/pts.go:62
 #: internal/parser/pts.go:120 internal/parser/pts.go:157
-#: internal/parser/volumes.go:255 internal/parser/volumes.go:280
+#: internal/parser/volumes.go:254 internal/parser/volumes.go:279
 msgid "The process name as defined in your Procfile"
 msgstr "Procfile中定义的进程名称"
 
@@ -2946,7 +2950,7 @@ msgstr "路由唯一名称"
 #: internal/parser/apps.go:162 internal/parser/apps.go:182
 #: internal/parser/apps.go:199 internal/parser/apps.go:222
 #: internal/parser/apps.go:245 internal/parser/addons.go:23
-#: internal/parser/volumes.go:26
+#: internal/parser/volumes.go:25
 msgid "The uniquely identifiable name for the application"
 msgstr "应用唯一标识名称"
 
@@ -3008,25 +3012,25 @@ msgid "The version for which the timeout needs to be listed"
 msgstr "要查询对应版本的超时设置"
 
 #: internal/parser/shortcuts.go:52 internal/parser/apps.go:149
-#: internal/parser/volumes.go:63 internal/parser/volumes.go:139
-#: internal/parser/volumes.go:234 internal/parser/volumes.go:254
-#: internal/parser/volumes.go:279
+#: internal/parser/volumes.go:62 internal/parser/volumes.go:138
+#: internal/parser/volumes.go:233 internal/parser/volumes.go:253
+#: internal/parser/volumes.go:278
 msgid "The volume name"
 msgstr "卷名称"
 
-#: internal/parser/volumes.go:182
+#: internal/parser/volumes.go:181
 msgid "The volume name to be info"
 msgstr "要查询信息的卷名称"
 
-#: internal/parser/volumes.go:208
+#: internal/parser/volumes.go:207
 msgid "The volume name to be removed"
 msgstr "要移除的卷名称"
 
-#: internal/parser/volumes.go:64 internal/parser/volumes.go:140
+#: internal/parser/volumes.go:63 internal/parser/volumes.go:139
 msgid "The volume size, such as '500G'"
 msgstr "卷容量（如 '500G'）"
 
-#: internal/parser/volumes.go:105
+#: internal/parser/volumes.go:104
 msgid "The volume type, such as csi, nfs, oss"
 msgstr "卷类型（如 csi, nfs, oss）"
 
@@ -3074,7 +3078,7 @@ msgstr "类型："
 msgid "UID:"
 msgstr "UID："
 
-#: internal/commands/pts.go:153
+#: internal/commands/pts.go:152
 msgid "UP-TO-DATE"
 msgstr "已更新"
 
@@ -3099,10 +3103,10 @@ msgstr "用户名"
 msgid "UUID"
 msgstr "UUID"
 
-#: internal/commands/releases.go:59 internal/commands/tls.go:23
+#: internal/commands/releases.go:58 internal/commands/tls.go:23
 #: internal/commands/volumes.go:53 internal/commands/healthchecks.go:76
 #: internal/commands/healthchecks.go:93 internal/commands/lifecycles.go:60
-#: internal/commands/apps.go:113 internal/commands/builds.go:32
+#: internal/commands/apps.go:113 internal/commands/builds.go:31
 msgid "UUID:"
 msgstr "UUID："
 
@@ -3119,7 +3123,7 @@ msgstr "正在解档 %s... "
 msgid "Unbinds a domain for an application"
 msgstr "解除应用与域名的绑定"
 
-#: internal/parser/volumes.go:283
+#: internal/parser/volumes.go:282
 msgid "Unmount a volume from process of the application"
 msgstr "从应用进程卸载卷"
 
@@ -3190,11 +3194,11 @@ msgstr "正在将 workflow cli 从 %s 更新到 %s... "
 msgid "Update workflow cli to latest release"
 msgstr "更新Workflow CLI到最新版本"
 
-#: internal/commands/certs.go:137 internal/commands/releases.go:64
+#: internal/commands/certs.go:137 internal/commands/releases.go:63
 #: internal/commands/healthchecks.go:78 internal/commands/healthchecks.go:95
 #: internal/commands/lifecycles.go:62 internal/commands/apps.go:119
 #: internal/commands/apps.go:152 internal/commands/workspaces.go:81
-#: internal/commands/builds.go:36
+#: internal/commands/builds.go:35
 msgid "Updated:"
 msgstr "更新时间："
 
@@ -3221,7 +3225,7 @@ msgid "Username:"
 msgstr "用户名："
 
 #: internal/commands/tags.go:38 internal/commands/labels.go:28
-#: internal/commands/addons.go:84
+#: internal/commands/addons.go:83
 msgid "VALUE"
 msgstr "值"
 
@@ -3229,7 +3233,7 @@ msgstr "值"
 msgid "VCPUS"
 msgstr "虚拟 CPU"
 
-#: internal/commands/releases.go:33
+#: internal/commands/releases.go:32
 msgid "VERSION"
 msgstr "版本"
 
@@ -3237,7 +3241,7 @@ msgstr "版本"
 msgid "Value:"
 msgstr "值："
 
-#: internal/commands/releases.go:69
+#: internal/commands/releases.go:68
 msgid "Version:"
 msgstr "版本："
 
@@ -3273,7 +3277,7 @@ msgstr "工作空间"
 msgid "Waiting for login... "
 msgstr "等待登录... "
 
-#: internal/commands/builds.go:69
+#: internal/commands/builds.go:68
 msgid ""
 "Warning: Both .drycc/ and Procfile found. .drycc/ takes priority and "
 "Procfile will be ignored. Consider removing Procfile if it's no longer "
@@ -3332,7 +3336,7 @@ msgstr "您是 %s，位于 %s，工作空间 %s\n"
 msgid "You are already running the most recent version."
 msgstr "您已在运行最新版本。"
 
-#: internal/commands/releases.go:87
+#: internal/commands/releases.go:86
 msgid "action:"
 msgstr "动作："
 
@@ -3366,15 +3370,15 @@ msgstr "浏览器登录返回了无效 token"
 msgid "browser login timed out waiting for authorization"
 msgstr "浏览器登录等待授权超时"
 
-#: internal/commands/builds.go:222
+#: internal/commands/builds.go:221
 msgid "cancel the build create action"
 msgstr "已取消构建创建操作"
 
-#: internal/commands/builds.go:237
+#: internal/commands/builds.go:236
 msgid "cancel the build fetch action"
 msgstr "已取消构建拉取操作"
 
-#: internal/commands/config.go:443 internal/commands/config.go:484
+#: internal/commands/config.go:442 internal/commands/config.go:483
 msgid "cancel the config action"
 msgstr "已取消配置操作"
 
@@ -3383,15 +3387,15 @@ msgstr "已取消配置操作"
 msgid "cancel the creation of %s's token, aborting"
 msgstr "已取消创建 %s 的 token，操作中止"
 
-#: internal/commands/releases.go:111
+#: internal/commands/releases.go:110
 msgid "cancel the deploy action"
 msgstr "已取消部署操作"
 
-#: internal/commands/pts.go:102
+#: internal/commands/pts.go:101
 msgid "cancel the restart action"
 msgstr "已取消重启操作"
 
-#: pkg/settings/settings.go:56
+#: pkg/settings/settings.go:55
 #, c-format
 msgid ""
 "client configuration file not found at: %s\n"
@@ -3450,11 +3454,11 @@ msgstr "默认的容器镜像"
 #: internal/commands/apps.go:287 internal/commands/apps.go:308
 #: internal/commands/apps.go:374 internal/commands/workspaces.go:141
 #: internal/commands/workspaces.go:161 internal/commands/workspaces.go:181
-#: internal/commands/gateways.go:100 internal/commands/gateways.go:120
-#: internal/commands/routes.go:122 internal/commands/routes.go:142
-#: internal/commands/addons.go:128 internal/commands/addons.go:148
-#: internal/commands/token.go:136 internal/commands/builds.go:86
-#: internal/commands/builds.go:122
+#: internal/commands/gateways.go:99 internal/commands/gateways.go:119
+#: internal/commands/routes.go:121 internal/commands/routes.go:141
+#: internal/commands/addons.go:127 internal/commands/addons.go:147
+#: internal/commands/token.go:136 internal/commands/builds.go:85
+#: internal/commands/builds.go:121
 msgid "done"
 msgstr "完成"
 
@@ -3468,8 +3472,8 @@ msgstr "完成\n"
 #: internal/commands/timeouts.go:67 internal/commands/timeouts.go:100
 #: internal/commands/healthchecks.go:143 internal/commands/healthchecks.go:187
 #: internal/commands/lifecycles.go:102 internal/commands/lifecycles.go:140
-#: internal/commands/config.go:150 internal/commands/config.go:194
-#: internal/commands/config.go:341 internal/commands/config.go:368
+#: internal/commands/config.go:149 internal/commands/config.go:193
+#: internal/commands/config.go:340 internal/commands/config.go:367
 msgid ""
 "done\n"
 "\n"
@@ -3477,8 +3481,8 @@ msgstr ""
 "完成\n"
 "\n"
 
-#: internal/commands/pts.go:82 internal/commands/pts.go:119
-#: internal/commands/pts.go:143 internal/commands/releases.go:129
+#: internal/commands/pts.go:81 internal/commands/pts.go:118
+#: internal/commands/pts.go:142 internal/commands/releases.go:128
 #: internal/commands/apps.go:351
 #, c-format
 msgid "done in %ds\n"
@@ -3494,52 +3498,52 @@ msgstr "完成，%s 现为 role=%s alerts=%v（%s）\n"
 msgid "done, created %s\n"
 msgstr "完成，已创建 %s\n"
 
-#: internal/commands/releases.go:154
+#: internal/commands/releases.go:153
 #, c-format
 msgid "done, v%d\n"
 msgstr "完成，v%d\n"
 
-#: pkg/settings/settings.go:150
+#: pkg/settings/settings.go:149
 msgid ""
 "environment settings are read-only; set DRYCC_WORKSPACE to change the "
 "workspace"
 msgstr "环境变量设置为只读；请设置 DRYCC_WORKSPACE 来更改工作空间"
 
-#: internal/commands/releases.go:89
+#: internal/commands/releases.go:88
 msgid "exception:"
 msgstr "异常："
 
-#: internal/commands/builds.go:155
+#: internal/commands/builds.go:154
 #, c-format
 msgid "failed to create config directory: %w"
 msgstr "创建配置目录失败：%w"
 
-#: internal/commands/builds.go:145
+#: internal/commands/builds.go:144
 #, c-format
 msgid "failed to create directory: %w"
 msgstr "创建目录失败：%w"
 
-#: internal/commands/builds.go:185
+#: internal/commands/builds.go:184
 #, c-format
 msgid "failed to marshal pipeline config: %w"
 msgstr "序列化 pipeline 配置失败：%w"
 
-#: internal/commands/builds.go:118
+#: internal/commands/builds.go:117
 #, c-format
 msgid "failed to write Dryccfile: %w"
 msgstr "写入 Dryccfile 失败：%w"
 
-#: internal/commands/builds.go:111
+#: internal/commands/builds.go:110
 #, c-format
 msgid "failed to write Procfile: %w"
 msgstr "写入 Procfile 失败：%w"
 
-#: internal/commands/builds.go:170
+#: internal/commands/builds.go:169
 #, c-format
 msgid "failed to write env file: %w"
 msgstr "写入环境变量文件失败：%w"
 
-#: internal/commands/builds.go:190
+#: internal/commands/builds.go:189
 #, c-format
 msgid "failed to write pipeline file: %w"
 msgstr "写入 pipeline 文件失败：%w"
@@ -3548,17 +3552,17 @@ msgstr "写入 pipeline 文件失败：%w"
 msgid "imports an image and deploys as a new release"
 msgstr "导入镜像并部署为新版本"
 
-#: internal/parser/volumes.go:77
+#: internal/parser/volumes.go:76
 #, c-format
 msgid "invalid --oss-backend %q: must be mountpoint or geesefs"
 msgstr "无效的 --oss-backend %q：必须为 mountpoint 或 geesefs"
 
-#: pkg/settings/settings.go:120
+#: pkg/settings/settings.go:119
 #, c-format
 msgid "invalid DRYCC_RESPONSE_LIMIT value %q: %w"
 msgstr "无效的 DRYCC_RESPONSE_LIMIT 值 %q：%w"
 
-#: pkg/settings/settings.go:111
+#: pkg/settings/settings.go:110
 #, c-format
 msgid "invalid DRYCC_SSL_VERIFY value %q: %w"
 msgstr "无效的 DRYCC_SSL_VERIFY 值 %q：%w"
@@ -3582,20 +3586,20 @@ msgstr ""
 msgid "invalid action: %s, please use 'enable' or 'disable'"
 msgstr "无效的 action：%s，请使用 'enable' 或 'disable'"
 
-#: internal/commands/addons.go:106
+#: internal/commands/addons.go:105
 #, c-format
 msgid "invalid addon configuration: %w"
 msgstr "无效的 addon 配置：%w"
 
-#: internal/commands/addons.go:112
+#: internal/commands/addons.go:111
 msgid "invalid addon configuration: missing kind"
 msgstr "无效的 addon 配置：缺少 kind"
 
-#: internal/commands/addons.go:109
+#: internal/commands/addons.go:108
 msgid "invalid addon configuration: missing name"
 msgstr "无效的 addon 配置：缺少 name"
 
-#: internal/commands/addons.go:115
+#: internal/commands/addons.go:114
 msgid "invalid addon configuration: missing plan"
 msgstr "无效的 addon 配置：缺少 plan"
 
@@ -3604,12 +3608,12 @@ msgstr "无效的 addon 配置：缺少 plan"
 msgid "invalid browser login Location %q: %w"
 msgstr "无效的浏览器登录 Location %q：%w"
 
-#: internal/commands/gateways.go:83
+#: internal/commands/gateways.go:82
 #, c-format
 msgid "invalid gateway configuration: %w"
 msgstr "无效的 gateway 配置：%w"
 
-#: internal/commands/gateways.go:86
+#: internal/commands/gateways.go:85
 msgid "invalid gateway configuration: missing name"
 msgstr "无效的 gateway 配置：缺少 name"
 
@@ -3624,12 +3628,12 @@ msgid ""
 msgstr ""
 "无效的 probe 类型 %s，必须是以下之一：\"http_get\"、\"exec\"、\"tcp_socket\""
 
-#: internal/commands/routes.go:105
+#: internal/commands/routes.go:104
 #, c-format
 msgid "invalid route configuration: %w"
 msgstr "无效的 route 配置：%w"
 
-#: internal/commands/routes.go:103
+#: internal/commands/routes.go:102
 #, c-format
 msgid ""
 "invalid route configuration: %w\n"
@@ -3638,7 +3642,7 @@ msgstr ""
 "无效的 route 配置：%w\n"
 "（提示：rules 必须是列表，是否忘记 [[rules]] 头部？）"
 
-#: internal/commands/routes.go:108
+#: internal/commands/routes.go:107
 msgid "invalid route configuration: missing name"
 msgstr "无效的 route 配置：缺少 name"
 
@@ -3702,7 +3706,7 @@ msgstr "未指定工作空间，请使用 'drycc workspaces switch' 设置默认
 msgid "probe type %s is invalid. Must be one of %s"
 msgstr "探针类型 %s 无效。必须是 %s 之一"
 
-#: internal/commands/releases.go:88
+#: internal/commands/releases.go:87
 msgid "ptypes:"
 msgstr "ptypes："
 
@@ -3710,7 +3714,7 @@ msgstr "ptypes："
 msgid "skip"
 msgstr "跳过"
 
-#: internal/commands/releases.go:86
+#: internal/commands/releases.go:85
 msgid "state:"
 msgstr "状态："
 
