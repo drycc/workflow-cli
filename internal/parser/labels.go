@@ -25,6 +25,7 @@ func NewLabelsCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(labelsListCommand(cmdr))
 	cmd.AddCommand(labelsSetCommand(cmdr))
 	cmd.AddCommand(labelsUnsetCommand(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 

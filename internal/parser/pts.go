@@ -28,6 +28,7 @@ func NewPtsCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(ptsRestartCommand(cmdr))
 	cmd.AddCommand(ptsScaleCommand(cmdr))
 	cmd.AddCommand(ptsCleanCommand(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 
@@ -98,6 +99,7 @@ func ptsRestartCommand(cmdr *commands.DryccCmd) *cobra.Command {
 
 	cmd.Flags().StringVar(&flags.confirm, "confirm", "", i18n.T(`To proceed, type "yes"`))
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -136,6 +138,7 @@ func ptsScaleCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	appCompletion := completion.AppCompletion{ArgsLen: -1, ConfigFile: &cmdr.ConfigFile}
 	cmd.RegisterFlagCompletionFunc("app", appCompletion.CompletionFunc)
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 

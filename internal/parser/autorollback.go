@@ -23,6 +23,7 @@ func NewAutorollbackCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(autorollbackInfo(cmdr))
 	cmd.AddCommand(autorollbackEnable(cmdr))
 	cmd.AddCommand(autorollbackDisable(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 

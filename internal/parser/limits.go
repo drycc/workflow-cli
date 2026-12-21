@@ -31,6 +31,7 @@ func NewLimitsCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(limitUnsetCommand(cmdr))
 	cmd.AddCommand(limitSpecsCommand(cmdr))
 	cmd.AddCommand(limitPlansCommand(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 
@@ -49,6 +50,7 @@ func limitsListCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	releaseCompletion := completion.ReleaseCompletion{ConfigFile: &cmdr.ConfigFile, AppID: &app}
 	cmd.RegisterFlagCompletionFunc("version", releaseCompletion.CompletionFunc)
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -125,6 +127,7 @@ func limitSpecsCommand(cmdr *commands.DryccCmd) *cobra.Command {
 
 	cmd.Flags().StringVarP(&flags.keywords, "keywords", "k", "", i18n.T("Search keywords separated by commas, matching must satisfy all of the specified."))
 	cmd.Flags().IntVarP(&limit, "limit", "l", 0, i18n.T("The maximum number of results to display"))
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 

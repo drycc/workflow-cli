@@ -192,10 +192,34 @@ automatically.
 vars reused across command constructors. Set via `PersistentFlags` / `Flags`.
 `commands.ResponseLimit(limit)` resolves `0` → user's configured default.
 
-Flags render in declaration order (`cmd.Flags().SortFlags = false` is the repo
-convention). Declare the recommended/safe flags first and unsafe opt-outs (for
-example `--insecure`) last, so `--help` reads in the order users should consider
-them.
+### Flag and argument order
+`--help` is part of the UX: order flags the way a user reasons about the task,
+not the order they happened to be written.
+
+- Positional arguments in `Use` follow the objects: scope first, then the
+  value/action (`certs attach <name> <domain>`, `volumes add <name> <size>`).
+  Optional arguments stay in brackets.
+- Leaf subcommands set `cmd.Flags().SortFlags = false` and declare flags in
+  business order:
+  1. scope/target (`--app`, `--ptype`, `--container`, `--version`),
+  2. primary input (`--remote`, `--path`, `--procfile`, `--mount`, `--lines`),
+  3. behavior modifiers (`--follow`, `--interactive`, `--save`, `--merge`,
+     timeouts),
+  4. destructive overrides (`--force`, `--overwrite`) and the final
+     confirmation (`--confirm`) at the end — when both exist, put `--confirm`
+     after `--force`;
+  5. security opt-outs such as `--insecure` last of all, so the dangerous
+     choice is the last thing users read.
+- Group related flags together (`--nfs-*` before `--oss-*`, probe tuning in
+  Kubernetes order) instead of interleaving unrelated options.
+- Domain/parent commands (`New<Domain>Command`) keep cobra's default sorting for
+  their shared flags: they are inherited by subcommands (`--app`, `--ptype`,
+  `--version`, `--limit`) and forcing declaration order across the local /
+  persistent boundary renders them in the wrong order. Set
+  `cmd.PersistentFlags().SortFlags = false` when several persistent flags are
+  declared.
+- After adding or reordering flags, check `go run . <domain> <cmd> --help` in
+  both locales; tests do not assert help order.
 
 ### Testing
 - Tests are hermetic per `../workflow/AGENTS.md` (Test Discipline); the fake

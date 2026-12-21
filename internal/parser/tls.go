@@ -29,6 +29,7 @@ func NewTLSCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(tlsIssuerCommand(cmdr))
 	cmd.AddCommand(tlsAutoCommand(cmdr))
 	cmd.AddCommand(tlsForceCommand(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 
@@ -130,5 +131,6 @@ func tlsIssuerCommand(cmdr *commands.DryccCmd) *cobra.Command {
 		cmd.MarkFlagRequired(mustFlag)
 	}
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }

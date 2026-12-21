@@ -36,6 +36,7 @@ func NewVolumesCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(volumesServeCommand(cmdr))
 	cmd.AddCommand(volumesMountCommand(cmdr))
 	cmd.AddCommand(volumesUnmountCommand(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 
@@ -164,6 +165,7 @@ func volumesListCommand(cmdr *commands.DryccCmd) *cobra.Command {
 
 	cmd.Flags().IntVarP(&limit, "limit", "l", 0, i18n.T("The maximum number of results to display"))
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 

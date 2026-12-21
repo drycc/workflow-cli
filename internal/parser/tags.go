@@ -36,6 +36,7 @@ func NewTagsCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(tagsListCommand(cmdr))
 	cmd.AddCommand(tagsSetCommand(cmdr))
 	cmd.AddCommand(tagsUnsetCommand(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 
@@ -64,6 +65,7 @@ func tagsListCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.RegisterFlagCompletionFunc("ptype", ptypeCompletion.CompletionFunc)
 	releaseCompletion := completion.ReleaseCompletion{ConfigFile: &cmdr.ConfigFile, AppID: &app}
 	cmd.RegisterFlagCompletionFunc("version", releaseCompletion.CompletionFunc)
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -103,6 +105,7 @@ scheduler-configured metadata.`),
 	ptypeCompletion := completion.PtsCompletion{ArgsLen: -1, ConfigFile: &cmdr.ConfigFile, AppID: &app}
 	cmd.RegisterFlagCompletionFunc("ptype", ptypeCompletion.CompletionFunc)
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -134,5 +137,6 @@ func tagsUnsetCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	ptypeCompletion := completion.PtsCompletion{ArgsLen: -1, ConfigFile: &cmdr.ConfigFile, AppID: &app}
 	cmd.RegisterFlagCompletionFunc("ptype", ptypeCompletion.CompletionFunc)
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }

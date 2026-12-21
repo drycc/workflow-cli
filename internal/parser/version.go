@@ -20,5 +20,6 @@ func NewVersionCommand(cmdr *commands.DryccCmd) *cobra.Command {
 		},
 	}
 	cmd.Flags().BoolVarP(&flags.all, "all", "a", false, i18n.T("list api and controller versions."))
+	cmd.Flags().SortFlags = false
 	return cmd
 }

@@ -31,6 +31,7 @@ func NewCertsCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(certInfoCommand(cmdr))
 	cmd.AddCommand(certAttachCommand(cmdr))
 	cmd.AddCommand(certDetachCommand(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 
@@ -47,6 +48,7 @@ func certsListCommand(cmdr *commands.DryccCmd) *cobra.Command {
 
 	cmd.Flags().IntVarP(&limit, "limit", "l", 0, i18n.T("The maximum number of results to display"))
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 

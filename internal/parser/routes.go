@@ -29,6 +29,7 @@ func NewRoutesCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(routesInfoCommand(cmdr))
 	cmd.AddCommand(routesApplyCommand(cmdr))
 	cmd.AddCommand(routesRemoveCommand(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 
@@ -87,6 +88,7 @@ func routesListCommand(cmdr *commands.DryccCmd) *cobra.Command {
 
 	cmd.Flags().IntVarP(&limit, "limit", "l", 0, i18n.T("The maximum number of results to display"))
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 

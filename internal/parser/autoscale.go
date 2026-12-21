@@ -25,6 +25,7 @@ func NewAutoscaleCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(autoscaleListCommand(cmdr))
 	cmd.AddCommand(autoscaleSetCommand(cmdr))
 	cmd.AddCommand(autoscaleUnsetCommand(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 

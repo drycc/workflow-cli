@@ -28,6 +28,7 @@ func NewPsCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(psExecCommand(cmdr))
 	cmd.AddCommand(psDescribeCommand(cmdr))
 	cmd.AddCommand(psDeleteCommand(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 
@@ -72,9 +73,9 @@ func psLogsCommand(cmdr *commands.DryccCmd) *cobra.Command {
 		},
 	}
 
+	cmd.Flags().StringVar(&flags.container, "container", "", i18n.T("Print the logs of this container"))
 	cmd.Flags().IntVarP(&flags.lines, "lines", "l", 300, i18n.T("The number of lines to display, -1 showing all log lines"))
 	cmd.Flags().BoolVarP(&flags.follow, "follow", "f", false, i18n.T("Specify if the logs should be streamed"))
-	cmd.Flags().StringVar(&flags.container, "container", "", i18n.T("Print the logs of this container"))
 	cmd.Flags().BoolVarP(&flags.previous, "previous", "p", false, i18n.T("Print the logs for the previous instance of the container in a pod if it exists"))
 	cmd.Flags().SortFlags = false
 
@@ -116,6 +117,7 @@ func psExecCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	appCompletion := completion.AppCompletion{ArgsLen: -1, ConfigFile: &cmdr.ConfigFile}
 	cmd.RegisterFlagCompletionFunc("app", appCompletion.CompletionFunc)
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 

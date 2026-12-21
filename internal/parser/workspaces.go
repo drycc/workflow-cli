@@ -45,6 +45,7 @@ func workspacesList(cmdr *commands.DryccCmd) *cobra.Command {
 	}
 
 	cmd.Flags().IntVarP(&limit, "limit", "l", 0, i18n.T("The maximum number of results to display"))
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -69,6 +70,7 @@ func workspacesCreate(cmdr *commands.DryccCmd) *cobra.Command {
 	}
 
 	cmd.Flags().StringVar(&flags.email, "email", "", i18n.T("The contact email for the workspace"))
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -92,6 +94,7 @@ func workspacesInfo(cmdr *commands.DryccCmd) *cobra.Command {
 	}
 
 	cmd.Flags().IntVarP(&limit, "limit", "l", 0, i18n.T("The maximum number of results to display"))
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -118,6 +121,7 @@ func workspacesDelete(cmdr *commands.DryccCmd) *cobra.Command {
 	}
 
 	cmd.Flags().StringVar(&flags.confirm, "confirm", "", i18n.T("Skips the prompt for the workspace name"))
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -201,6 +205,7 @@ func workspacesUpdate(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.Flags().StringVar(&flags.role, "role", "", i18n.T("The role to assign: admin, member, or viewer"))
 	cmd.Flags().StringVar(&flags.alerts, "alerts", "", i18n.T("Enable or disable alerts: true or false"))
 	cmd.RegisterFlagCompletionFunc("role", roleCompletion.CompletionFunc)
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 

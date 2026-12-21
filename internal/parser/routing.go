@@ -25,6 +25,7 @@ func NewRoutingCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(routingInfoCommand(cmdr))
 	cmd.AddCommand(routingEnableCommand(cmdr))
 	cmd.AddCommand(routingDisableCommand(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 

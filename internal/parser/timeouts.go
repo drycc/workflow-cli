@@ -29,6 +29,7 @@ func NewTimeoutsCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(timeoutListCommand(cmdr))
 	cmd.AddCommand(timeoutSetCommand(cmdr))
 	cmd.AddCommand(timeoutUnsetCommand(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 
@@ -45,6 +46,7 @@ func timeoutListCommand(cmdr *commands.DryccCmd) *cobra.Command {
 
 	releaseCompletion := completion.ReleaseCompletion{ConfigFile: &cmdr.ConfigFile, AppID: &app}
 	cmd.RegisterFlagCompletionFunc("version", releaseCompletion.CompletionFunc)
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 

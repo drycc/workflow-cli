@@ -30,6 +30,7 @@ func NewBuildsCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(buildsCreate(cmdr))
 	cmd.AddCommand(buildsFetch(cmdr))
 
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 
@@ -88,6 +89,7 @@ func buildsInfo(cmdr *commands.DryccCmd) *cobra.Command {
 
 	releaseCompletion := completion.ReleaseCompletion{ConfigFile: &cmdr.ConfigFile, AppID: &app}
 	cmd.RegisterFlagCompletionFunc("version", releaseCompletion.CompletionFunc)
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -112,8 +114,8 @@ func buildsFetch(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.Flags().IntVarP(&version, "version", "v", 0, i18n.T("The version for which the build info needs to be displayed"))
 	cmd.Flags().StringVarP(&flags.procfile, "procfile", "p", "Procfile", i18n.T("A YAML file used to supply a Procfile to the application"))
 	cmd.Flags().StringVarP(&flags.dryccPath, "dryccpath", "d", ".drycc", i18n.T("Drycc config path to the application"))
-	cmd.Flags().StringVarP(&flags.confirm, "confirm", "", "", i18n.T(`To proceed, type "yes"`))
 	cmd.Flags().BoolVarP(&flags.save, "save", "", false, i18n.T("Save process info to the local"))
+	cmd.Flags().StringVarP(&flags.confirm, "confirm", "", "", i18n.T(`To proceed, type "yes"`))
 	cmd.Flags().SortFlags = false
 
 	releaseCompletion := completion.ReleaseCompletion{ConfigFile: &cmdr.ConfigFile, AppID: &app}

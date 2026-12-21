@@ -27,6 +27,7 @@ func NewDomainsCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(domainsListCommand(cmdr))
 	cmd.AddCommand(domainsAddCommand(cmdr))
 	cmd.AddCommand(domainsRemoveCommand(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 
@@ -42,6 +43,7 @@ func domainsListCommand(cmdr *commands.DryccCmd) *cobra.Command {
 
 	cmd.Flags().IntVarP(&limit, "limit", "l", 0, i18n.T("The maximum number of results to display"))
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -64,6 +66,7 @@ func domainsAddCommand(cmdr *commands.DryccCmd) *cobra.Command {
 
 	ptypeCompletion := completion.PtsCompletion{ArgsLen: -1, ConfigFile: &cmdr.ConfigFile, AppID: &app}
 	cmd.RegisterFlagCompletionFunc("ptype", ptypeCompletion.CompletionFunc)
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 

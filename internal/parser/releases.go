@@ -39,6 +39,7 @@ func NewReleasesCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(releasesInfoCommand(cmdr))
 	cmd.AddCommand(releasesDeployCommand(cmdr))
 	cmd.AddCommand(releasesRollbackCommand(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 

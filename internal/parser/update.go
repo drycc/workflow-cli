@@ -19,5 +19,6 @@ func NewUpdateCommand(cmdr *commands.DryccCmd) *cobra.Command {
 		},
 	}
 	cmd.Flags().BoolVarP(&dryRun, "dry-run", "d", false, i18n.T("Simulate an update, only print the version info."))
+	cmd.Flags().SortFlags = false
 	return cmd
 }

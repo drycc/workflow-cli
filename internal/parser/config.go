@@ -48,6 +48,7 @@ func NewConfigCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(configPushCommand(cmdr))
 	cmd.AddCommand(configAttachCommand(cmdr))
 	cmd.AddCommand(configDetachCommand(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 
@@ -70,6 +71,7 @@ func configInfoCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.RegisterFlagCompletionFunc("group", configGroupCompletion.CompletionFunc)
 	releaseCompletion := completion.ReleaseCompletion{ConfigFile: &cmdr.ConfigFile, AppID: &app}
 	cmd.RegisterFlagCompletionFunc("version", releaseCompletion.CompletionFunc)
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -153,8 +155,8 @@ read by foreman to load the local environment for your app.`),
 	}
 
 	cmd.Flags().StringVarP(&configFlags.ptype, "ptype", "p", "", i18n.T("The ptype for which the config needs to be pull"))
-	cmd.Flags().IntVarP(&version, "version", "v", 0, i18n.T("The version for which the config needs to be pull"))
 	cmd.Flags().StringVarP(&configFlags.group, "group", "g", "", i18n.T("The group for which the config needs to be pull"))
+	cmd.Flags().IntVarP(&version, "version", "v", 0, i18n.T("The version for which the config needs to be pull"))
 	cmd.Flags().StringVar(&flags.path, "path", ".env", i18n.T("A path leading to an environment file"))
 	cmd.Flags().BoolVarP(&flags.interactive, "interactive", "i", false, i18n.T("Prompts for each value to be overwritten"))
 	cmd.Flags().BoolVarP(&flags.overwrite, "overwrite", "o", false, i18n.T("Allows you to have the pull overwrite keys to the path"))

@@ -28,7 +28,7 @@ func NewHealthchecksCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	}
 
 	cmd.PersistentFlags().StringVarP(&app, "app", "a", "", i18n.T("The uniquely identifiable name of the application"))
-	cmd.PersistentFlags().StringVarP(&healthchecksFlags.ptype, "ptype", "p", "", i18n.T("The ptype for which the health check needs to be listed"))
+	cmd.Flags().StringVarP(&healthchecksFlags.ptype, "ptype", "p", "", i18n.T("The ptype for which the health check needs to be listed"))
 	cmd.Flags().IntVarP(&version, "version", "v", 0, i18n.T("The version for which the health check needs to be listed"))
 
 	appCompletion := completion.AppCompletion{ArgsLen: -1, ConfigFile: &cmdr.ConfigFile}
@@ -41,6 +41,7 @@ func NewHealthchecksCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(healthchecksList(cmdr))
 	cmd.AddCommand(healthchecksSet(cmdr))
 	cmd.AddCommand(healthchecksUnset(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 
@@ -53,10 +54,12 @@ func healthchecksList(cmdr *commands.DryccCmd) *cobra.Command {
 		},
 	}
 
+	cmd.Flags().StringVarP(&healthchecksFlags.ptype, "ptype", "p", "", i18n.T("The ptype for which the health check needs to be listed"))
 	cmd.Flags().IntVarP(&version, "version", "v", 0, i18n.T("The version for which the health check needs to be listed"))
 
 	releaseCompletion := completion.ReleaseCompletion{ConfigFile: &cmdr.ConfigFile, AppID: &app}
 	cmd.RegisterFlagCompletionFunc("version", releaseCompletion.CompletionFunc)
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -183,8 +186,8 @@ port number to perform the socket connection on the Container.
 	cmd.Flags().StringVar(&flags.path, "path", "/", i18n.T("The relative URL path for 'http_get' probes"))
 	cmd.Flags().StringVar(&flags.headers, "headers", "", i18n.T("The HTTP headers to send for 'http_get' probes, separated by commas"))
 	cmd.Flags().IntVar(&flags.initialDelay, "initial-delay-timeout", 50, i18n.T("The initial delay timeout for the probe"))
-	cmd.Flags().IntVar(&flags.timeout, "timeout-seconds", 50, i18n.T("The number of seconds after which the probe times out"))
 	cmd.Flags().IntVar(&flags.period, "period-seconds", 10, i18n.T("How often (in seconds) to perform the probe"))
+	cmd.Flags().IntVar(&flags.timeout, "timeout-seconds", 50, i18n.T("The number of seconds after which the probe times out"))
 	cmd.Flags().IntVar(&flags.successThresh, "success-threshold", 1, i18n.T("Minimum consecutive successes for the probe to be considered successful after having failed"))
 	cmd.Flags().IntVar(&flags.failureThresh, "failure-threshold", 3, i18n.T("Minimum consecutive successes for the probe to be considered failed after having succeeded"))
 	cmd.Flags().SortFlags = false
@@ -226,6 +229,7 @@ func healthchecksUnset(cmdr *commands.DryccCmd) *cobra.Command {
 	ptypeCompletion := completion.PtsCompletion{ArgsLen: -1, ConfigFile: &cmdr.ConfigFile, AppID: &app}
 	cmd.RegisterFlagCompletionFunc("ptype", ptypeCompletion.CompletionFunc)
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 

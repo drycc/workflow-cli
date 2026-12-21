@@ -28,6 +28,7 @@ func NewGatewaysCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(gatewaysInfo(cmdr))
 	cmd.AddCommand(gatewaysApply(cmdr))
 	cmd.AddCommand(gatewaysRemove(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 
@@ -44,6 +45,7 @@ func gatewaysList(cmdr *commands.DryccCmd) *cobra.Command {
 
 	cmd.Flags().IntVarP(&limit, "limit", "l", 0, i18n.T("The maximum number of results to display"))
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 

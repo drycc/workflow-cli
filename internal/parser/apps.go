@@ -58,6 +58,7 @@ func appsCreate(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.Flags().StringVarP(&flags.remote, "remote", "r", "drycc", i18n.T("Name of remote to create"))
 	cmd.Flags().BoolVar(&flags.noRemote, "no-remote", false, i18n.T("Do not create a 'drycc' git remote"))
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -74,6 +75,7 @@ func appsList(cmdr *commands.DryccCmd) *cobra.Command {
 
 	cmd.Flags().IntVarP(&limit, "limit", "l", 0, i18n.T("Maximum number of results to display"))
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -92,6 +94,7 @@ func appsInfo(cmdr *commands.DryccCmd) *cobra.Command {
 
 	appCompletion := completion.AppCompletion{ArgsLen: -1, ConfigFile: &cmdr.ConfigFile}
 	cmd.RegisterFlagCompletionFunc("app", appCompletion.CompletionFunc)
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -110,6 +113,7 @@ func appsQuota(cmdr *commands.DryccCmd) *cobra.Command {
 
 	appCompletion := completion.AppCompletion{ArgsLen: -1, ConfigFile: &cmdr.ConfigFile}
 	cmd.RegisterFlagCompletionFunc("app", appCompletion.CompletionFunc)
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -128,6 +132,7 @@ func appsOpen(cmdr *commands.DryccCmd) *cobra.Command {
 
 	appCompletion := completion.AppCompletion{ArgsLen: -1, ConfigFile: &cmdr.ConfigFile}
 	cmd.RegisterFlagCompletionFunc("app", appCompletion.CompletionFunc)
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -166,6 +171,7 @@ func appsRun(cmdr *commands.DryccCmd) *cobra.Command {
 
 	appCompletion := completion.AppCompletion{ArgsLen: -1, ConfigFile: &cmdr.ConfigFile}
 	cmd.RegisterFlagCompletionFunc("app", appCompletion.CompletionFunc)
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -183,6 +189,7 @@ func appsArchive(cmdr *commands.DryccCmd) *cobra.Command {
 
 	appCompletion := completion.AppCompletion{ArgsLen: -1, ConfigFile: &cmdr.ConfigFile}
 	cmd.RegisterFlagCompletionFunc("app", appCompletion.CompletionFunc)
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -200,6 +207,7 @@ func appsUnarchive(cmdr *commands.DryccCmd) *cobra.Command {
 
 	appCompletion := completion.AppCompletion{ArgsLen: -1, ConfigFile: &cmdr.ConfigFile}
 	cmd.RegisterFlagCompletionFunc("app", appCompletion.CompletionFunc)
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -224,6 +232,7 @@ func appsDestroy(cmdr *commands.DryccCmd) *cobra.Command {
 
 	appCompletion := completion.AppCompletion{ArgsLen: -1, ConfigFile: &cmdr.ConfigFile}
 	cmd.RegisterFlagCompletionFunc("app", appCompletion.CompletionFunc)
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -246,5 +255,6 @@ func appsTransfer(cmdr *commands.DryccCmd) *cobra.Command {
 
 	appCompletion := completion.AppCompletion{ArgsLen: -1, ConfigFile: &cmdr.ConfigFile}
 	cmd.RegisterFlagCompletionFunc("app", appCompletion.CompletionFunc)
+	cmd.Flags().SortFlags = false
 	return cmd
 }

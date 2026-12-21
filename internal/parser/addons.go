@@ -32,6 +32,7 @@ func NewAddonsCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(addonsApplyCommand(cmdr))
 	cmd.AddCommand(addonsRemoveCommand(cmdr))
 	cmd.AddCommand(addonsClassesCommand(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 
@@ -47,6 +48,7 @@ func addonsListCommand(cmdr *commands.DryccCmd) *cobra.Command {
 
 	cmd.Flags().IntVarP(&limit, "limit", "l", 0, i18n.T("The maximum number of results to display"))
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -153,5 +155,6 @@ func addonsClassesCommand(cmdr *commands.DryccCmd) *cobra.Command {
 
 	cmd.Flags().IntVarP(&limit, "limit", "l", 0, i18n.T("The maximum number of results to display"))
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }

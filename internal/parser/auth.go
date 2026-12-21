@@ -78,5 +78,6 @@ func authWhoami(cmdr *commands.DryccCmd) *cobra.Command {
 	}
 
 	cmd.Flags().BoolVarP(&flags.all, "all", "a", false, i18n.T("Fetch detailed user information"))
+	cmd.Flags().SortFlags = false
 	return cmd
 }

@@ -21,6 +21,7 @@ func NewGitCommand(cmdr *commands.DryccCmd) *cobra.Command {
 
 	cmd.AddCommand(gitRemote(cmdr))
 	cmd.AddCommand(gitRemove(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 

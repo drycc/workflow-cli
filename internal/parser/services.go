@@ -28,6 +28,7 @@ func NewServicesCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(servicesInfo(cmdr))
 	cmd.AddCommand(servicesApply(cmdr))
 	cmd.AddCommand(servicesRemove(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 
@@ -44,6 +45,7 @@ func servicesList(cmdr *commands.DryccCmd) *cobra.Command {
 
 	cmd.Flags().IntVarP(&limit, "limit", "l", 0, i18n.T("The maximum number of results to display"))
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 

@@ -24,6 +24,7 @@ func NewAutodeployCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	cmd.AddCommand(autodeployInfo(cmdr))
 	cmd.AddCommand(autodeployEnable(cmdr))
 	cmd.AddCommand(autodeployDisable(cmdr))
+	cmd.PersistentFlags().SortFlags = false
 	return cmd
 }
 

@@ -38,6 +38,7 @@ func tokensListCommand(cmdr *commands.DryccCmd) *cobra.Command {
 	}
 
 	cmd.Flags().IntVarP(&limit, "limit", "l", 0, i18n.T("The maximum number of results to display"))
+	cmd.Flags().SortFlags = false
 	return cmd
 }
 
@@ -89,5 +90,6 @@ func tokensRemoveCommand(cmdr *commands.DryccCmd) *cobra.Command {
 
 	cmd.Flags().StringVarP(&flags.confirm, "confirm", "", "", i18n.T(`To proceed, type "yes"`))
 
+	cmd.Flags().SortFlags = false
 	return cmd
 }
