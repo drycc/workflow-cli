@@ -29,7 +29,7 @@ type PsShortcuts struct{}
 // Create returns a slice of authentication-related shortcut commands.
 func (a *AuthShortcuts) Create(cmdr *commands.DryccCmd) []*cobra.Command {
 	login := authLogin(cmdr)
-	login.Example = "drycc login http://drycc.local3.dryccapp.com/"
+	login.Example = "drycc login https://drycc.local3.dryccapp.com/"
 
 	logout := authLogout(cmdr)
 	logout.Example = "drycc auth logout"

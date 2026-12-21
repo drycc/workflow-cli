@@ -23,20 +23,22 @@ func NewAuthCommand(cmdr *commands.DryccCmd) *cobra.Command {
 func authLogin(cmdr *commands.DryccCmd) *cobra.Command {
 	var flags struct {
 		sslVerify bool
+		caCert    string
 	}
 
 	cmd := &cobra.Command{
 		Use:     "login <controller>",
 		Args:    cobra.ExactArgs(1),
-		Example: "drycc auth login http://drycc.local3.dryccapp.com/",
+		Example: "drycc auth login https://drycc.local3.dryccapp.com/",
 		Short:   i18n.T("Authenticate against a controller"),
 		Long:    i18n.T("Logs in by authenticating against a controller"),
 		RunE: func(_ *cobra.Command, args []string) error {
 			controller := args[0]
-			return cmdr.Login(controller, flags.sslVerify)
+			return cmdr.Login(controller, flags.sslVerify, flags.caCert)
 		},
 	}
 	cmd.Flags().BoolVar(&flags.sslVerify, "ssl-verify", true, i18n.T("Enables or disables SSL certificate verification for API requests"))
+	cmd.Flags().StringVar(&flags.caCert, "ca-cert", "", i18n.T("Path to a PEM CA certificate file used to verify the controller"))
 	cmd.Flags().SortFlags = false
 	return cmd
 }

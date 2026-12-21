@@ -25,6 +25,7 @@ type settingsFile struct {
 	Token      string `json:"token"`
 	Limit      int    `json:"response_limit"`
 	Workspace  string `json:"workspace"`
+	CACert     string `json:"ca_cert,omitempty"`
 }
 
 // Settings is the settings object created from the settings file.
@@ -33,6 +34,7 @@ type Settings struct {
 	Limit     int
 	Client    *drycc.Client
 	Workspace string
+	CACert    string
 	readOnly  bool
 }
 
@@ -65,9 +67,14 @@ Are you logged in? Use 'drycc login' or 'drycc register' to get started`, filena
 		return nil, err
 	}
 
-	c, err := drycc.New(sF.VerifySSL, sF.Controller, sF.Token)
+	c, err := drycc.New(sF.VerifySSL, normalizeControllerURLWithWarning(sF.Controller), sF.Token)
 	if err != nil {
 		return nil, err
+	}
+	if sF.CACert != "" {
+		if err := c.SetCACertFile(sF.CACert); err != nil {
+			return nil, err
+		}
 	}
 
 	// Set a custom user agent
@@ -77,6 +84,7 @@ Are you logged in? Use 'drycc login' or 'drycc register' to get started`, filena
 	settings.Username = sF.Username
 	settings.Client = c
 	settings.Workspace = sF.Workspace
+	settings.CACert = sF.CACert
 
 	// If users have defined a custom response limit, respect it.
 	if sF.Limit > 0 {
@@ -111,9 +119,15 @@ func loadEnvironment(token, endpoint string) (*Settings, error) {
 		limit = parsed
 	}
 
-	client, err := drycc.New(verifySSL, endpoint, token)
+	client, err := drycc.New(verifySSL, normalizeControllerURLWithWarning(endpoint), token)
 	if err != nil {
 		return nil, err
+	}
+	caCert := os.Getenv("DRYCC_CA_CERT")
+	if caCert != "" {
+		if err := client.SetCACertFile(caCert); err != nil {
+			return nil, fmt.Errorf("DRYCC_CA_CERT: %w", err)
+		}
 	}
 	client.UserAgent = UserAgent
 
@@ -122,6 +136,7 @@ func loadEnvironment(token, endpoint string) (*Settings, error) {
 		Limit:     limit,
 		Client:    client,
 		Workspace: os.Getenv("DRYCC_WORKSPACE"),
+		CACert:    caCert,
 		readOnly:  true,
 	}, nil
 }
@@ -132,10 +147,11 @@ func (s *Settings) Save(cf string) (string, error) {
 		return "", fmt.Errorf("environment settings are read-only; set DRYCC_WORKSPACE to change the workspace")
 	}
 
+	controller, _ := NormalizeControllerURL(s.Client.ControllerURL.String())
 	settings := settingsFile{
 		Username: s.Username, VerifySSL: s.Client.VerifySSL,
-		Controller: s.Client.ControllerURL.String(), Token: s.Client.Token, Limit: s.Limit,
-		Workspace: s.Workspace,
+		Controller: controller, Token: s.Client.Token, Limit: s.Limit,
+		Workspace: s.Workspace, CACert: s.CACert,
 	}
 
 	settingsContents, err := json.Marshal(settings)

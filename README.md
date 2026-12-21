@@ -66,6 +66,17 @@ $ drycc login https://drycc.example.com
 
 Complete the sign-in in the browser window that opens. The CLI waits for authorization and then saves the session in `~/.drycc/client.json` by default.
 
+Controller URLs always use HTTPS: omitting the scheme defaults to `https://`, and `http://` URLs in existing profiles or `DRYCC_ENDPOINT` are upgraded to `https://` with a warning. On clusters using the default self-signed platform certificate, either trust the platform certificate or disable verification:
+
+```console
+# self-signed platform certificate
+$ kubectl get secret drycc-tls -o jsonpath='{.data.tls\.crt}' | base64 -d > drycc-ca.crt
+$ drycc login https://drycc.example.com --ca-cert drycc-ca.crt
+
+# or accept an unverified connection
+$ drycc login https://drycc.example.com --ssl-verify=false
+```
+
 From an authenticated workstation, create an additional Controller token with `drycc tokens add ci`. After confirmation, this command also uses browser login. Copy the new token immediately: it is printed only once and cannot be displayed again later.
 
 ### CI and other non-interactive environments
@@ -85,6 +96,7 @@ Set `DRYCC_TOKEN` to the raw Controller token value and `DRYCC_ENDPOINT` to the 
 | --- | --- |
 | `DRYCC_TOKEN` | Required raw Controller token. |
 | `DRYCC_ENDPOINT` | Required Controller URL. |
+| `DRYCC_CA_CERT` | Optional path to a PEM CA certificate file used to verify the controller. |
 | `DRYCC_WORKSPACE` | Optional default workspace. Commands that already require a workspace read this value in environment mode; use it instead of saving a workspace with `drycc workspaces switch`. |
 | `DRYCC_SSL_VERIFY` | Optional boolean for TLS certificate verification; defaults to `true`. |
 | `DRYCC_USER` | Optional username used when displaying the current session. |

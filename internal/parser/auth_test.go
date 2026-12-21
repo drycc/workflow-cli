@@ -10,8 +10,10 @@ import (
 func TestAuthLoginAcceptsControllerWithoutPasswordFlags(t *testing.T) {
 	cmd := authLogin(&commands.DryccCmd{})
 	assert.NoError(t, cmd.ParseFlags(nil))
-	assert.NoError(t, cmd.ValidateArgs([]string{"http://drycc.local3.dryccapp.com/"}))
+	assert.NoError(t, cmd.ValidateArgs([]string{"https://drycc.local3.dryccapp.com/"}))
 	assert.NoError(t, cmd.ValidateRequiredFlags())
+	assert.NotNil(t, cmd.Flags().Lookup("ca-cert"))
+	assert.Contains(t, cmd.Example, "https://")
 
 	for _, name := range []string{"username", "password"} {
 		assert.Nil(t, cmd.Flags().Lookup(name), "unexpected --%s flag", name)

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: EMAIL\n"
-"POT-Creation-Date: 2026-12-04 23:28+0800\n"
+"POT-Creation-Date: 2026-12-21 17:00+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,6 +21,13 @@ msgstr ""
 msgid ""
 "  # List all available plugins\n"
 "  drycc plugins list"
+msgstr ""
+
+#: internal/commands/auth.go:19 pkg/settings/normalize.go:32
+#, c-format
+msgid ""
+"!    WARNING: controller URL %s uses http, which is no longer supported; "
+"using %s"
 msgstr ""
 
 #: internal/parser/builds.go:66 internal/parser/builds.go:113
@@ -139,7 +146,7 @@ msgstr ""
 msgid "Attach an SSL certificate to a domain"
 msgstr ""
 
-#: internal/parser/auth.go:32
+#: internal/parser/auth.go:33
 msgid "Authenticate against a controller"
 msgstr ""
 
@@ -167,7 +174,7 @@ msgstr ""
 msgid "Clean process types of not used"
 msgstr ""
 
-#: internal/parser/auth.go:49
+#: internal/parser/auth.go:51
 msgid "Clear the current user session"
 msgstr ""
 
@@ -267,7 +274,7 @@ msgstr ""
 msgid "Display help information"
 msgstr ""
 
-#: internal/parser/auth.go:67
+#: internal/parser/auth.go:69
 msgid "Display the current user"
 msgstr ""
 
@@ -275,7 +282,7 @@ msgstr ""
 msgid "Displays the client version"
 msgstr ""
 
-#: internal/parser/auth.go:68
+#: internal/parser/auth.go:70
 msgid "Displays the currently logged in user"
 msgstr ""
 
@@ -303,7 +310,7 @@ msgstr ""
 msgid "Enables autodeploy for an app"
 msgstr ""
 
-#: internal/parser/auth.go:39
+#: internal/parser/auth.go:40
 msgid "Enables or disables SSL certificate verification for API requests"
 msgstr ""
 
@@ -330,7 +337,7 @@ msgid ""
 "read by foreman to load the local environment for your app."
 msgstr ""
 
-#: internal/parser/auth.go:74
+#: internal/parser/auth.go:76
 msgid "Fetch detailed user information"
 msgstr ""
 
@@ -509,11 +516,11 @@ msgstr ""
 msgid "Lists workspaces for current user"
 msgstr ""
 
-#: internal/parser/auth.go:33
+#: internal/parser/auth.go:34
 msgid "Logs in by authenticating against a controller"
 msgstr ""
 
-#: internal/parser/auth.go:50
+#: internal/parser/auth.go:52
 msgid "Logs out from a controller and clears the user session"
 msgstr ""
 
@@ -665,7 +672,7 @@ msgstr ""
 msgid "Mount a volume to process of the application"
 msgstr ""
 
-#: internal/parser/apps.go:58 internal/parser/git.go:42
+#: internal/parser/git.go:42 internal/parser/apps.go:58
 msgid "Name of remote to create"
 msgstr ""
 
@@ -705,11 +712,15 @@ msgstr ""
 msgid "Path that is exported by the nfs server"
 msgstr ""
 
+#: internal/parser/auth.go:41
+msgid "Path to a PEM CA certificate file used to verify the controller"
+msgstr ""
+
 #: cmd/root.go:40
 msgid "Path to configuration file"
 msgstr ""
 
-#: internal/parser/addons.go:104 internal/parser/routes.go:65
+#: internal/parser/routes.go:65 internal/parser/addons.go:104
 msgid "Path to the TOML configuration file"
 msgstr ""
 
@@ -1262,11 +1273,18 @@ msgstr ""
 msgid "The contact email for the workspace"
 msgstr ""
 
+#: internal/commands/auth.go:64
+msgid ""
+"The controller certificate could not be verified. If the platform uses the "
+"default self-signed certificate, pass the platform CA with --ca-cert or "
+"retry with --ssl-verify=false."
+msgstr ""
+
 #: internal/parser/workspaces.go:133
 msgid "The email address of the user to invite"
 msgstr ""
 
-#: internal/parser/apps.go:150 internal/parser/shortcuts.go:53
+#: internal/parser/shortcuts.go:53 internal/parser/apps.go:150
 #: internal/parser/volumes.go:254
 msgid "The filesystem path"
 msgstr ""
@@ -1325,18 +1343,18 @@ msgstr ""
 msgid "The limit plan id to apply to the process type"
 msgstr ""
 
-#: internal/parser/addons.go:24 internal/parser/addons.go:48
-#: internal/parser/addons.go:154 internal/parser/certs.go:23
-#: internal/parser/certs.go:48 internal/parser/domains.go:22
-#: internal/parser/domains.go:43 internal/parser/gateways.go:22
-#: internal/parser/gateways.go:45 internal/parser/limits.go:127
-#: internal/parser/limits.go:151 internal/parser/releases.go:33
-#: internal/parser/releases.go:62 internal/parser/routes.go:23
-#: internal/parser/routes.go:88 internal/parser/services.go:22
-#: internal/parser/services.go:45 internal/parser/tokens.go:22
-#: internal/parser/tokens.go:40 internal/parser/volumes.go:25
-#: internal/parser/volumes.go:164 internal/parser/workspaces.go:24
-#: internal/parser/workspaces.go:47 internal/parser/workspaces.go:94
+#: internal/parser/certs.go:23 internal/parser/certs.go:48
+#: internal/parser/domains.go:22 internal/parser/domains.go:43
+#: internal/parser/gateways.go:22 internal/parser/gateways.go:45
+#: internal/parser/limits.go:127 internal/parser/limits.go:151
+#: internal/parser/routes.go:23 internal/parser/routes.go:88
+#: internal/parser/services.go:22 internal/parser/services.go:45
+#: internal/parser/releases.go:33 internal/parser/releases.go:62
+#: internal/parser/workspaces.go:24 internal/parser/workspaces.go:47
+#: internal/parser/workspaces.go:94 internal/parser/addons.go:24
+#: internal/parser/addons.go:48 internal/parser/addons.go:154
+#: internal/parser/tokens.go:22 internal/parser/tokens.go:40
+#: internal/parser/volumes.go:25 internal/parser/volumes.go:164
 msgid "The maximum number of results to display"
 msgstr ""
 
@@ -1359,7 +1377,7 @@ msgstr ""
 msgid "The number of lines to display, -1 showing all log lines"
 msgstr ""
 
-#: internal/parser/pts.go:121 internal/parser/shortcuts.go:95
+#: internal/parser/shortcuts.go:95 internal/parser/pts.go:121
 msgid "The number of processes"
 msgstr ""
 
@@ -1380,10 +1398,10 @@ msgstr ""
 msgid "The private key of the SSL certificate"
 msgstr ""
 
-#: internal/parser/pts.go:62 internal/parser/pts.go:120
-#: internal/parser/pts.go:157 internal/parser/shortcuts.go:94
-#: internal/parser/tags.go:26 internal/parser/tags.go:60
-#: internal/parser/tags.go:100 internal/parser/tags.go:131
+#: internal/parser/shortcuts.go:94 internal/parser/tags.go:26
+#: internal/parser/tags.go:60 internal/parser/tags.go:100
+#: internal/parser/tags.go:131 internal/parser/pts.go:62
+#: internal/parser/pts.go:120 internal/parser/pts.go:157
 #: internal/parser/volumes.go:253 internal/parser/volumes.go:278
 msgid "The process name as defined in your Procfile"
 msgstr ""
@@ -1489,7 +1507,7 @@ msgstr ""
 msgid "The role to assign: admin, member, or viewer"
 msgstr ""
 
-#: internal/parser/apps.go:151 internal/parser/shortcuts.go:54
+#: internal/parser/shortcuts.go:54 internal/parser/apps.go:151
 msgid "The shell command to run inside the container"
 msgstr ""
 
@@ -1517,22 +1535,22 @@ msgstr ""
 msgid "The unique name of the route"
 msgstr ""
 
-#: internal/parser/addons.go:23 internal/parser/apps.go:91
+#: internal/parser/autodeploy.go:20 internal/parser/autorollback.go:19
+#: internal/parser/autoscale.go:21 internal/parser/builds.go:21
+#: internal/parser/builds.go:64 internal/parser/certs.go:22
+#: internal/parser/config.go:29 internal/parser/domains.go:21
+#: internal/parser/gateways.go:21 internal/parser/git.go:18
+#: internal/parser/labels.go:21 internal/parser/limits.go:21
+#: internal/parser/ps.go:21 internal/parser/ps.go:112
+#: internal/parser/registry.go:26 internal/parser/routes.go:22
+#: internal/parser/routing.go:20 internal/parser/services.go:21
+#: internal/parser/tags.go:25 internal/parser/timeouts.go:21
+#: internal/parser/pts.go:21 internal/parser/pts.go:134
+#: internal/parser/releases.go:32 internal/parser/apps.go:91
 #: internal/parser/apps.go:109 internal/parser/apps.go:127
 #: internal/parser/apps.go:162 internal/parser/apps.go:182
 #: internal/parser/apps.go:199 internal/parser/apps.go:222
-#: internal/parser/apps.go:245 internal/parser/autodeploy.go:20
-#: internal/parser/autorollback.go:19 internal/parser/autoscale.go:21
-#: internal/parser/builds.go:21 internal/parser/builds.go:64
-#: internal/parser/certs.go:22 internal/parser/config.go:29
-#: internal/parser/domains.go:21 internal/parser/gateways.go:21
-#: internal/parser/git.go:18 internal/parser/labels.go:21
-#: internal/parser/limits.go:21 internal/parser/ps.go:21
-#: internal/parser/ps.go:112 internal/parser/pts.go:21
-#: internal/parser/pts.go:134 internal/parser/registry.go:26
-#: internal/parser/releases.go:32 internal/parser/routes.go:22
-#: internal/parser/routing.go:20 internal/parser/services.go:21
-#: internal/parser/tags.go:25 internal/parser/timeouts.go:21
+#: internal/parser/apps.go:245 internal/parser/addons.go:23
 #: internal/parser/volumes.go:24
 msgid "The uniquely identifiable name for the application"
 msgstr ""
@@ -1594,7 +1612,7 @@ msgstr ""
 msgid "The version for which the timeout needs to be listed"
 msgstr ""
 
-#: internal/parser/apps.go:149 internal/parser/shortcuts.go:52
+#: internal/parser/shortcuts.go:52 internal/parser/apps.go:149
 #: internal/parser/volumes.go:61 internal/parser/volumes.go:137
 #: internal/parser/volumes.go:232 internal/parser/volumes.go:252
 #: internal/parser/volumes.go:277
@@ -1736,6 +1754,13 @@ msgstr ""
 
 #: internal/parser/apps.go:163
 msgid "Volume mounts in format 'volume:path'"
+msgstr ""
+
+#: internal/commands/builds.go:67
+msgid ""
+"Warning: Both .drycc/ and Procfile found. .drycc/ takes priority and "
+"Procfile will be ignored. Consider removing Procfile if it's no longer "
+"needed."
 msgstr ""
 
 #: internal/parser/addons.go:143

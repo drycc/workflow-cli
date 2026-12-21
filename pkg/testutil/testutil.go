@@ -25,7 +25,7 @@ type TestServer struct {
 func NewTestServer() *TestServer {
 	// test server
 	mux := http.NewServeMux()
-	server := httptest.NewServer(mux)
+	server := httptest.NewTLSServer(mux)
 
 	return &TestServer{
 		Server: server,

@@ -43,6 +43,8 @@ WORFLOW_CLI_FILES=()
 WORFLOW_CLI_DEFAULT_LOCATIONS=(
   "cmd"
   "internal/parser"
+  "internal/commands"
+  "pkg/settings"
 )
 
 generate_pot="false"

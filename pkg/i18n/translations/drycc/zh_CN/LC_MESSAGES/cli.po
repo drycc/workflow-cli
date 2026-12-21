@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL\n"
-"POT-Creation-Date: 2026-12-04 23:28+0800\n"
+"POT-Creation-Date: 2026-12-21 17:00+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,6 +24,13 @@ msgid ""
 msgstr ""
 "  # 列出所有可用插件\n"
 "  drycc plugins list"
+
+#: internal/commands/auth.go:19 pkg/settings/normalize.go:32
+#, c-format
+msgid ""
+"!    WARNING: controller URL %s uses http, which is no longer supported; "
+"using %s"
+msgstr "!    警告：控制器 URL %s 使用了 http，已不再支持；正在改用 %s"
 
 #: internal/parser/builds.go:66 internal/parser/builds.go:113
 msgid "A YAML file used to supply a Procfile to the application"
@@ -142,7 +149,7 @@ msgstr "将证书附加到域名"
 msgid "Attach an SSL certificate to a domain"
 msgstr "将SSL证书附加到域名"
 
-#: internal/parser/auth.go:32
+#: internal/parser/auth.go:33
 msgid "Authenticate against a controller"
 msgstr "对控制器进行身份验证"
 
@@ -170,7 +177,7 @@ msgstr "CA密钥机密"
 msgid "Clean process types of not used"
 msgstr "清理未使用的进程类型"
 
-#: internal/parser/auth.go:49
+#: internal/parser/auth.go:51
 msgid "Clear the current user session"
 msgstr "清除当前用户会话"
 
@@ -273,7 +280,7 @@ msgstr "显示客户端版本"
 msgid "Display help information"
 msgstr "显示帮助信息"
 
-#: internal/parser/auth.go:67
+#: internal/parser/auth.go:69
 msgid "Display the current user"
 msgstr "显示当前登录用户"
 
@@ -281,7 +288,7 @@ msgstr "显示当前登录用户"
 msgid "Displays the client version"
 msgstr "显示客户端版本信息"
 
-#: internal/parser/auth.go:68
+#: internal/parser/auth.go:70
 msgid "Displays the currently logged in user"
 msgstr "显示当前登录用户信息"
 
@@ -309,7 +316,7 @@ msgstr "启用应用路由功能"
 msgid "Enables autodeploy for an app"
 msgstr "启用应用自动部署"
 
-#: internal/parser/auth.go:39
+#: internal/parser/auth.go:40
 msgid "Enables or disables SSL certificate verification for API requests"
 msgstr "启用/禁用API请求的SSL证书验证"
 
@@ -341,7 +348,7 @@ msgstr ""
 "或存储在本地名为.env的文件中。该文件可被foreman读取\n"
 "以加载应用的本地环境。"
 
-#: internal/parser/auth.go:74
+#: internal/parser/auth.go:76
 msgid "Fetch detailed user information"
 msgstr "获取用户详细信息"
 
@@ -526,11 +533,11 @@ msgstr "列出控制器可见的令牌"
 msgid "Lists workspaces for current user"
 msgstr "列出当前用户的工作空间"
 
-#: internal/parser/auth.go:33
+#: internal/parser/auth.go:34
 msgid "Logs in by authenticating against a controller"
 msgstr "通过控制器身份验证登录"
 
-#: internal/parser/auth.go:50
+#: internal/parser/auth.go:52
 msgid "Logs out from a controller and clears the user session"
 msgstr "退出控制器并清除用户会话"
 
@@ -682,7 +689,7 @@ msgstr "探测失败后需连续成功的最小次数（判定为成功）"
 msgid "Mount a volume to process of the application"
 msgstr "将卷挂载到应用进程"
 
-#: internal/parser/apps.go:58 internal/parser/git.go:42
+#: internal/parser/git.go:42 internal/parser/apps.go:58
 msgid "Name of remote to create"
 msgstr "要创建的远程名称"
 
@@ -722,11 +729,15 @@ msgstr "将标准输入传递给容器"
 msgid "Path that is exported by the nfs server"
 msgstr "NFS服务器导出的路径"
 
+#: internal/parser/auth.go:41
+msgid "Path to a PEM CA certificate file used to verify the controller"
+msgstr "用于验证控制器的 PEM CA 证书文件路径"
+
 #: cmd/root.go:40
 msgid "Path to configuration file"
 msgstr "配置文件的路径"
 
-#: internal/parser/addons.go:104 internal/parser/routes.go:65
+#: internal/parser/routes.go:65 internal/parser/addons.go:104
 msgid "Path to the TOML configuration file"
 msgstr "TOML 配置文件路径"
 
@@ -1402,11 +1413,20 @@ msgstr ""
 msgid "The contact email for the workspace"
 msgstr "工作空间的联系邮箱"
 
+#: internal/commands/auth.go:64
+msgid ""
+"The controller certificate could not be verified. If the platform uses the "
+"default self-signed certificate, pass the platform CA with --ca-cert or "
+"retry with --ssl-verify=false."
+msgstr ""
+"无法验证控制器证书。如果平台使用默认自签名证书，请通过 --ca-cert 提供平台 "
+"CA，或使用 --ssl-verify=false 重试。"
+
 #: internal/parser/workspaces.go:133
 msgid "The email address of the user to invite"
 msgstr "要邀请用户的邮箱地址"
 
-#: internal/parser/apps.go:150 internal/parser/shortcuts.go:53
+#: internal/parser/shortcuts.go:53 internal/parser/apps.go:150
 #: internal/parser/volumes.go:254
 msgid "The filesystem path"
 msgstr "文件系统路径"
@@ -1467,18 +1487,18 @@ msgstr "The lifecycle handler, such as 'post_start' 'pre_stop'"
 msgid "The limit plan id to apply to the process type"
 msgstr "要应用到进程类型的配额方案ID"
 
-#: internal/parser/addons.go:24 internal/parser/addons.go:48
-#: internal/parser/addons.go:154 internal/parser/certs.go:23
-#: internal/parser/certs.go:48 internal/parser/domains.go:22
-#: internal/parser/domains.go:43 internal/parser/gateways.go:22
-#: internal/parser/gateways.go:45 internal/parser/limits.go:127
-#: internal/parser/limits.go:151 internal/parser/releases.go:33
-#: internal/parser/releases.go:62 internal/parser/routes.go:23
-#: internal/parser/routes.go:88 internal/parser/services.go:22
-#: internal/parser/services.go:45 internal/parser/tokens.go:22
-#: internal/parser/tokens.go:40 internal/parser/volumes.go:25
-#: internal/parser/volumes.go:164 internal/parser/workspaces.go:24
-#: internal/parser/workspaces.go:47 internal/parser/workspaces.go:94
+#: internal/parser/certs.go:23 internal/parser/certs.go:48
+#: internal/parser/domains.go:22 internal/parser/domains.go:43
+#: internal/parser/gateways.go:22 internal/parser/gateways.go:45
+#: internal/parser/limits.go:127 internal/parser/limits.go:151
+#: internal/parser/routes.go:23 internal/parser/routes.go:88
+#: internal/parser/services.go:22 internal/parser/services.go:45
+#: internal/parser/releases.go:33 internal/parser/releases.go:62
+#: internal/parser/workspaces.go:24 internal/parser/workspaces.go:47
+#: internal/parser/workspaces.go:94 internal/parser/addons.go:24
+#: internal/parser/addons.go:48 internal/parser/addons.go:154
+#: internal/parser/tokens.go:22 internal/parser/tokens.go:40
+#: internal/parser/volumes.go:25 internal/parser/volumes.go:164
 msgid "The maximum number of results to display"
 msgstr "最多显示结果数量"
 
@@ -1501,7 +1521,7 @@ msgstr "工作空间名称"
 msgid "The number of lines to display, -1 showing all log lines"
 msgstr "要显示的日志行数（-1 表示显示全部）"
 
-#: internal/parser/pts.go:121 internal/parser/shortcuts.go:95
+#: internal/parser/shortcuts.go:95 internal/parser/pts.go:121
 msgid "The number of processes"
 msgstr "进程数量"
 
@@ -1522,10 +1542,10 @@ msgstr "应用Pod名称"
 msgid "The private key of the SSL certificate"
 msgstr "SSL证书私钥"
 
-#: internal/parser/pts.go:62 internal/parser/pts.go:120
-#: internal/parser/pts.go:157 internal/parser/shortcuts.go:94
-#: internal/parser/tags.go:26 internal/parser/tags.go:60
-#: internal/parser/tags.go:100 internal/parser/tags.go:131
+#: internal/parser/shortcuts.go:94 internal/parser/tags.go:26
+#: internal/parser/tags.go:60 internal/parser/tags.go:100
+#: internal/parser/tags.go:131 internal/parser/pts.go:62
+#: internal/parser/pts.go:120 internal/parser/pts.go:157
 #: internal/parser/volumes.go:253 internal/parser/volumes.go:278
 msgid "The process name as defined in your Procfile"
 msgstr "Procfile中定义的进程名称"
@@ -1631,7 +1651,7 @@ msgstr "应用版本（如 '1'）"
 msgid "The role to assign: admin, member, or viewer"
 msgstr "要分配的角色：admin、member 或 viewer"
 
-#: internal/parser/apps.go:151 internal/parser/shortcuts.go:54
+#: internal/parser/shortcuts.go:54 internal/parser/apps.go:151
 msgid "The shell command to run inside the container"
 msgstr "容器内要执行的Shell命令"
 
@@ -1659,22 +1679,22 @@ msgstr "标签值"
 msgid "The unique name of the route"
 msgstr "路由唯一名称"
 
-#: internal/parser/addons.go:23 internal/parser/apps.go:91
+#: internal/parser/autodeploy.go:20 internal/parser/autorollback.go:19
+#: internal/parser/autoscale.go:21 internal/parser/builds.go:21
+#: internal/parser/builds.go:64 internal/parser/certs.go:22
+#: internal/parser/config.go:29 internal/parser/domains.go:21
+#: internal/parser/gateways.go:21 internal/parser/git.go:18
+#: internal/parser/labels.go:21 internal/parser/limits.go:21
+#: internal/parser/ps.go:21 internal/parser/ps.go:112
+#: internal/parser/registry.go:26 internal/parser/routes.go:22
+#: internal/parser/routing.go:20 internal/parser/services.go:21
+#: internal/parser/tags.go:25 internal/parser/timeouts.go:21
+#: internal/parser/pts.go:21 internal/parser/pts.go:134
+#: internal/parser/releases.go:32 internal/parser/apps.go:91
 #: internal/parser/apps.go:109 internal/parser/apps.go:127
 #: internal/parser/apps.go:162 internal/parser/apps.go:182
 #: internal/parser/apps.go:199 internal/parser/apps.go:222
-#: internal/parser/apps.go:245 internal/parser/autodeploy.go:20
-#: internal/parser/autorollback.go:19 internal/parser/autoscale.go:21
-#: internal/parser/builds.go:21 internal/parser/builds.go:64
-#: internal/parser/certs.go:22 internal/parser/config.go:29
-#: internal/parser/domains.go:21 internal/parser/gateways.go:21
-#: internal/parser/git.go:18 internal/parser/labels.go:21
-#: internal/parser/limits.go:21 internal/parser/ps.go:21
-#: internal/parser/ps.go:112 internal/parser/pts.go:21
-#: internal/parser/pts.go:134 internal/parser/registry.go:26
-#: internal/parser/releases.go:32 internal/parser/routes.go:22
-#: internal/parser/routing.go:20 internal/parser/services.go:21
-#: internal/parser/tags.go:25 internal/parser/timeouts.go:21
+#: internal/parser/apps.go:245 internal/parser/addons.go:23
 #: internal/parser/volumes.go:24
 msgid "The uniquely identifiable name for the application"
 msgstr "应用唯一标识名称"
@@ -1736,7 +1756,7 @@ msgstr "要查询对应版本的标签"
 msgid "The version for which the timeout needs to be listed"
 msgstr "要查询对应版本的超时设置"
 
-#: internal/parser/apps.go:149 internal/parser/shortcuts.go:52
+#: internal/parser/shortcuts.go:52 internal/parser/apps.go:149
 #: internal/parser/volumes.go:61 internal/parser/volumes.go:137
 #: internal/parser/volumes.go:232 internal/parser/volumes.go:252
 #: internal/parser/volumes.go:277
@@ -1879,6 +1899,15 @@ msgstr "查看应用资源配额"
 #: internal/parser/apps.go:163
 msgid "Volume mounts in format 'volume:path'"
 msgstr "卷挂载格式 '卷名:挂载路径'"
+
+#: internal/commands/builds.go:67
+msgid ""
+"Warning: Both .drycc/ and Procfile found. .drycc/ takes priority and "
+"Procfile will be ignored. Consider removing Procfile if it's no longer "
+"needed."
+msgstr ""
+"警告：同时存在 .drycc/ 和 Procfile。.drycc/ 优先级更高，Procfile 将被忽略。如"
+"果不再需要，建议删除 Procfile。"
 
 #: internal/parser/addons.go:143
 msgid ""
@@ -2299,14 +2328,6 @@ msgstr "the lifecycle handler type, such as 'post_start' or 'pre_stop'"
 
 #~ msgid "Update a resource from the application"
 #~ msgstr "更新应用资源"
-
-#~ msgid ""
-#~ "Warning: Both .drycc/ and Procfile found. .drycc/ takes priority and "
-#~ "Procfile will be ignored. Consider removing Procfile if it's no longer "
-#~ "needed."
-#~ msgstr ""
-#~ "警告：同时存在 .drycc/ 和 Procfile。.drycc/ 优先级更高，Procfile 将被忽"
-#~ "略。如果不再需要，建议删除 Procfile。"
 
 #~ msgid "procfile type which should handle the request, e.g. webhooks"
 #~ msgstr "要处理请求的Procfile类型（如webhooks）"

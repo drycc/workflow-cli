@@ -1,7 +1,10 @@
 package settings
 
 import (
+	"encoding/pem"
 	"fmt"
+	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -19,6 +22,7 @@ func clearEnvironment(t *testing.T) {
 	for _, key := range []string{
 		"DRYCC_TOKEN",
 		"DRYCC_ENDPOINT",
+		"DRYCC_CA_CERT",
 		"DRYCC_SSL_VERIFY",
 		"DRYCC_USER",
 		"DRYCC_WORKSPACE",
@@ -83,7 +87,7 @@ func TestLoadSave(t *testing.T) {
 			expected: s.Username,
 		},
 		{
-			key:      "http://foo.bar",
+			key:      "https://foo.bar",
 			expected: s.Client.ControllerURL.String(),
 		},
 		{
@@ -144,7 +148,7 @@ func TestLoadSave(t *testing.T) {
 			expected: s.Username,
 		},
 		{
-			key:      "http://drycc.test",
+			key:      "https://drycc.test",
 			expected: s.Client.ControllerURL.String(),
 		},
 		{
@@ -334,7 +338,110 @@ func TestLoadProfileIgnoresOptionalEnvironment(t *testing.T) {
 	assert.Equal(t, 10, s.Limit)
 	assert.False(t, s.Client.VerifySSL)
 	assert.Equal(t, "profile-token", s.Client.Token)
-	assert.Equal(t, "http://profile.example.com", s.Client.ControllerURL.String())
+	assert.Equal(t, "https://profile.example.com", s.Client.ControllerURL.String())
+}
+
+func TestLoadUpgradesHTTPController(t *testing.T) {
+	clearEnvironment(t)
+
+	file, err := createTempProfile(sFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer os.RemoveAll(filepath.Dir(file))
+
+	s, err := Load(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	assert.Equal(t, "https://foo.bar", s.Client.ControllerURL.String())
+}
+
+func TestLoadEnvironmentUpgradesHTTPEndpoint(t *testing.T) {
+	clearEnvironment(t)
+	t.Setenv("DRYCC_TOKEN", "environment-token")
+	t.Setenv("DRYCC_ENDPOINT", "http://environment.example.com")
+
+	s, err := Load(filepath.Join(t.TempDir(), "client.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	assert.Equal(t, "https://environment.example.com", s.Client.ControllerURL.String())
+}
+
+func writeTestCACert(t *testing.T) string {
+	t.Helper()
+
+	server := httptest.NewTLSServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
+	defer server.Close()
+
+	path := filepath.Join(t.TempDir(), "ca.pem")
+	data := pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: server.Certificate().Raw})
+	if err := os.WriteFile(path, data, 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	return path
+}
+
+func TestLoadEnvironmentCACert(t *testing.T) {
+	clearEnvironment(t)
+	ca := writeTestCACert(t)
+	t.Setenv("DRYCC_TOKEN", "environment-token")
+	t.Setenv("DRYCC_ENDPOINT", "https://environment.example.com")
+	t.Setenv("DRYCC_CA_CERT", ca)
+
+	s, err := Load(filepath.Join(t.TempDir(), "client.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	assert.Equal(t, ca, s.CACert)
+}
+
+func TestLoadEnvironmentRejectsMissingCACert(t *testing.T) {
+	clearEnvironment(t)
+	t.Setenv("DRYCC_TOKEN", "environment-token")
+	t.Setenv("DRYCC_ENDPOINT", "https://environment.example.com")
+	t.Setenv("DRYCC_CA_CERT", filepath.Join(t.TempDir(), "missing.pem"))
+
+	s, err := Load(filepath.Join(t.TempDir(), "client.json"))
+	assert.Nil(t, s)
+	assert.Error(t, err)
+}
+
+func TestCACertProfileRoundTrip(t *testing.T) {
+	clearEnvironment(t)
+	ca := writeTestCACert(t)
+
+	file, err := createTempProfile(fmt.Sprintf(`{"username":"t","ssl_verify":true,"controller":"https://foo.bar","token":"a","ca_cert":%q}`, ca))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer os.RemoveAll(filepath.Dir(file))
+
+	s, err := Load(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assert.Equal(t, ca, s.CACert)
+
+	if _, err := s.Save(file); err != nil {
+		t.Fatal(err)
+	}
+	contents, err := os.ReadFile(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assert.Contains(t, string(contents), `"ca_cert"`)
+
+	reloaded, err := Load(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assert.Equal(t, ca, reloaded.CACert)
 }
 
 func checkComparisons(tests []comparison) error {
