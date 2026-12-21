@@ -1,6 +1,7 @@
 package commands
 
 import (
+	"errors"
 	"fmt"
 	"regexp"
 	"strconv"
@@ -11,6 +12,7 @@ import (
 	"github.com/drycc/controller-sdk-go/events"
 	"github.com/drycc/controller-sdk-go/pts"
 	"github.com/drycc/workflow-cli/internal/loader"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 // PtsList lists an app's processes.
@@ -65,7 +67,7 @@ func (d *DryccCmd) PtsScale(appID string, targets []string) error {
 		return err
 	}
 
-	d.Printf("Scaling process types... but first, %s!\n", drinkOfChoice())
+	d.Printf(i18n.T("Scaling process types... but first, %s!\n"), drinkOfChoice())
 	startTime := time.Now()
 	quit := progress(d.WOut)
 
@@ -76,7 +78,7 @@ func (d *DryccCmd) PtsScale(appID string, targets []string) error {
 		return err
 	}
 
-	d.Printf("done in %ds\n", int(time.Since(startTime).Seconds()))
+	d.Printf(i18n.T("done in %ds\n"), int(time.Since(startTime).Seconds()))
 
 	return nil
 }
@@ -88,18 +90,18 @@ func (d *DryccCmd) PtsRestart(appID string, targets []string, confirm string) er
 		return err
 	}
 	if len(targets) == 0 && (confirm == "" || confirm != "yes") {
-		d.Printf(` !    WARNING: Potentially Restart Action
+		d.Print(i18n.T(` !    WARNING: Potentially Restart Action
  !    This command will restart all processes of the application ptype
  !    To proceed, type "yes" !
 
-> `)
+> `))
 
 		fmt.Scanln(&confirm)
 		if confirm != "yes" {
-			return fmt.Errorf("cancel the restart action")
+			return errors.New(i18n.T("cancel the restart action"))
 		}
 	}
-	d.Printf("Restarting process types... but first, %s!\n", drinkOfChoice())
+	d.Printf(i18n.T("Restarting process types... but first, %s!\n"), drinkOfChoice())
 	startTime := time.Now()
 	quit := progress(d.WOut)
 	ptypes := strings.Join(targets, ",")
@@ -113,7 +115,7 @@ func (d *DryccCmd) PtsRestart(appID string, targets []string, confirm string) er
 		return err
 	}
 
-	d.Printf("done in %ds\n", int(time.Since(startTime).Seconds()))
+	d.Printf(i18n.T("done in %ds\n"), int(time.Since(startTime).Seconds()))
 	return nil
 }
 
@@ -123,7 +125,7 @@ func (d *DryccCmd) PtsClean(appID string, targets []string) error {
 	if err != nil {
 		return err
 	}
-	d.Printf("Cleaning process types... but first, %s!\n", drinkOfChoice())
+	d.Printf(i18n.T("Cleaning process types... but first, %s!\n"), drinkOfChoice())
 	startTime := time.Now()
 	quit := progress(d.WOut)
 	ptypes := strings.Join(targets, ",")
@@ -137,7 +139,7 @@ func (d *DryccCmd) PtsClean(appID string, targets []string) error {
 		return err
 	}
 
-	d.Printf("done in %ds\n", int(time.Since(startTime).Seconds()))
+	d.Printf(i18n.T("done in %ds\n"), int(time.Since(startTime).Seconds()))
 	return nil
 }
 
@@ -145,9 +147,9 @@ func printProcessTypes(d *DryccCmd, appID string, ptypes api.Ptypes) {
 	pts := pts.ByType(ptypes)
 
 	if len(pts) == 0 {
-		d.Println(fmt.Sprintf("No processes found in %s app.", appID))
+		d.Println(fmt.Sprintf(i18n.T("No processes found in %s app."), appID))
 	} else {
-		table := d.getDefaultFormatTable([]string{"NAME", "RELEASE", "READY", "UP-TO-DATE", "AVAILABLE", "STARTED", "GARBAGE"})
+		table := d.getDefaultFormatTable([]string{i18n.T("NAME"), i18n.T("RELEASE"), i18n.T("READY"), i18n.T("UP-TO-DATE"), i18n.T("AVAILABLE"), i18n.T("STARTED"), i18n.T("GARBAGE")})
 		for _, pt := range pts {
 			table.Append([]string{
 				pt.Name,
@@ -167,46 +169,46 @@ func printProcessTypeDetail(d *DryccCmd, ptypeStates api.PtypeStates, events api
 	// table process type
 	tpt := d.getDefaultFormatTable([]string{})
 	for _, ptypeState := range ptypeStates {
-		tpt.Append([]string{"Container:", ptypeState.Container})
-		tpt.Append([]string{"Image:", ptypeState.Image})
+		tpt.Append([]string{i18n.T("Container:"), ptypeState.Container})
+		tpt.Append([]string{i18n.T("Image:"), ptypeState.Image})
 		if len(ptypeState.Command) != 0 {
-			tpt.Append([]string{"Command:"})
+			tpt.Append([]string{i18n.T("Command:")})
 			for _, command := range ptypeState.Command {
 				tpt.Append([]string{"", fmt.Sprintf("- %v", command)})
 			}
 		}
 		if len(ptypeState.Args) != 0 {
-			tpt.Append([]string{"Args:"})
+			tpt.Append([]string{i18n.T("Args:")})
 			for _, arg := range ptypeState.Args {
 				tpt.Append([]string{"", fmt.Sprintf("- %v", arg)})
 			}
 		}
 		if len(ptypeState.Limits) != 0 {
-			tpt.Append([]string{"Limits:"})
+			tpt.Append([]string{i18n.T("Limits:")})
 			for r, q := range ptypeState.Limits {
 				tpt.Append([]string{"", fmt.Sprintf("%s %s", r, q)})
 			}
 		}
 		if len(ptypeState.VolumeMounts) != 0 {
-			tpt.Append([]string{"Mounts:"})
+			tpt.Append([]string{i18n.T("Mounts:")})
 			for _, mount := range ptypeState.VolumeMounts {
-				tpt.Append([]string{"", fmt.Sprintf("%s from %s", mount.MountPath, mount.Name)})
+				tpt.Append([]string{"", fmt.Sprintf(i18n.T("%s from %s"), mount.MountPath, mount.Name)})
 			}
 		}
 		sp := getContainerProbeString("", "", &ptypeState.StartupProbe)
 		if sp != "" {
-			tpt.Append([]string{"Startup:", strings.TrimSpace(sp)})
+			tpt.Append([]string{i18n.T("Startup:"), strings.TrimSpace(sp)})
 		}
 		lp := getContainerProbeString("", "", &ptypeState.LivenessProbe)
 		if lp != "" {
-			tpt.Append([]string{"Liveness:", strings.TrimSpace(lp)})
+			tpt.Append([]string{i18n.T("Liveness:"), strings.TrimSpace(lp)})
 		}
 		rp := getContainerProbeString("", "", &ptypeState.ReadinessProbe)
 		if rp != "" {
-			tpt.Append([]string{"Readiness:", strings.TrimSpace(rp)})
+			tpt.Append([]string{i18n.T("Readiness:"), strings.TrimSpace(rp)})
 		}
 		if len(ptypeState.NodeSelector) != 0 {
-			tpt.Append([]string{"Node-Selectors:"})
+			tpt.Append([]string{i18n.T("Node-Selectors:")})
 			for k, v := range ptypeState.NodeSelector {
 				tpt.Append([]string{"", fmt.Sprintf("%s=%s", k, v)})
 			}
@@ -218,8 +220,8 @@ func printProcessTypeDetail(d *DryccCmd, ptypeStates api.PtypeStates, events api
 	if len(events) != 0 {
 		// table event
 		te := d.getDefaultFormatTable([]string{})
-		te.Append([]string{"Events:"})
-		te.Append([]string{d.indentString("REASON", 2), "MESSAGE", "CREATED"})
+		te.Append([]string{i18n.T("Events:")})
+		te.Append([]string{d.indentString(i18n.T("REASON"), 2), i18n.T("MESSAGE"), i18n.T("CREATED")})
 		for _, ev := range events {
 			te.Append([]string{
 				d.indentString(ev.Reason, 2),
@@ -244,7 +246,7 @@ func parsePtsTargets(targets []string) (map[string]int, error) {
 				return nil, err
 			}
 		} else {
-			return nil, fmt.Errorf("'%s' does not match the pattern 'ptype=num', ex: web=2", target)
+			return nil, fmt.Errorf(i18n.T("'%s' does not match the pattern 'ptype=num', ex: web=2"), target)
 		}
 	}
 

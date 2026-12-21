@@ -9,10 +9,10 @@ import (
 	"reflect"
 	"testing"
 
+	"github.com/BurntSushi/toml"
 	"github.com/drycc/controller-sdk-go/api"
 	"github.com/drycc/workflow-cli/pkg/testutil"
 	"github.com/stretchr/testify/assert"
-	"github.com/BurntSushi/toml"
 )
 
 func TestParseProcfile(t *testing.T) {

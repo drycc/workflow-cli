@@ -8,6 +8,7 @@ import (
 	"github.com/drycc/controller-sdk-go/config"
 	"github.com/drycc/controller-sdk-go/limits"
 	"github.com/drycc/workflow-cli/internal/loader"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 	"github.com/drycc/workflow-cli/pkg/settings"
 )
 
@@ -25,7 +26,7 @@ func (d *DryccCmd) LimitsList(appID string, version int) error {
 	cached := make(map[string]api.LimitPlan)
 
 	if len(config.Limits) > 0 {
-		table := d.getDefaultFormatTable([]string{"PTYPE", "PLAN", "VCPUS", "MEMORY", "FEATURES"})
+		table := d.getDefaultFormatTable([]string{i18n.T("PTYPE"), i18n.T("PLAN"), i18n.T("VCPUS"), i18n.T("MEMORY"), i18n.T("FEATURES")})
 		for _, ptype := range *sortKeys(config.Limits) {
 			limitPlanID := fmt.Sprintf("%v", config.Limits[ptype])
 			if _, ok := cached[limitPlanID]; !ok {
@@ -50,7 +51,7 @@ func (d *DryccCmd) LimitsList(appID string, version int) error {
 
 		table.Render()
 	} else {
-		d.Println(fmt.Sprintf("No limits found in %s app.", appID))
+		d.Println(fmt.Sprintf(i18n.T("No limits found in %s app."), appID))
 	}
 	return nil
 }
@@ -71,7 +72,7 @@ func (d *DryccCmd) LimitsSet(appID string, limits []string) error {
 		configObj.Limits = limitsMap
 	}
 
-	d.Print("Applying limits... ")
+	d.Print(i18n.T("Applying limits... "))
 
 	quit := progress(d.WOut)
 
@@ -82,7 +83,7 @@ func (d *DryccCmd) LimitsSet(appID string, limits []string) error {
 		return err
 	}
 
-	d.Print("done\n\n")
+	d.Print(i18n.T("done\n\n"))
 
 	return d.LimitsList(appID, -1)
 }
@@ -94,7 +95,7 @@ func (d *DryccCmd) LimitsUnset(appID string, limits []string) error {
 		return err
 	}
 
-	d.Print("Applying limits... ")
+	d.Print(i18n.T("Applying limits... "))
 
 	quit := progress(d.WOut)
 
@@ -114,7 +115,7 @@ func (d *DryccCmd) LimitsUnset(appID string, limits []string) error {
 		return err
 	}
 
-	d.Print("done\n\n")
+	d.Print(i18n.T("done\n\n"))
 
 	return d.LimitsList(appID, -1)
 }
@@ -134,9 +135,9 @@ func (d *DryccCmd) LimitsSpecs(keywords string, results int) error {
 		return err
 	}
 	if count == 0 {
-		d.Println("Could not find any limit spec.")
+		d.Println(i18n.T("Could not find any limit spec."))
 	} else {
-		table := d.getDefaultFormatTable([]string{"ID", "CPU", "CLOCK", "BOOST", "CORES", "THREADS", "NETWORK", "FEATURES"})
+		table := d.getDefaultFormatTable([]string{i18n.T("ID"), i18n.T("CPU"), i18n.T("CLOCK"), i18n.T("BOOST"), i18n.T("CORES"), i18n.T("THREADS"), i18n.T("NETWORK"), i18n.T("FEATURES")})
 		for _, limitSpec := range limitSpecs {
 			gpuName := limitSpec.Features["gpu"].(map[string]any)["name"]
 			gpuMemory := limitSpec.Features["gpu"].(map[string]any)["memory"].(map[string]any)["size"]
@@ -171,9 +172,9 @@ func (d *DryccCmd) LimitsPlans(specID string, cpu, memory, results int) error {
 		return err
 	}
 	if count == 0 {
-		d.Println("Could not find any limit spec.")
+		d.Println(i18n.T("Could not find any limit spec."))
 	} else {
-		table := d.getDefaultFormatTable([]string{"ID", "SPEC", "CPU", "VCPUS", "MEMORY", "FEATURES"})
+		table := d.getDefaultFormatTable([]string{i18n.T("ID"), i18n.T("SPEC"), i18n.T("CPU"), i18n.T("VCPUS"), i18n.T("MEMORY"), i18n.T("FEATURES")})
 		for _, limitPlan := range limitPlans {
 			gpuName := limitPlan.Spec.Features["gpu"].(map[string]any)["name"]
 			gpuMemory := limitPlan.Spec.Features["gpu"].(map[string]any)["memory"].(map[string]any)["size"]
@@ -210,8 +211,8 @@ func parseLimit(limit string) (string, string, error) {
 	regex := regexp.MustCompile("^([a-z0-9]+(?:-[a-z0-9]+)*)=([-.a-zA-Z0-9]+)$")
 
 	if !regex.MatchString(limit) {
-		return "", "", fmt.Errorf(`%s doesn't fit format type=#unit or type=#
-Examples: web=std1.large.c1m1`, limit)
+		return "", "", fmt.Errorf(i18n.T(`%s doesn't fit format type=#unit or type=#
+Examples: web=std1.large.c1m1`), limit)
 	}
 
 	capture := regex.FindStringSubmatch(limit)

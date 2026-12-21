@@ -4,6 +4,7 @@ import (
 	"github.com/drycc/controller-sdk-go/api"
 	"github.com/drycc/controller-sdk-go/appsettings"
 	"github.com/drycc/workflow-cli/internal/loader"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 // RoutingInfo provides information about the status of app routing.
@@ -19,9 +20,9 @@ func (d *DryccCmd) RoutingInfo(appID string) error {
 	}
 
 	if appSettings.Routable == nil || *appSettings.Routable {
-		d.Println("Routing is enabled.")
+		d.Println(i18n.T("Routing is enabled."))
 	} else {
-		d.Println("Routing is disabled.")
+		d.Println(i18n.T("Routing is disabled."))
 	}
 	return nil
 }
@@ -33,7 +34,7 @@ func (d *DryccCmd) RoutingEnable(appID string) error {
 		return err
 	}
 
-	d.Printf("Enabling routing for %s... ", appID)
+	d.Printf(i18n.T("Enabling routing for %s... "), appID)
 
 	quit := progress(d.WOut)
 	appSettings := api.AppSettings{Routable: api.NewRoutable()}
@@ -46,7 +47,7 @@ func (d *DryccCmd) RoutingEnable(appID string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -57,7 +58,7 @@ func (d *DryccCmd) RoutingDisable(appID string) error {
 		return err
 	}
 
-	d.Printf("Disabling routing for %s... ", appID)
+	d.Printf(i18n.T("Disabling routing for %s... "), appID)
 
 	quit := progress(d.WOut)
 	appSettings := api.AppSettings{Routable: api.NewRoutable()}
@@ -71,6 +72,6 @@ func (d *DryccCmd) RoutingDisable(appID string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }

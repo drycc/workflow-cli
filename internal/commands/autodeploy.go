@@ -4,6 +4,7 @@ import (
 	"github.com/drycc/controller-sdk-go/api"
 	"github.com/drycc/controller-sdk-go/appsettings"
 	"github.com/drycc/workflow-cli/internal/loader"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 // AutodeployInfo provides information about the status of app autodeploy.
@@ -19,9 +20,9 @@ func (d *DryccCmd) AutodeployInfo(appID string) error {
 	}
 
 	if appSettings.Autodeploy == nil || *appSettings.Autodeploy {
-		d.Println("Autodeploy is enabled.")
+		d.Println(i18n.T("Autodeploy is enabled."))
 	} else {
-		d.Println("Autodeploy is disabled.")
+		d.Println(i18n.T("Autodeploy is disabled."))
 	}
 	return nil
 }
@@ -33,7 +34,7 @@ func (d *DryccCmd) AutodeployEnable(appID string) error {
 		return err
 	}
 
-	d.Printf("Enabling autodeploy for %s... ", appID)
+	d.Printf(i18n.T("Enabling autodeploy for %s... "), appID)
 
 	quit := progress(d.WOut)
 	appSettings := api.AppSettings{Autodeploy: api.NewAutodeploy()}
@@ -45,7 +46,7 @@ func (d *DryccCmd) AutodeployEnable(appID string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -56,7 +57,7 @@ func (d *DryccCmd) AutodeployDisable(appID string) error {
 		return err
 	}
 
-	d.Printf("Disabling autodeploy for %s... ", appID)
+	d.Printf(i18n.T("Disabling autodeploy for %s... "), appID)
 
 	quit := progress(d.WOut)
 	appSettings := api.AppSettings{Autodeploy: api.NewAutodeploy()}
@@ -69,6 +70,6 @@ func (d *DryccCmd) AutodeployDisable(appID string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }

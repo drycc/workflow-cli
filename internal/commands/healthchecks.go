@@ -7,6 +7,7 @@ import (
 	"github.com/drycc/controller-sdk-go/api"
 	"github.com/drycc/controller-sdk-go/config"
 	"github.com/drycc/workflow-cli/internal/loader"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 func getContainerProbeString(ptype, probeType string, containerProbe *api.ContainerProbe) string {
@@ -63,7 +64,7 @@ func (d *DryccCmd) HealthchecksList(appID, ptype string, version int) error {
 
 	if ptype == "" {
 		if len(config.Healthcheck) == 0 {
-			d.Println("No health checks configured.")
+			d.Println(i18n.T("No health checks configured."))
 		} else {
 			var keys []string
 			for k := range config.Healthcheck {
@@ -71,11 +72,11 @@ func (d *DryccCmd) HealthchecksList(appID, ptype string, version int) error {
 			}
 			sort.Strings(keys)
 			table := d.getDefaultFormatTable([]string{})
-			table.Append([]string{"App:", config.App})
-			table.Append([]string{"UUID:", config.UUID})
-			table.Append([]string{"Created:", d.formatTime(config.Created)})
-			table.Append([]string{"Updated:", d.formatTime(config.Updated)})
-			table.Append([]string{"Healthchecks:"})
+			table.Append([]string{i18n.T("App:"), config.App})
+			table.Append([]string{i18n.T("UUID:"), config.UUID})
+			table.Append([]string{i18n.T("Created:"), d.formatTime(config.Created)})
+			table.Append([]string{i18n.T("Updated:"), d.formatTime(config.Updated)})
+			table.Append([]string{i18n.T("Healthchecks:")})
 			for _, key := range keys {
 				for _, probe := range getHealthchecksStrings(key, config.Healthcheck[key]) {
 					if probe != "" {
@@ -88,11 +89,11 @@ func (d *DryccCmd) HealthchecksList(appID, ptype string, version int) error {
 	} else {
 		if healthcheck, found := config.Healthcheck[ptype]; found {
 			table := d.getDefaultFormatTable([]string{})
-			table.Append([]string{"App:", config.App})
-			table.Append([]string{"UUID:", config.UUID})
-			table.Append([]string{"Created:", d.formatTime(config.Created)})
-			table.Append([]string{"Updated:", d.formatTime(config.Updated)})
-			table.Append([]string{"Healthchecks:"})
+			table.Append([]string{i18n.T("App:"), config.App})
+			table.Append([]string{i18n.T("UUID:"), config.UUID})
+			table.Append([]string{i18n.T("Created:"), d.formatTime(config.Created)})
+			table.Append([]string{i18n.T("Updated:"), d.formatTime(config.Updated)})
+			table.Append([]string{i18n.T("Healthchecks:")})
 			for _, probe := range getHealthchecksStrings(ptype, healthcheck) {
 				if probe != "" {
 					table.Append([]string{"", probe})
@@ -100,7 +101,7 @@ func (d *DryccCmd) HealthchecksList(appID, ptype string, version int) error {
 			}
 			table.Render()
 		} else {
-			d.Println("No health checks configured.")
+			d.Println(i18n.T("No health checks configured."))
 		}
 	}
 	return nil
@@ -113,7 +114,7 @@ func (d *DryccCmd) HealthchecksSet(appID, healthcheckType, ptype string, probe *
 		return err
 	}
 
-	d.Printf("Applying %s healthcheck... ", healthcheckType)
+	d.Printf(i18n.T("Applying %s healthcheck... "), healthcheckType)
 
 	quit := progress(d.WOut)
 	var healthcheck api.Healthcheck
@@ -125,7 +126,7 @@ func (d *DryccCmd) HealthchecksSet(appID, healthcheckType, ptype string, probe *
 	case "startup_probe":
 		healthcheck.StartupProbe = &probe
 	default:
-		return fmt.Errorf("unknown healthcheck type: %s", healthcheckType)
+		return fmt.Errorf(i18n.T("unknown healthcheck type: %s"), healthcheckType)
 	}
 	configObj := api.Config{Healthcheck: make(map[string]*api.Healthcheck)}
 	configObj.Healthcheck[ptype] = &healthcheck
@@ -139,7 +140,7 @@ func (d *DryccCmd) HealthchecksSet(appID, healthcheckType, ptype string, probe *
 		return err
 	}
 
-	d.Print("done\n\n")
+	d.Print(i18n.T("done\n\n"))
 
 	return d.HealthchecksList(appID, ptype, -1)
 }
@@ -151,7 +152,7 @@ func (d *DryccCmd) HealthchecksUnset(appID, ptype string, containerProbeTypes []
 		return err
 	}
 
-	d.Print("Removing healthchecks... ")
+	d.Print(i18n.T("Removing healthchecks... "))
 
 	quit := progress(d.WOut)
 
@@ -169,7 +170,7 @@ func (d *DryccCmd) HealthchecksUnset(appID, ptype string, containerProbeTypes []
 		case "startup_probe":
 			healthcheck.StartupProbe = &nullContainerProbe
 		default:
-			return fmt.Errorf("unknown container probe type: %s", containerProbeType)
+			return fmt.Errorf(i18n.T("unknown container probe type: %s"), containerProbeType)
 		}
 		healthcheckMap[containerProbeType] = healthcheck
 	}
@@ -183,7 +184,7 @@ func (d *DryccCmd) HealthchecksUnset(appID, ptype string, containerProbeTypes []
 		return err
 	}
 
-	d.Print("done\n\n")
+	d.Print(i18n.T("done\n\n"))
 
 	return d.HealthchecksList(appID, ptype, -1)
 }

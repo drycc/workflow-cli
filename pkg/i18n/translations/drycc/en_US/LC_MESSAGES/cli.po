@@ -3,18 +3,17 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: EMAIL\n"
-"POT-Creation-Date: 2026-12-21 17:00+0800\n"
+"POT-Creation-Date: 2026-12-21 17:19+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: en_US\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Type: text/plain; charset=ASCII\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 #: internal/parser/plugins.go:21 internal/parser/plugins.go:40
@@ -25,6 +24,156 @@ msgstr ""
 "  # List all available plugins\n"
 "  drycc plugins list"
 
+#: internal/commands/token.go:61
+msgid ""
+" !    WARNING: Make sure to copy your token now.\n"
+" !    You won't be able to see it again, please confirm whether to "
+"continue.\n"
+" !    To proceed, type \"yes\" !\n"
+"\n"
+"> "
+msgstr ""
+" !    WARNING: Make sure to copy your token now.\n"
+" !    You won't be able to see it again, please confirm whether to "
+"continue.\n"
+" !    To proceed, type \"yes\" !\n"
+"\n"
+"> "
+
+#: internal/commands/builds.go:214
+msgid ""
+" !    WARNING: Potentially Build Create Action\n"
+" !    The Procfile or drycc file is empty, not last time\n"
+" !    To proceed, type \"yes\" !\n"
+"\n"
+"> "
+msgstr ""
+" !    WARNING: Potentially Build Create Action\n"
+" !    The Procfile or drycc file is empty, not last time\n"
+" !    To proceed, type \"yes\" !\n"
+"\n"
+"> "
+
+#: internal/commands/builds.go:232
+#, c-format
+msgid ""
+" !    WARNING: Potentially Build Fetch Action\n"
+" !    This operation will overwrite the current %s or %s locally\n"
+" !    To proceed, type \"yes\" !\n"
+"\n"
+"> "
+msgstr ""
+" !    WARNING: Potentially Build Fetch Action\n"
+" !    This operation will overwrite the current %s or %s locally\n"
+" !    To proceed, type \"yes\" !\n"
+"\n"
+"> "
+
+#: internal/commands/config.go:435 internal/commands/config.go:471
+msgid ""
+" !    WARNING: Potentially Config Action\n"
+" !    This command will deploy all processes of the application\n"
+" !    To proceed, type \"yes\" !\n"
+"\n"
+"> "
+msgstr ""
+" !    WARNING: Potentially Config Action\n"
+" !    This command will deploy all processes of the application\n"
+" !    To proceed, type \"yes\" !\n"
+"\n"
+"> "
+
+#: internal/commands/releases.go:103
+msgid ""
+" !    WARNING: Potentially Deploy Action\n"
+" !    This command will deploy all processes of the application ptype\n"
+" !    To proceed, type \"yes\" !\n"
+"\n"
+"> "
+msgstr ""
+" !    WARNING: Potentially Deploy Action\n"
+" !    This command will deploy all processes of the application ptype\n"
+" !    To proceed, type \"yes\" !\n"
+"\n"
+"> "
+
+#: internal/commands/apps.go:331
+#, c-format
+msgid ""
+" !    WARNING: Potentially Destructive Action\n"
+" !    This command will destroy the application: %s\n"
+" !    To proceed, type \"%s\" or re-run this command with --confirm=%s\n"
+"\n"
+"> "
+msgstr ""
+" !    WARNING: Potentially Destructive Action\n"
+" !    This command will destroy the application: %s\n"
+" !    To proceed, type \"%s\" or re-run this command with --confirm=%s\n"
+"\n"
+"> "
+
+#: internal/commands/workspaces.go:119
+#, c-format
+msgid ""
+" !    WARNING: Potentially Destructive Action\n"
+" !    This command will destroy the workspace: %s\n"
+" !    To proceed, type \"%s\" or re-run this command with --confirm=%s\n"
+"\n"
+"> "
+msgstr ""
+" !    WARNING: Potentially Destructive Action\n"
+" !    This command will destroy the workspace: %s\n"
+" !    To proceed, type \"%s\" or re-run this command with --confirm=%s\n"
+"\n"
+"> "
+
+#: internal/commands/pts.go:94
+msgid ""
+" !    WARNING: Potentially Restart Action\n"
+" !    This command will restart all processes of the application ptype\n"
+" !    To proceed, type \"yes\" !\n"
+"\n"
+"> "
+msgstr ""
+" !    WARNING: Potentially Restart Action\n"
+" !    This command will restart all processes of the application ptype\n"
+" !    To proceed, type \"yes\" !\n"
+"\n"
+"> "
+
+#: internal/commands/token.go:118
+msgid ""
+" !    WARNING: You cannot undo this action.\n"
+" !    Any using this token will no longer be able to access the Controller "
+"API.\n"
+" !    To proceed, type \"yes\" !\n"
+"\n"
+"> "
+msgstr ""
+" !    WARNING: You cannot undo this action.\n"
+" !    Any using this token will no longer be able to access the Controller "
+"API.\n"
+" !    To proceed, type \"yes\" !\n"
+"\n"
+"> "
+
+#: internal/commands/keys.go:63 internal/commands/keys.go:114
+msgid " done"
+msgstr " done"
+
+#: internal/commands/utils.go:74
+#, c-format
+msgid ""
+"!    WARNING: Client and server API versions do not match. Please consider "
+"upgrading.\n"
+"!    Client version: %s\n"
+"!    Server version: %s\n"
+msgstr ""
+"!    WARNING: Client and server API versions do not match. Please consider "
+"upgrading.\n"
+"!    Client version: %s\n"
+"!    Server version: %s\n"
+
 #: internal/commands/auth.go:19 pkg/settings/normalize.go:32
 #, c-format
 msgid ""
@@ -34,69 +183,265 @@ msgstr ""
 "!    WARNING: controller URL %s uses http, which is no longer supported; "
 "using %s"
 
+#: internal/commands/config.go:97
+msgid "## env"
+msgstr "## env"
+
+#: internal/commands/config.go:106
+msgid "## ref"
+msgstr "## ref"
+
+#: internal/commands/keys.go:140
+#, c-format
+msgid "%d is not a valid option"
+msgstr "%d is not a valid option"
+
+#: internal/commands/config.go:237
+#, c-format
+msgid "%s already exists, pass -o to overwrite"
+msgstr "%s already exists, pass -o to overwrite"
+
+#: internal/commands/volumes.go:84 internal/commands/volumes.go:116
+#, c-format
+msgid ""
+"%s doesn't fit format #unit\n"
+"Examples: 2G 2g"
+msgstr ""
+"%s doesn't fit format #unit\n"
+"Examples: 2G 2g"
+
+#: internal/commands/timeouts.go:124
+#, c-format
+msgid ""
+"%s doesn't fit format type=#\n"
+"Examples: web=30 worker=300"
+msgstr ""
+"%s doesn't fit format type=#\n"
+"Examples: web=30 worker=300"
+
+#: internal/commands/limits.go:214
+#, c-format
+msgid ""
+"%s doesn't fit format type=#unit or type=#\n"
+"Examples: web=std1.large.c1m1"
+msgstr ""
+"%s doesn't fit format type=#unit or type=#\n"
+"Examples: web=std1.large.c1m1"
+
+#: internal/commands/pts.go:196
+#, c-format
+msgid "%s from %s"
+msgstr "%s from %s"
+
+#: internal/commands/labels.go:119
+#, c-format
+msgid ""
+"%s is invalid, Must be in format key=value\n"
+"Examples: git_repo=https://github.com/drycc/workflow team=frontend"
+msgstr ""
+"%s is invalid, Must be in format key=value\n"
+"Examples: git_repo=https://github.com/drycc/workflow team=frontend"
+
+#: internal/commands/tags.go:134
+#, c-format
+msgid ""
+"%s is invalid, Must be in format key=value\n"
+"Examples: rack=1 evironment=production"
+msgstr ""
+"%s is invalid, Must be in format key=value\n"
+"Examples: rack=1 evironment=production"
+
+#: internal/commands/keys.go:136
+#, c-format
+msgid "%s is not a valid integer"
+msgstr "%s is not a valid integer"
+
+#: internal/commands/keys.go:188
+#, c-format
+msgid "%s is not a valid ssh key"
+msgstr "%s is not a valid ssh key"
+
+#: internal/parser/releases.go:165
+#, c-format
+msgid "%s is not in the form 'v#'"
+msgstr "%s is not in the form 'v#'"
+
+#: internal/commands/config.go:251
+#, c-format
+msgid "%s: overwrite %s with %s? (y/N) "
+msgstr "%s: overwrite %s with %s? (y/N) "
+
+#: internal/commands/apps.go:264
+#, c-format
+msgid "'%s' does not match the pattern 'key:var', ex: MODE:test"
+msgstr "'%s' does not match the pattern 'key:var', ex: MODE:test"
+
+#: internal/commands/volumes.go:266 internal/commands/config.go:395
+#, c-format
+msgid "'%s' does not match the pattern 'key=var', ex: MODE=test"
+msgstr "'%s' does not match the pattern 'key=var', ex: MODE=test"
+
+#: internal/commands/ps.go:355 internal/commands/pts.go:250
+#, c-format
+msgid "'%s' does not match the pattern 'ptype=num', ex: web=2"
+msgstr "'%s' does not match the pattern 'ptype=num', ex: web=2"
+
+#: internal/commands/releases.go:85
+msgid "- created:"
+msgstr "- created:"
+
+#: internal/commands/config.go:85
+msgid ""
+"---\n"
+"# Group:"
+msgstr ""
+"---\n"
+"# Group:"
+
+#: internal/commands/config.go:94
+#, c-format
+msgid ""
+"---\n"
+"# Ptype %s config\n"
+msgstr ""
+"---\n"
+"# Ptype %s config\n"
+
+#: internal/commands/builds.go:133 internal/commands/builds.go:173
+#: internal/commands/builds.go:193
+msgid ""
+"---\n"
+"# Source:"
+msgstr ""
+"---\n"
+"# Source:"
+
+#: internal/parser/volumes.go:74
+msgid "--oss-backend only applies to --type=oss"
+msgstr "--oss-backend only applies to --type=oss"
+
+#: internal/commands/keys.go:127
+msgid "0) Enter path to pubfile (or use keys:add <key_path>)"
+msgstr "0) Enter path to pubfile (or use keys:add <key_path>)"
+
+#: internal/commands/ps.go:152 internal/commands/ps.go:168
+#: internal/commands/releases.go:77 internal/commands/releases.go:81
+#: internal/commands/utils.go:256
+msgid "<none>"
+msgstr "<none>"
+
 #: internal/parser/builds.go:66 internal/parser/builds.go:113
 msgid "A YAML file used to supply a Procfile to the application"
+msgstr "A YAML file used to supply a Procfile to the application"
+
+#: internal/commands/apps.go:46
+#, c-format
+msgid ""
+"A git remote with the name %s already exists. To overwrite this remote run:\n"
+"drycc git remote --force --remote %s --app %s"
 msgstr ""
+"A git remote with the name %s already exists. To overwrite this remote run:\n"
+"drycc git remote --force --remote %s --app %s"
 
 #: internal/parser/keys.go:53
 msgid "A local file path to an SSH public key used to push application code"
-msgstr ""
+msgstr "A local file path to an SSH public key used to push application code"
 
 #: internal/parser/config.go:158 internal/parser/config.go:196
 msgid "A path leading to an environment file"
-msgstr ""
+msgstr "A path leading to an environment file"
 
 #: internal/parser/tls.go:123
 msgid "ACME account email"
-msgstr ""
+msgstr "ACME account email"
 
 #: internal/parser/tls.go:124
 msgid "ACME server URL"
-msgstr ""
+msgstr "ACME server URL"
 
-#: internal/parser/volumes.go:109
+#: internal/commands/gateways.go:34
+msgid "ADDRESSES"
+msgstr "ADDRESSES"
+
+#: internal/commands/token.go:35
+msgid "ALIAS"
+msgstr "ALIAS"
+
+#: internal/commands/domains.go:27
+msgid "APP"
+msgstr "APP"
+
+#: internal/commands/pts.go:153
+msgid "AVAILABLE"
+msgstr "AVAILABLE"
+
+#: internal/parser/volumes.go:111
 msgid "Access key id for authentication"
-msgstr ""
+msgstr "Access key id for authentication"
 
 #: internal/parser/tls.go:55 internal/parser/tls.go:84
 msgid "Action to perform, 'enable' or 'disable'"
-msgstr ""
+msgstr "Action to perform, 'enable' or 'disable'"
 
 #: internal/parser/tokens.go:53
 msgid "Add a token for controller authentication"
-msgstr ""
+msgstr "Add a token for controller authentication"
 
 #: internal/parser/keys.go:57
 msgid "Add an SSH key"
-msgstr ""
+msgstr "Add an SSH key"
 
 #: internal/parser/certs.go:65
 msgid "Add an SSL certificate to an app"
-msgstr ""
+msgstr "Add an SSL certificate to an app"
 
 #: internal/parser/labels.go:60
 msgid "Add new application's label"
-msgstr ""
+msgstr "Add new application's label"
+
+#: internal/commands/domains.go:51
+#, c-format
+msgid "Adding %s to %s... "
+msgstr "Adding %s to %s... "
+
+#: internal/commands/certs.go:64
+msgid "Adding SSL endpoint... "
+msgstr "Adding SSL endpoint... "
+
+#: internal/commands/tls.go:138
+#, c-format
+msgid "Adding issuer requests for %s... "
+msgstr "Adding issuer requests for %s... "
 
 #: internal/parser/keys.go:58
 msgid "Adds SSH keys for the logged in user"
-msgstr ""
+msgstr "Adds SSH keys for the logged in user"
 
 #: internal/parser/git.go:36
 msgid "Adds git remote of application to repository"
-msgstr ""
+msgstr "Adds git remote of application to repository"
+
+#: internal/commands/workspaces.go:98
+msgid "Alerts:"
+msgstr "Alerts:"
 
 #: internal/parser/config.go:160
 msgid "Allows you to have the pull overwrite keys to the path"
-msgstr ""
+msgstr "Allows you to have the pull overwrite keys to the path"
 
 #: internal/parser/config.go:57
 msgid "An app config info"
-msgstr ""
+msgstr "An app config info"
+
+#: internal/commands/releases.go:58 internal/commands/healthchecks.go:75
+#: internal/commands/healthchecks.go:92 internal/commands/lifecycles.go:59
+#: internal/commands/apps.go:111 internal/commands/builds.go:30
+msgid "App:"
+msgstr "App:"
 
 #: internal/parser/tls.go:23
 msgid "Application name"
-msgstr ""
+msgstr "Application name"
 
 #: internal/parser/addons.go:108
 msgid ""
@@ -111,12 +456,16 @@ msgid ""
 "Applies gateway configuration from a TOML file using the raw API payload in "
 "the file"
 msgstr ""
+"Applies gateway configuration from a TOML file using the raw API payload in "
+"the file"
 
 #: internal/parser/routes.go:69
 msgid ""
 "Applies route configuration from a TOML file using the raw API payload in "
 "the file"
 msgstr ""
+"Applies route configuration from a TOML file using the raw API payload in "
+"the file"
 
 #: internal/parser/services.go:72
 msgid ""
@@ -132,94 +481,282 @@ msgstr "Apply addon configuration"
 
 #: internal/parser/gateways.go:71
 msgid "Apply gateway configuration"
-msgstr ""
+msgstr "Apply gateway configuration"
 
 #: internal/parser/routes.go:68
 msgid "Apply route configuration"
-msgstr ""
+msgstr "Apply route configuration"
 
 #: internal/parser/services.go:71
 msgid "Apply service configuration"
 msgstr "Apply service configuration"
 
+#: internal/commands/healthchecks.go:117
+#, c-format
+msgid "Applying %s healthcheck... "
+msgstr "Applying %s healthcheck... "
+
+#: internal/commands/addons.go:118
+#, c-format
+msgid "Applying addon %s to %s... "
+msgstr "Applying addon %s to %s... "
+
+#: internal/commands/autoscale.go:48
+#, c-format
+msgid "Applying autoscale settings for process type %s on %s... "
+msgstr "Applying autoscale settings for process type %s on %s... "
+
+#: internal/commands/gateways.go:90
+#, c-format
+msgid "Applying gateway %s to %s... "
+msgstr "Applying gateway %s to %s... "
+
+#: internal/commands/labels.go:53
+#, c-format
+msgid "Applying labels on %s... "
+msgstr "Applying labels on %s... "
+
+#: internal/commands/lifecycles.go:89 internal/commands/lifecycles.go:114
+msgid "Applying lifecycle... "
+msgstr "Applying lifecycle... "
+
+#: internal/commands/limits.go:75 internal/commands/limits.go:98
+msgid "Applying limits... "
+msgstr "Applying limits... "
+
+#: internal/commands/registry.go:59 internal/commands/registry.go:90
+msgid "Applying registry information... "
+msgstr "Applying registry information... "
+
+#: internal/commands/routes.go:112
+#, c-format
+msgid "Applying route %s to %s... "
+msgstr "Applying route %s to %s... "
+
+#: internal/commands/services.go:108
+#, c-format
+msgid "Applying service %s to %s... "
+msgstr "Applying service %s to %s... "
+
+#: internal/commands/tags.go:67 internal/commands/tags.go:92
+msgid "Applying tags... "
+msgstr "Applying tags... "
+
+#: internal/commands/timeouts.go:53 internal/commands/timeouts.go:79
+msgid "Applying timeouts... "
+msgstr "Applying timeouts... "
+
 #: internal/parser/apps.go:176
 msgid "Archive an application"
 msgstr "Archive an application"
 
+#: internal/commands/apps.go:277
+#, c-format
+msgid "Archiving %s... "
+msgstr "Archiving %s... "
+
+#: internal/commands/ps.go:128 internal/commands/pts.go:182
+msgid "Args:"
+msgstr "Args:"
+
 #: internal/parser/certs.go:135
 msgid "Attach a certificate to a domain"
-msgstr ""
+msgstr "Attach a certificate to a domain"
 
 #: internal/parser/certs.go:134
 msgid "Attach an SSL certificate to a domain"
-msgstr ""
+msgstr "Attach an SSL certificate to a domain"
+
+#: internal/commands/config.go:325
+msgid "Attach config... "
+msgstr "Attach config... "
+
+#: internal/commands/certs.go:149
+#, c-format
+msgid "Attaching certificate %s to domain %s... "
+msgstr "Attaching certificate %s to domain %s... "
 
 #: internal/parser/auth.go:33
 msgid "Authenticate against a controller"
-msgstr ""
+msgstr "Authenticate against a controller"
+
+#: internal/commands/autodeploy.go:25
+msgid "Autodeploy is disabled."
+msgstr "Autodeploy is disabled."
+
+#: internal/commands/autodeploy.go:23
+msgid "Autodeploy is enabled."
+msgstr "Autodeploy is enabled."
 
 #: internal/parser/tls.go:89
 msgid "Automatic certificate management"
-msgstr ""
+msgstr "Automatic certificate management"
+
+#: internal/commands/autorollback.go:25
+msgid "Autorollback is disabled."
+msgstr "Autorollback is disabled."
+
+#: internal/commands/autorollback.go:23
+msgid "Autorollback is enabled."
+msgstr "Autorollback is enabled."
+
+#: internal/commands/limits.go:140
+msgid "BOOST"
+msgstr "BOOST"
 
 #: internal/parser/domains.go:55
 msgid "Bind a domain to an application"
-msgstr ""
+msgstr "Bind a domain to an application"
 
-#: internal/parser/volumes.go:108
+#: internal/parser/volumes.go:110
 msgid "Bucket name in object storage"
-msgstr ""
+msgstr "Bucket name in object storage"
+
+#: internal/commands/releases.go:61
+msgid "Build:"
+msgstr "Build:"
 
 #: internal/parser/tls.go:125
 msgid "CA key ID"
-msgstr ""
+msgstr "CA key ID"
 
 #: internal/parser/tls.go:126
 msgid "CA key secret"
-msgstr ""
+msgstr "CA key secret"
+
+#: internal/commands/limits.go:140
+msgid "CLOCK"
+msgstr "CLOCK"
+
+#: internal/commands/certs.go:36
+msgid "COMMON-NAME"
+msgstr "COMMON-NAME"
+
+#: internal/commands/limits.go:140
+msgid "CORES"
+msgstr "CORES"
+
+#: internal/commands/limits.go:140 internal/commands/limits.go:177
+msgid "CPU"
+msgstr "CPU"
+
+#: internal/commands/token.go:35
+msgid "CREATE"
+msgstr "CREATE"
+
+#: internal/commands/ps.go:188 internal/commands/pts.go:225
+#: internal/commands/domains.go:27 internal/commands/releases.go:33
+#: internal/commands/apps.go:77 internal/commands/workspaces.go:29
+msgid "CREATED"
+msgstr "CREATED"
+
+#: internal/commands/token.go:93
+msgid "Cannot open browser, please visit the website in yourself"
+msgstr "Cannot open browser, please visit the website in yourself"
+
+#: internal/commands/tls.go:24
+msgid "CertsAuto:"
+msgstr "CertsAuto:"
 
 #: internal/parser/pts.go:160
 msgid "Clean process types of not used"
-msgstr ""
+msgstr "Clean process types of not used"
+
+#: internal/commands/pts.go:129
+#, c-format
+msgid "Cleaning process types... but first, %s!\n"
+msgstr "Cleaning process types... but first, %s!\n"
 
 #: internal/parser/auth.go:51
 msgid "Clear the current user session"
-msgstr ""
+msgstr "Clear the current user session"
 
 #: internal/parser/apps.go:164
 msgid "Command execution timeout in seconds"
-msgstr ""
+msgstr "Command execution timeout in seconds"
+
+#: internal/commands/ps.go:124 internal/commands/pts.go:176
+msgid "Command:"
+msgstr "Command:"
+
+#: internal/commands/certs.go:127
+msgid "Common Name(s):"
+msgstr "Common Name(s):"
 
 #: internal/parser/certs.go:130
 msgid ""
 "Common name of the domain to attach to (needs to already be in the system)"
 msgstr ""
+"Common name of the domain to attach to (needs to already be in the system)"
 
 #: internal/parser/certs.go:155
 msgid "Common name of the domain to detach from"
-msgstr ""
+msgstr "Common name of the domain to detach from"
+
+#: internal/commands/releases.go:75
+msgid "Conditions:"
+msgstr "Conditions:"
+
+#: internal/commands/releases.go:62
+msgid "Config:"
+msgstr "Config:"
+
+#: internal/commands/workspaces.go:225 internal/commands/auth.go:52
+#, c-format
+msgid "Configuration file written to %s\n"
+msgstr "Configuration file written to %s\n"
 
 #: internal/parser/tls.go:117
 msgid "Configure automatic certificate management issuer details"
-msgstr ""
+msgstr "Configure automatic certificate management issuer details"
+
+#: internal/commands/certs.go:135
+msgid "Connected Domains:"
+msgstr "Connected Domains:"
+
+#: internal/commands/ps.go:122 internal/commands/pts.go:173
+msgid "Container:"
+msgstr "Container:"
+
+#: internal/commands/limits.go:138 internal/commands/limits.go:175
+msgid "Could not find any limit spec."
+msgstr "Could not find any limit spec."
+
+#: internal/commands/volumes.go:34
+msgid "Could not find any volume."
+msgstr "Could not find any volume."
 
 #: internal/parser/apps.go:47
 msgid "Create a new application"
-msgstr ""
+msgstr "Create a new application"
 
-#: internal/parser/volumes.go:65
+#: internal/parser/volumes.go:67
 msgid "Create a volume for the application"
-msgstr ""
+msgstr "Create a volume for the application"
 
 #: internal/parser/workspaces.go:65
 msgid "Create a workspace"
 msgstr "Create a workspace"
+
+#: internal/commands/certs.go:136 internal/commands/releases.go:63
+#: internal/commands/healthchecks.go:77 internal/commands/healthchecks.go:94
+#: internal/commands/lifecycles.go:61 internal/commands/apps.go:118
+#: internal/commands/apps.go:151 internal/commands/workspaces.go:80
+#: internal/commands/builds.go:35
+msgid "Created:"
+msgstr "Created:"
+
+#: internal/commands/volumes.go:70
+msgid "Created: "
+msgstr "Created: "
 
 #: internal/parser/apps.go:48
 msgid ""
 "Creates a new application. If no <id> is provided, one will be generated "
 "automatically"
 msgstr ""
+"Creates a new application. If no <id> is provided, one will be generated "
+"automatically"
 
 #: internal/parser/builds.go:53
 msgid ""
@@ -229,10 +766,61 @@ msgid ""
 "directory,\n"
 "it will be used as the default for this application."
 msgstr ""
+"Creates a new build of an application. Imports an <image> and deploys it to "
+"Drycc\n"
+"as a new release. If a Procfile or drycc.yaml is present in the current "
+"directory,\n"
+"it will be used as the default for this application."
 
-#: internal/parser/volumes.go:209
+#: internal/commands/volumes.go:88
+#, c-format
+msgid "Creating %s to %s... "
+msgstr "Creating %s to %s... "
+
+#: internal/commands/apps.go:30
+msgid "Creating Application... "
+msgstr "Creating Application... "
+
+#: internal/commands/workspaces.go:52
+msgid "Creating Workspace... "
+msgstr "Creating Workspace... "
+
+#: internal/commands/builds.go:77
+msgid "Creating build... "
+msgstr "Creating build... "
+
+#: internal/commands/config.go:140
+msgid "Creating config... "
+msgstr "Creating config... "
+
+#: internal/commands/addons.go:169
+msgid "DESCRIPTION"
+msgstr "DESCRIPTION"
+
+#: internal/commands/services.go:40 internal/commands/domains.go:27
+msgid "DOMAIN"
+msgstr "DOMAIN"
+
+#: internal/commands/certs.go:36
+msgid "DOMAINS"
+msgstr "DOMAINS"
+
+#: pkg/settings/settings.go:132
+#, c-format
+msgid "DRYCC_CA_CERT: %w"
+msgstr "DRYCC_CA_CERT: %w"
+
+#: pkg/settings/settings.go:104
+msgid "DRYCC_TOKEN and DRYCC_ENDPOINT must both be set and non-empty"
+msgstr "DRYCC_TOKEN and DRYCC_ENDPOINT must both be set and non-empty"
+
+#: internal/commands/timeouts.go:26
+msgid "Default (30 sec) or controlled by drycc controller."
+msgstr "Default (30 sec) or controlled by drycc controller."
+
+#: internal/parser/volumes.go:211
 msgid "Delete a volume from the application"
-msgstr ""
+msgstr "Delete a volume from the application"
 
 #: internal/parser/workspaces.go:113
 msgid "Delete a workspace"
@@ -240,43 +828,102 @@ msgstr "Delete a workspace"
 
 #: internal/parser/ps.go:155
 msgid "Delete the selected processes"
-msgstr ""
+msgstr "Delete the selected processes"
+
+#: internal/commands/ps.go:208 internal/commands/volumes.go:145
+#, c-format
+msgid "Deleting %s from %s... "
+msgstr "Deleting %s from %s... "
+
+#: internal/commands/git.go:41
+#, c-format
+msgid "Deleting git remote %s.\n"
+msgstr "Deleting git remote %s.\n"
 
 #: internal/parser/releases.go:108
 msgid "Deploy the latest release by process types"
-msgstr ""
+msgstr "Deploy the latest release by process types"
+
+#: internal/commands/releases.go:114
+#, c-format
+msgid "Deploying process types... but first, %s!\n"
+msgstr "Deploying process types... but first, %s!\n"
 
 #: internal/parser/pts.go:65
 msgid "Describe a process type"
-msgstr ""
+msgstr "Describe a process type"
 
 #: internal/parser/apps.go:216
 msgid "Destroy an application"
-msgstr ""
+msgstr "Destroy an application"
+
+#: internal/commands/apps.go:345
+#, c-format
+msgid "Destroying %s...\n"
+msgstr "Destroying %s...\n"
+
+#: internal/commands/workspaces.go:132
+#, c-format
+msgid "Destroying %s... "
+msgstr "Destroying %s... "
 
 #: internal/parser/certs.go:159
 msgid "Detach an SSL certificate from a domain"
-msgstr ""
+msgstr "Detach an SSL certificate from a domain"
 
 #: internal/parser/certs.go:160
 msgid "Detach certificate from a domain"
-msgstr ""
+msgstr "Detach certificate from a domain"
+
+#: internal/commands/config.go:352
+msgid "Detach config... "
+msgstr "Detach config... "
+
+#: internal/commands/certs.go:169
+#, c-format
+msgid "Detaching certificate %s from domain %s... "
+msgstr "Detaching certificate %s from domain %s... "
 
 #: internal/parser/autorollback.go:58
 msgid "Disable autorollback for an application"
-msgstr ""
+msgstr "Disable autorollback for an application"
 
 #: internal/parser/routing.go:58
 msgid "Disable routing for an application"
-msgstr ""
+msgstr "Disable routing for an application"
 
 #: internal/parser/autodeploy.go:58
 msgid "Disables autodeploy for an app"
-msgstr ""
+msgstr "Disables autodeploy for an app"
+
+#: internal/commands/autodeploy.go:60
+#, c-format
+msgid "Disabling autodeploy for %s... "
+msgstr "Disabling autodeploy for %s... "
+
+#: internal/commands/autorollback.go:60
+#, c-format
+msgid "Disabling autorollback for %s... "
+msgstr "Disabling autorollback for %s... "
+
+#: internal/commands/tls.go:117
+#, c-format
+msgid "Disabling certs-auto requests for %s... "
+msgstr "Disabling certs-auto requests for %s... "
+
+#: internal/commands/tls.go:75
+#, c-format
+msgid "Disabling https-only requests for %s... "
+msgstr "Disabling https-only requests for %s... "
+
+#: internal/commands/routing.go:61
+#, c-format
+msgid "Disabling routing for %s... "
+msgstr "Disabling routing for %s... "
 
 #: internal/parser/version.go:16
 msgid "Display client version"
-msgstr ""
+msgstr "Display client version"
 
 #: cmd/root.go:41
 msgid "Display help information"
@@ -284,27 +931,48 @@ msgstr "Display help information"
 
 #: internal/parser/auth.go:69
 msgid "Display the current user"
-msgstr ""
+msgstr "Display the current user"
 
 #: internal/parser/version.go:17
 msgid "Displays the client version"
-msgstr ""
+msgstr "Displays the client version"
 
 #: internal/parser/auth.go:70
 msgid "Displays the currently logged in user"
-msgstr ""
+msgstr "Displays the currently logged in user"
 
 #: internal/parser/apps.go:59
 msgid "Do not create a 'drycc' git remote"
-msgstr ""
+msgstr "Do not create a 'drycc' git remote"
+
+#: internal/commands/apps.go:150
+msgid "Domain:"
+msgstr "Domain:"
+
+#: internal/commands/apps.go:148 internal/commands/apps.go:158
+msgid "Domains:"
+msgstr "Domains:"
 
 #: internal/parser/builds.go:67 internal/parser/builds.go:114
 msgid "Drycc config path to the application"
-msgstr ""
+msgstr "Drycc config path to the application"
+
+#: internal/commands/workspaces.go:29
+msgid "EMAIL"
+msgstr "EMAIL"
+
+#: internal/commands/certs.go:36
+msgid "EXPIRES"
+msgstr "EXPIRES"
+
+#: internal/commands/tls.go:29 internal/commands/workspaces.go:79
+#: internal/commands/workspaces.go:96
+msgid "Email:"
+msgstr "Email:"
 
 #: internal/parser/autorollback.go:46
 msgid "Enable autorollback for an application"
-msgstr ""
+msgstr "Enable autorollback for an application"
 
 #: internal/parser/workspaces.go:202
 msgid "Enable or disable alerts: true or false"
@@ -312,27 +980,83 @@ msgstr "Enable or disable alerts: true or false"
 
 #: internal/parser/routing.go:46
 msgid "Enable routing for an application"
-msgstr ""
+msgstr "Enable routing for an application"
 
 #: internal/parser/autodeploy.go:46
 msgid "Enables autodeploy for an app"
-msgstr ""
+msgstr "Enables autodeploy for an app"
 
 #: internal/parser/auth.go:40
 msgid "Enables or disables SSL certificate verification for API requests"
-msgstr ""
+msgstr "Enables or disables SSL certificate verification for API requests"
 
-#: internal/parser/volumes.go:107
+#: internal/commands/autodeploy.go:37
+#, c-format
+msgid "Enabling autodeploy for %s... "
+msgstr "Enabling autodeploy for %s... "
+
+#: internal/commands/autorollback.go:37
+#, c-format
+msgid "Enabling autorollback for %s... "
+msgstr "Enabling autorollback for %s... "
+
+#: internal/commands/tls.go:96
+#, c-format
+msgid "Enabling certs-auto requests for %s... "
+msgstr "Enabling certs-auto requests for %s... "
+
+#: internal/commands/tls.go:54
+#, c-format
+msgid "Enabling https-only requests for %s... "
+msgstr "Enabling https-only requests for %s... "
+
+#: internal/commands/routing.go:37
+#, c-format
+msgid "Enabling routing for %s... "
+msgstr "Enabling routing for %s... "
+
+#: internal/parser/volumes.go:109
 msgid "Endpoint url for object storage service"
-msgstr ""
+msgstr "Endpoint url for object storage service"
+
+#: internal/commands/volumes.go:179
+msgid "Endpoint:"
+msgstr "Endpoint:"
+
+#: internal/commands/keys.go:146
+msgid "Enter the path to the pubkey file: "
+msgstr "Enter the path to the pubkey file: "
+
+#: pkg/git/git.go:58
+#, c-format
+msgid "Error when running 'git %s'\n"
+msgstr "Error when running 'git %s'\n"
+
+#: internal/commands/ps.go:187 internal/commands/pts.go:224
+#: internal/commands/tls.go:33
+msgid "Events:"
+msgstr "Events:"
+
+#: internal/commands/releases.go:67
+msgid "Exception:"
+msgstr "Exception:"
 
 #: internal/parser/ps.go:102
 msgid "Execute a command in a container"
-msgstr ""
+msgstr "Execute a command in a container"
 
-#: internal/parser/volumes.go:141
+#: internal/commands/volumes.go:120
+#, c-format
+msgid "Expand %s to %s... "
+msgstr "Expand %s to %s... "
+
+#: internal/parser/volumes.go:143
 msgid "Expand a volume capacity for the application"
-msgstr ""
+msgstr "Expand a volume capacity for the application"
+
+#: internal/commands/certs.go:128
+msgid "Expires At:"
+msgstr "Expires At:"
 
 #: internal/parser/config.go:145
 msgid ""
@@ -352,49 +1076,156 @@ msgstr ""
 "or stored locally in a file named .env. This file can be\n"
 "read by foreman to load the local environment for your app."
 
+#: internal/commands/limits.go:29 internal/commands/limits.go:140
+#: internal/commands/limits.go:177
+msgid "FEATURES"
+msgstr "FEATURES"
+
 #: internal/parser/auth.go:76
 msgid "Fetch detailed user information"
-msgstr ""
+msgstr "Fetch detailed user information"
 
 #: internal/parser/certs.go:111
 msgid "Fetch more detailed information about a certificate"
-msgstr ""
+msgstr "Fetch more detailed information about a certificate"
+
+#: internal/commands/certs.go:130
+msgid "Fingerprint:"
+msgstr "Fingerprint:"
 
 #: internal/parser/tls.go:60
 msgid "Force TLS settings to HTTPS-only redirection"
-msgstr ""
+msgstr "Force TLS settings to HTTPS-only redirection"
 
-#: internal/parser/volumes.go:111
+#: internal/parser/volumes.go:113
 msgid "Force a path-style endpoint to be used"
-msgstr ""
+msgstr "Force a path-style endpoint to be used"
 
 #: internal/parser/releases.go:116
 msgid "Force deploy"
-msgstr ""
+msgstr "Force deploy"
+
+#: internal/commands/keys.go:121
+msgid "Found the following SSH public keys:"
+msgstr "Found the following SSH public keys:"
+
+#: internal/commands/pts.go:153
+msgid "GARBAGE"
+msgstr "GARBAGE"
+
+#: internal/commands/routes.go:34
+msgid "GATEWAYS"
+msgstr "GATEWAYS"
 
 #: internal/parser/certs.go:110
 msgid "Get detailed informaton about the certificate"
-msgstr ""
+msgstr "Get detailed informaton about the certificate"
+
+#: internal/commands/git.go:26 internal/commands/git.go:50
+#: internal/commands/apps.go:51
+#, c-format
+msgid "Git remote %s successfully created for app %s.\n"
+msgstr "Git remote %s successfully created for app %s.\n"
+
+#: internal/commands/git.go:69
+#, c-format
+msgid "Git remotes for app %s removed.\n"
+msgstr "Git remotes for app %s removed.\n"
+
+#: internal/commands/apps.go:201
+msgid "HARD"
+msgstr "HARD"
+
+#: internal/commands/tls.go:25
+msgid "HTTPSEnforced:"
+msgstr "HTTPSEnforced:"
+
+#: internal/commands/healthchecks.go:79 internal/commands/healthchecks.go:96
+msgid "Healthchecks:"
+msgstr "Healthchecks:"
 
 #: internal/parser/healthchecks.go:187
 msgid "How often (in seconds) to perform the probe"
+msgstr "How often (in seconds) to perform the probe"
+
+#: internal/commands/limits.go:140 internal/commands/limits.go:177
+#: internal/commands/keys.go:35 internal/commands/apps.go:77
+msgid "ID"
+msgstr "ID"
+
+#: internal/commands/apps.go:55
+#, c-format
+msgid ""
+"If you want to add a git remote for this app later, use `drycc git remote -a "
+"%s`\n"
 msgstr ""
+"If you want to add a git remote for this app later, use `drycc git remote -a "
+"%s`\n"
+
+#: internal/commands/ps.go:123 internal/commands/pts.go:174
+#: internal/commands/builds.go:33
+msgid "Image:"
+msgstr "Image:"
 
 #: internal/parser/workspaces.go:136
 msgid "Invite a user to a workspace"
 msgstr "Invite a user to a workspace"
 
+#: internal/commands/workspaces.go:152
+#, c-format
+msgid "Inviting %s to %s... "
+msgstr "Inviting %s to %s... "
+
+#: internal/commands/certs.go:132 internal/commands/tls.go:27
+msgid "Issuer:"
+msgstr "Issuer:"
+
+#: internal/commands/tags.go:38 internal/commands/keys.go:35
+#: internal/commands/labels.go:28 internal/commands/addons.go:84
+#: internal/commands/token.go:35
+msgid "KEY"
+msgstr "KEY"
+
+#: internal/commands/routes.go:34 internal/commands/addons.go:34
+#: internal/commands/addons.go:169
+msgid "KIND"
+msgstr "KIND"
+
+#: internal/commands/apps.go:168
+msgid "Key:"
+msgstr "Key:"
+
+#: internal/commands/tls.go:36
+msgid "Kind:"
+msgstr "Kind:"
+
+#: internal/commands/apps.go:166 internal/commands/apps.go:175
+msgid "Labels:"
+msgstr "Labels:"
+
+#: internal/commands/ps.go:160
+msgid "Last State:"
+msgstr "Last State:"
+
+#: internal/commands/lifecycles.go:63
+msgid "Lifecycle:"
+msgstr "Lifecycle:"
+
+#: internal/commands/pts.go:188
+msgid "Limits:"
+msgstr "Limits:"
+
 #: internal/parser/keys.go:30
 msgid "List SSH keys for the logged in user"
-msgstr ""
+msgstr "List SSH keys for the logged in user"
 
 #: internal/parser/certs.go:40
 msgid "List SSL certificates for an application"
-msgstr ""
+msgstr "List SSL certificates for an application"
 
 #: internal/parser/apps.go:68
 msgid "List accessible applications"
-msgstr ""
+msgstr "List accessible applications"
 
 #: internal/parser/addons.go:41
 msgid "List addons attached to an application"
@@ -402,11 +1233,11 @@ msgstr "List addons attached to an application"
 
 #: internal/parser/limits.go:141
 msgid "List all available limit plans"
-msgstr ""
+msgstr "List all available limit plans"
 
 #: internal/parser/limits.go:119
 msgid "List all available limit specs"
-msgstr ""
+msgstr "List all available limit specs"
 
 #: internal/parser/plugins.go:34
 msgid ""
@@ -430,35 +1261,35 @@ msgstr "List all visible plugin executables on a user's PATH"
 
 #: internal/parser/releases.go:53
 msgid "List an application's release history"
-msgstr ""
+msgstr "List an application's release history"
 
 #: internal/parser/gateways.go:37
 msgid "List application gateways"
-msgstr ""
+msgstr "List application gateways"
 
 #: internal/parser/ps.go:37
 msgid "List application pods"
-msgstr ""
+msgstr "List application pods"
 
 #: internal/parser/pts.go:38
 msgid "List application process types"
-msgstr ""
+msgstr "List application process types"
 
 #: internal/parser/routes.go:81
 msgid "List application routes"
-msgstr ""
+msgstr "List application routes"
 
 #: internal/parser/services.go:37
 msgid "List application services"
-msgstr ""
+msgstr "List application services"
 
 #: internal/parser/labels.go:34
 msgid "List application's labels"
-msgstr ""
+msgstr "List application's labels"
 
 #: internal/parser/autoscale.go:34
 msgid "List autoscale options for an application"
-msgstr ""
+msgstr "List autoscale options for an application"
 
 #: internal/parser/addons.go:142
 msgid "List available addon classes, or show details for one class"
@@ -466,11 +1297,11 @@ msgstr "List available addon classes, or show details for one class"
 
 #: internal/parser/domains.go:36
 msgid "List domains bound to an application"
-msgstr ""
+msgstr "List domains bound to an application"
 
 #: internal/parser/healthchecks.go:50
 msgid "List healthchecks for an application"
-msgstr ""
+msgstr "List healthchecks for an application"
 
 #: internal/parser/lifecycles.go:50
 msgid "List lifecycles for an application"
@@ -478,27 +1309,27 @@ msgstr "List lifecycles for an application"
 
 #: internal/parser/registry.go:44
 msgid "List registry info for an app"
-msgstr ""
+msgstr "List registry info for an app"
 
 #: internal/parser/limits.go:41
 msgid "List resource limits for an app"
-msgstr ""
+msgstr "List resource limits for an app"
 
 #: internal/parser/timeouts.go:38
 msgid "List resource timeouts for an app"
-msgstr ""
+msgstr "List resource timeouts for an app"
 
 #: internal/parser/limits.go:118
 msgid "List specification information of the server"
-msgstr ""
+msgstr "List specification information of the server"
 
 #: internal/parser/tags.go:52
 msgid "List tags for an application"
-msgstr ""
+msgstr "List tags for an application"
 
-#: internal/parser/volumes.go:157
+#: internal/parser/volumes.go:159
 msgid "List volumes in the application"
-msgstr ""
+msgstr "List volumes in the application"
 
 #: internal/parser/apps.go:69
 msgid ""
@@ -508,23 +1339,23 @@ msgstr ""
 
 #: internal/parser/gateways.go:38
 msgid "Lists gateways for an application"
-msgstr ""
+msgstr "Lists gateways for an application"
 
 #: internal/parser/pts.go:39
 msgid "Lists process types servicing an application"
-msgstr ""
+msgstr "Lists process types servicing an application"
 
 #: internal/parser/ps.go:38
 msgid "Lists processes servicing an application"
-msgstr ""
+msgstr "Lists processes servicing an application"
 
 #: internal/parser/registry.go:45
 msgid "Lists registry information for an application"
-msgstr ""
+msgstr "Lists registry information for an application"
 
 #: internal/parser/releases.go:54
 msgid "Lists release history for an application"
-msgstr ""
+msgstr "Lists release history for an application"
 
 #: internal/parser/services.go:38
 msgid "Lists services for an application"
@@ -532,27 +1363,56 @@ msgstr "Lists services for an application"
 
 #: internal/parser/tokens.go:33
 msgid "Lists tokens visible to the current controller"
-msgstr ""
+msgstr "Lists tokens visible to the current controller"
 
 #: internal/parser/workspaces.go:40
 msgid "Lists workspaces for current user"
 msgstr "Lists workspaces for current user"
 
+#: internal/commands/pts.go:205
+msgid "Liveness:"
+msgstr "Liveness:"
+
+#: internal/commands/auth.go:51
+#, c-format
+msgid "Logged in as %s\n"
+msgstr "Logged in as %s\n"
+
+#: internal/commands/auth.go:75
+msgid "Logged out"
+msgstr "Logged out"
+
 #: internal/parser/auth.go:34
 msgid "Logs in by authenticating against a controller"
-msgstr ""
+msgstr "Logs in by authenticating against a controller"
 
 #: internal/parser/auth.go:52
 msgid "Logs out from a controller and clears the user session"
-msgstr ""
+msgstr "Logs out from a controller and clears the user session"
+
+#: internal/commands/autoscale.go:26
+msgid "MAX"
+msgstr "MAX"
+
+#: internal/commands/limits.go:29 internal/commands/limits.go:177
+msgid "MEMORY"
+msgstr "MEMORY"
+
+#: internal/commands/ps.go:188 internal/commands/pts.go:225
+msgid "MESSAGE"
+msgstr "MESSAGE"
+
+#: internal/commands/autoscale.go:26
+msgid "MIN"
+msgstr "MIN"
 
 #: internal/parser/certs.go:15
 msgid "Manage SSL endpoints for an app"
-msgstr ""
+msgstr "Manage SSL endpoints for an app"
 
 #: internal/parser/tls.go:17
 msgid "Manage TLS/SSL settings for applications"
-msgstr ""
+msgstr "Manage TLS/SSL settings for applications"
 
 #: internal/parser/addons.go:16
 msgid "Manage addons for your applications"
@@ -560,11 +1420,11 @@ msgstr "Manage addons for your applications"
 
 #: internal/parser/domains.go:14
 msgid "Manage and assign domain names to your applications"
-msgstr ""
+msgstr "Manage and assign domain names to your applications"
 
 #: internal/parser/healthchecks.go:24
 msgid "Manage application healthchecks"
-msgstr ""
+msgstr "Manage application healthchecks"
 
 #: internal/parser/lifecycles.go:24
 msgid "Manage application lifecycles"
@@ -572,95 +1432,95 @@ msgstr "Manage application lifecycles"
 
 #: internal/parser/apps.go:18
 msgid "Manage applications used to provide services"
-msgstr ""
+msgstr "Manage applications used to provide services"
 
 #: internal/parser/auth.go:13
 msgid "Manage authentication"
-msgstr ""
+msgstr "Manage authentication"
 
 #: internal/parser/autodeploy.go:14
 msgid "Manage autodeploy if or not for applications"
-msgstr ""
+msgstr "Manage autodeploy if or not for applications"
 
 #: internal/parser/autorollback.go:14
 msgid "Manage autorollback if or not for application"
-msgstr ""
+msgstr "Manage autorollback if or not for application"
 
 #: internal/parser/autoscale.go:15
 msgid "Manage autoscale for applications"
-msgstr ""
+msgstr "Manage autoscale for applications"
 
 #: internal/parser/builds.go:15
 msgid "Manage builds created using 'git push'"
-msgstr ""
+msgstr "Manage builds created using 'git push'"
 
 #: internal/parser/config.go:23
 msgid "Manage environment variables that define app config"
-msgstr ""
+msgstr "Manage environment variables that define app config"
 
 #: internal/parser/gateways.go:14
 msgid "Manage gateways for your applications"
-msgstr ""
+msgstr "Manage gateways for your applications"
 
 #: internal/parser/git.go:14
 msgid "Manage git for applications"
-msgstr ""
+msgstr "Manage git for applications"
 
 #: internal/parser/labels.go:15
 msgid "Manage labels of application"
-msgstr ""
+msgstr "Manage labels of application"
 
 #: internal/parser/timeouts.go:15
 msgid "Manage pods termination grace period"
-msgstr ""
+msgstr "Manage pods termination grace period"
 
 #: internal/parser/registry.go:20
 msgid "Manage private registry information for your application"
-msgstr ""
+msgstr "Manage private registry information for your application"
 
 #: internal/parser/pts.go:15
 msgid "Manage process types inside an app"
-msgstr ""
+msgstr "Manage process types inside an app"
 
 #: internal/parser/ps.go:15
 msgid "Manage processes inside an app"
-msgstr ""
+msgstr "Manage processes inside an app"
 
 #: internal/parser/releases.go:24
 msgid "Manage releases of an application"
-msgstr ""
+msgstr "Manage releases of an application"
 
 #: internal/parser/limits.go:15
 msgid "Manage resource limits for your application"
-msgstr ""
+msgstr "Manage resource limits for your application"
 
 #: internal/parser/routing.go:14
 msgid "Manage routability of an application"
-msgstr ""
+msgstr "Manage routability of an application"
 
 #: internal/parser/routes.go:15
 msgid "Manage routes for your applications"
-msgstr ""
+msgstr "Manage routes for your applications"
 
 #: internal/parser/services.go:14
 msgid "Manage services for your applications"
-msgstr ""
+msgstr "Manage services for your applications"
 
 #: internal/parser/keys.go:15
 msgid "Manage ssh keys used for 'git push' deployments"
-msgstr ""
+msgstr "Manage ssh keys used for 'git push' deployments"
 
 #: internal/parser/tags.go:19
 msgid "Manage tags for application containers"
-msgstr ""
+msgstr "Manage tags for application containers"
 
 #: internal/parser/tokens.go:15
 msgid "Manage user tokens"
-msgstr ""
+msgstr "Manage user tokens"
 
-#: internal/parser/volumes.go:17
+#: internal/parser/volumes.go:19
 msgid "Manage volumes for your applications"
-msgstr ""
+msgstr "Manage volumes for your applications"
 
 #: internal/parser/workspaces.go:17
 msgid "Manage workspaces"
@@ -668,71 +1528,264 @@ msgstr "Manage workspaces"
 
 #: internal/parser/autoscale.go:73
 msgid "Max replicas to scale up to"
-msgstr ""
+msgstr "Max replicas to scale up to"
 
 #: internal/parser/apps.go:23 internal/parser/apps.go:75
 msgid "Maximum number of results to display"
-msgstr ""
+msgstr "Maximum number of results to display"
+
+#: internal/commands/workspaces.go:93 internal/commands/workspaces.go:104
+msgid "Members:"
+msgstr "Members:"
 
 #: internal/parser/config.go:197
 msgid "Merge config values"
 msgstr "Merge config values"
+
+#: internal/commands/ps.go:140 internal/commands/tls.go:40
+msgid "Message:"
+msgstr "Message:"
 
 #: internal/parser/healthchecks.go:189
 msgid ""
 "Minimum consecutive successes for the probe to be considered failed after "
 "having succeeded"
 msgstr ""
+"Minimum consecutive successes for the probe to be considered failed after "
+"having succeeded"
 
 #: internal/parser/healthchecks.go:188
 msgid ""
 "Minimum consecutive successes for the probe to be considered successful "
 "after having failed"
 msgstr ""
+"Minimum consecutive successes for the probe to be considered successful "
+"after having failed"
 
-#: internal/parser/volumes.go:257
+#: internal/parser/volumes.go:259
 msgid "Mount a volume to process of the application"
-msgstr ""
+msgstr "Mount a volume to process of the application"
+
+#: internal/commands/volumes.go:212
+msgid "Mounting volume... "
+msgstr "Mounting volume... "
+
+#: internal/commands/pts.go:194
+msgid "Mounts:"
+msgstr "Mounts:"
+
+#: internal/commands/ps.go:228 internal/commands/pts.go:153
+#: internal/commands/services.go:40 internal/commands/certs.go:36
+#: internal/commands/volumes.go:275 internal/commands/workspaces.go:29
+#: internal/commands/gateways.go:34 internal/commands/routes.go:34
+#: internal/commands/addons.go:34 internal/commands/addons.go:169
+msgid "NAME"
+msgstr "NAME"
+
+#: internal/commands/limits.go:140
+msgid "NETWORK"
+msgstr "NETWORK"
 
 #: internal/parser/git.go:42 internal/parser/apps.go:58
 msgid "Name of remote to create"
-msgstr ""
+msgstr "Name of remote to create"
 
 #: internal/parser/keys.go:52
 msgid "Name of the SSH key"
-msgstr ""
+msgstr "Name of the SSH key"
 
 #: internal/parser/certs.go:129
 msgid "Name of the certificate to attach domain to"
-msgstr ""
+msgstr "Name of the certificate to attach domain to"
 
 #: internal/parser/certs.go:154
 msgid "Name of the certificate to deatch from a domain"
-msgstr ""
+msgstr "Name of the certificate to deatch from a domain"
 
 #: internal/parser/certs.go:59
 msgid "Name of the certificate to reference it by"
+msgstr "Name of the certificate to reference it by"
+
+#: internal/commands/certs.go:126 internal/commands/tls.go:35
+#: internal/commands/volumes.go:54 internal/commands/apps.go:130
+#: internal/commands/workspaces.go:78
+msgid "Name:"
+msgstr "Name:"
+
+#: internal/commands/apps.go:193
+#, c-format
+msgid ""
+"Name: %s\n"
+"\n"
 msgstr ""
+"Name: %s\n"
+"\n"
+
+#: internal/commands/addons.go:167
+msgid "No addon classes found."
+msgstr "No addon classes found."
+
+#: internal/commands/addons.go:32
+#, c-format
+msgid "No addons found in %s app."
+msgstr "No addons found in %s app."
+
+#: internal/commands/keys.go:44
+msgid "No any key found."
+msgstr "No any key found."
+
+#: internal/commands/apps.go:88
+msgid "No apps found."
+msgstr "No apps found."
+
+#: internal/commands/autoscale.go:24
+msgid "No autoscale rules found."
+msgstr "No autoscale rules found."
+
+#: internal/commands/certs.go:34
+msgid "No certs"
+msgstr "No certs"
+
+#: internal/commands/domains.go:39
+#, c-format
+msgid "No domains found in %s app."
+msgstr "No domains found in %s app."
+
+#: internal/commands/gateways.go:32
+#, c-format
+msgid "No gateways found in %s app."
+msgstr "No gateways found in %s app."
+
+#: internal/commands/healthchecks.go:67 internal/commands/healthchecks.go:104
+msgid "No health checks configured."
+msgstr "No health checks configured."
+
+#: internal/commands/labels.go:26
+#, c-format
+msgid "No labels found in %s app."
+msgstr "No labels found in %s app."
+
+#: internal/commands/lifecycles.go:45
+#, c-format
+msgid "No lifecycle found in %s app."
+msgstr "No lifecycle found in %s app."
+
+#: internal/commands/limits.go:54
+#, c-format
+msgid "No limits found in %s app."
+msgstr "No limits found in %s app."
+
+#: internal/commands/ps.go:226 internal/commands/pts.go:151
+#, c-format
+msgid "No processes found in %s app."
+msgstr "No processes found in %s app."
+
+#: internal/commands/registry.go:24
+#, c-format
+msgid "No registries found in %s app."
+msgstr "No registries found in %s app."
+
+#: internal/commands/releases.go:31
+#, c-format
+msgid "No releases found in %s app."
+msgstr "No releases found in %s app."
+
+#: internal/commands/routes.go:32
+#, c-format
+msgid "No routes found in %s app."
+msgstr "No routes found in %s app."
+
+#: internal/commands/services.go:33
+#, c-format
+msgid "No services found in %s app."
+msgstr "No services found in %s app."
+
+#: internal/commands/tags.go:25
+#, c-format
+msgid "No tags found in %s app."
+msgstr "No tags found in %s app."
+
+#: internal/commands/workspaces.go:40
+msgid "No workspaces found."
+msgstr "No workspaces found."
+
+#: internal/commands/pts.go:212
+msgid "Node-Selectors:"
+msgstr "Node-Selectors:"
+
+#: internal/commands/token.go:35
+msgid "OWNER"
+msgstr "OWNER"
+
+#: internal/commands/config.go:209 internal/commands/config.go:426
+#: internal/commands/config.go:463
+msgid "Only one of ptype and group can be selected."
+msgstr "Only one of ptype and group can be selected."
 
 #: internal/parser/apps.go:120
 msgid "Open the application in a browser"
-msgstr ""
+msgstr "Open the application in a browser"
+
+#: internal/commands/token.go:90
+#, c-format
+msgid "Opening browser to %s\n"
+msgstr "Opening browser to %s\n"
 
 #: internal/parser/apps.go:121
 msgid "Opens a URL to the application in the default browser"
-msgstr ""
+msgstr "Opens a URL to the application in the default browser"
 
 #: internal/parser/git.go:43
 msgid "Overwrite remote of the given name if it already exists"
-msgstr ""
+msgstr "Overwrite remote of the given name if it already exists"
+
+#: internal/commands/registry.go:36
+msgid "PASSWORD"
+msgstr "PASSWORD"
+
+#: internal/commands/volumes.go:275
+msgid "PATH"
+msgstr "PATH"
+
+#: internal/commands/autoscale.go:26
+msgid "PERCENT"
+msgstr "PERCENT"
+
+#: internal/commands/limits.go:29 internal/commands/addons.go:34
+msgid "PLAN"
+msgstr "PLAN"
+
+#: internal/commands/services.go:40 internal/commands/gateways.go:34
+msgid "PORT"
+msgstr "PORT"
+
+#: internal/commands/services.go:40 internal/commands/gateways.go:34
+msgid "PROTOCOL"
+msgstr "PROTOCOL"
+
+#: internal/commands/autoscale.go:26 internal/commands/limits.go:29
+#: internal/commands/ps.go:228 internal/commands/registry.go:36
+#: internal/commands/services.go:40 internal/commands/tags.go:38
+#: internal/commands/timeouts.go:28 internal/commands/domains.go:27
+#: internal/commands/volumes.go:275
+msgid "PTYPE"
+msgstr "PTYPE"
+
+#: internal/commands/volumes.go:64
+msgid "Parameters:"
+msgstr "Parameters:"
 
 #: internal/parser/ps.go:114
 msgid "Pass stdin to the container"
-msgstr ""
+msgstr "Pass stdin to the container"
 
-#: internal/parser/volumes.go:105
+#: internal/commands/volumes.go:181
+msgid "Password:"
+msgstr "Password:"
+
+#: internal/parser/volumes.go:107
 msgid "Path that is exported by the nfs server"
-msgstr ""
+msgstr "Path that is exported by the nfs server"
 
 #: internal/parser/auth.go:41
 msgid "Path to a PEM CA certificate file used to verify the controller"
@@ -744,27 +1797,31 @@ msgstr "Path to configuration file"
 
 #: internal/parser/routes.go:65 internal/parser/addons.go:104
 msgid "Path to the TOML configuration file"
-msgstr ""
+msgstr "Path to the TOML configuration file"
+
+#: internal/commands/volumes.go:57
+msgid "Path:"
+msgstr "Path:"
 
 #: internal/parser/ps.go:133
 msgid "Print a detailed description of the selected process"
-msgstr ""
+msgstr "Print a detailed description of the selected process"
 
 #: internal/parser/pts.go:66
 msgid "Print a detailed description of the selected process type"
-msgstr ""
+msgstr "Print a detailed description of the selected process type"
 
 #: internal/parser/builds.go:82
 msgid "Print information about a specific build"
-msgstr ""
+msgstr "Print information about a specific build"
 
 #: internal/parser/releases.go:79
 msgid "Print information about a specific release"
-msgstr ""
+msgstr "Print information about a specific release"
 
-#: internal/parser/volumes.go:183
+#: internal/parser/volumes.go:185
 msgid "Print information about a volume"
-msgstr ""
+msgstr "Print information about a volume"
 
 #: internal/parser/workspaces.go:86
 msgid "Print information about a workspace"
@@ -772,61 +1829,67 @@ msgstr "Print information about a workspace"
 
 #: internal/parser/builds.go:107
 msgid "Print process info about a specific build"
-msgstr ""
+msgstr "Print process info about a specific build"
 
 #: internal/parser/ps.go:63
 msgid "Print the logs for a container"
-msgstr ""
+msgstr "Print the logs for a container"
 
 #: internal/parser/ps.go:64
 msgid "Print the logs for a container in a pod or specified resource"
-msgstr ""
+msgstr "Print the logs for a container in a pod or specified resource"
 
 #: internal/parser/ps.go:78
 msgid ""
 "Print the logs for the previous instance of the container in a pod if it "
 "exists"
 msgstr ""
+"Print the logs for the previous instance of the container in a pod if it "
+"exists"
 
 #: internal/parser/ps.go:77
 msgid "Print the logs of this container"
-msgstr ""
+msgstr "Print the logs of this container"
 
 #: internal/parser/autoscale.go:35
 msgid "Prints a list of autoscale options for the application"
-msgstr ""
+msgstr "Prints a list of autoscale options for the application"
 
 #: internal/parser/labels.go:35
 msgid "Prints a list of labels of the application"
-msgstr ""
+msgstr "Prints a list of labels of the application"
 
 #: internal/parser/releases.go:80
 msgid "Prints info about a particular release"
-msgstr ""
+msgstr "Prints info about a particular release"
 
 #: internal/parser/apps.go:85
 msgid "Prints info about the current application"
-msgstr ""
+msgstr "Prints info about the current application"
 
 #: internal/parser/autodeploy.go:34
 msgid "Prints info about the current application's autodeploy if or not"
-msgstr ""
+msgstr "Prints info about the current application's autodeploy if or not"
 
 #: internal/parser/autorollback.go:34
 msgid "Prints info about the current application's autorollback if or not"
-msgstr ""
+msgstr "Prints info about the current application's autorollback if or not"
 
 #: internal/parser/apps.go:103
 msgid "Prints resource quota and usage for the current application"
 msgstr "Prints resource quota and usage for the current application"
 
+#: internal/commands/apps.go:128 internal/commands/apps.go:140
+msgid "Processes:"
+msgstr "Processes:"
+
 #: internal/parser/config.go:159
 msgid "Prompts for each value to be overwritten"
-msgstr ""
+msgstr "Prompts for each value to be overwritten"
 
 #: internal/parser/tokens.go:50
 msgid "Provide a alias for controller authentication token"
-msgstr ""
+msgstr "Provide a alias for controller authentication token"
 
 #: internal/parser/plugins.go:14
 msgid "Provides utilities for interacting with plugins"
@@ -854,25 +1917,81 @@ msgstr ""
 "When you run 'drycc <name>', the CLI will automatically invoke the 'drycc-"
 "<name>' plugin if it exists."
 
+#: internal/commands/apps.go:133
+msgid "Ptype:"
+msgstr "Ptype:"
+
 #: internal/parser/config.go:144
 msgid "Pull environment variables to the path"
-msgstr ""
+msgstr "Pull environment variables to the path"
 
 #: internal/parser/config.go:183
 msgid "Push environment variables from the path"
-msgstr ""
+msgstr "Push environment variables from the path"
 
 #: internal/parser/limits.go:149
 msgid "Query plans that meet the specified memory capacity, unit GiB"
-msgstr ""
+msgstr "Query plans that meet the specified memory capacity, unit GiB"
 
 #: internal/parser/limits.go:148
 msgid "Query plans that meet the specified number of cpu cores"
-msgstr ""
+msgstr "Query plans that meet the specified number of cpu cores"
 
 #: internal/parser/limits.go:150
 msgid "Query plans that meet the specified spec id, see [specs] subcommand."
+msgstr "Query plans that meet the specified spec id, see [specs] subcommand."
+
+#: internal/commands/ps.go:228 internal/commands/pts.go:153
+msgid "READY"
+msgstr "READY"
+
+#: internal/commands/ps.go:188 internal/commands/pts.go:225
+msgid "REASON"
+msgstr "REASON"
+
+#: internal/commands/ps.go:228 internal/commands/pts.go:153
+msgid "RELEASE"
+msgstr "RELEASE"
+
+#: internal/commands/apps.go:201
+msgid "RESOURCE"
+msgstr "RESOURCE"
+
+#: internal/commands/ps.go:228
+msgid "RESTARTS"
+msgstr "RESTARTS"
+
+#: internal/commands/pts.go:209
+msgid "Readiness:"
+msgstr "Readiness:"
+
+#: internal/commands/ps.go:174
+msgid "Ready:"
+msgstr "Ready:"
+
+#: internal/commands/ps.go:137
+msgid "Reason:"
+msgstr "Reason:"
+
+#: internal/commands/apps.go:131
+msgid "Release:"
+msgstr "Release:"
+
+#: internal/commands/git.go:36
+#, c-format
+msgid "Remote %s already exists and is correctly configured for app %s.\n"
+msgstr "Remote %s already exists and is correctly configured for app %s.\n"
+
+#: internal/commands/git.go:54
+#, c-format
+msgid ""
+"Remote %s already exists, please run 'drycc git remote -f' to overwrite\n"
+"Existing remote URL: %s\n"
+"When forced, will overwrite with: %s"
 msgstr ""
+"Remote %s already exists, please run 'drycc git remote -f' to overwrite\n"
+"Existing remote URL: %s\n"
+"When forced, will overwrite with: %s"
 
 #: internal/parser/gateways.go:86
 msgid "Remove a gateway"
@@ -880,7 +1999,7 @@ msgstr "Remove a gateway"
 
 #: internal/parser/routes.go:104
 msgid "Remove a route from an application"
-msgstr ""
+msgstr "Remove a route from an application"
 
 #: internal/parser/services.go:86
 msgid "Remove a service"
@@ -888,7 +2007,7 @@ msgstr "Remove a service"
 
 #: internal/parser/tokens.go:81
 msgid "Remove a token for controller authentication"
-msgstr ""
+msgstr "Remove a token for controller authentication"
 
 #: internal/parser/workspaces.go:158
 msgid "Remove a user from a workspace"
@@ -896,11 +2015,11 @@ msgstr "Remove a user from a workspace"
 
 #: internal/parser/keys.go:81
 msgid "Remove an SSH key"
-msgstr ""
+msgstr "Remove an SSH key"
 
 #: internal/parser/certs.go:88
 msgid "Remove an SSL certificate from an app"
-msgstr ""
+msgstr "Remove an SSL certificate from an app"
 
 #: internal/parser/addons.go:128
 msgid "Remove an addon from an application"
@@ -908,7 +2027,7 @@ msgstr "Remove an addon from an application"
 
 #: internal/parser/labels.go:90
 msgid "Remove application's label"
-msgstr ""
+msgstr "Remove application's label"
 
 #: internal/parser/gateways.go:87
 msgid "Removes a gateway from an application"
@@ -920,7 +2039,7 @@ msgstr "Removes a service from an application"
 
 #: internal/parser/keys.go:82
 msgid "Removes an SSH key for the logged in user"
-msgstr ""
+msgstr "Removes an SSH key for the logged in user"
 
 #: internal/parser/addons.go:129
 msgid "Removes an addon from an application"
@@ -928,81 +2047,208 @@ msgstr "Removes an addon from an application"
 
 #: internal/parser/git.go:52
 msgid "Removes git remote of application from repository"
-msgstr ""
+msgstr "Removes git remote of application from repository"
+
+#: internal/commands/keys.go:56
+#, c-format
+msgid "Removing %s SSH Key..."
+msgstr "Removing %s SSH Key..."
+
+#: internal/commands/domains.go:72 internal/commands/workspaces.go:172
+#, c-format
+msgid "Removing %s from %s... "
+msgstr "Removing %s from %s... "
+
+#: internal/commands/certs.go:100
+#, c-format
+msgid "Removing %s... "
+msgstr "Removing %s... "
+
+#: internal/commands/addons.go:138
+#, c-format
+msgid "Removing addon %s from %s... "
+msgstr "Removing addon %s from %s... "
+
+#: internal/commands/autoscale.go:78
+#, c-format
+msgid "Removing autoscale for process type %s on %s... "
+msgstr "Removing autoscale for process type %s on %s... "
+
+#: internal/commands/config.go:169
+msgid "Removing config... "
+msgstr "Removing config... "
+
+#: internal/commands/gateways.go:110
+#, c-format
+msgid "Removing gateway %s from %s... "
+msgstr "Removing gateway %s from %s... "
+
+#: internal/commands/healthchecks.go:155
+msgid "Removing healthchecks... "
+msgstr "Removing healthchecks... "
+
+#: internal/commands/labels.go:83
+#, c-format
+msgid "Removing labels on %s... "
+msgstr "Removing labels on %s... "
+
+#: internal/commands/routes.go:132
+#, c-format
+msgid "Removing route %s from %s... "
+msgstr "Removing route %s from %s... "
+
+#: internal/commands/services.go:138
+#, c-format
+msgid "Removing service %s from %s... "
+msgstr "Removing service %s from %s... "
+
+#: internal/commands/ps.go:175
+msgid "Restart Count:"
+msgstr "Restart Count:"
 
 #: internal/parser/pts.go:91
 msgid "Restart an application or process types"
-msgstr ""
+msgstr "Restart an application or process types"
 
 #: internal/parser/pts.go:90
 msgid "Restart application process types"
-msgstr ""
+msgstr "Restart application process types"
+
+#: internal/commands/pts.go:105
+#, c-format
+msgid "Restarting process types... but first, %s!\n"
+msgstr "Restarting process types... but first, %s!\n"
 
 #: internal/parser/apps.go:165
 msgid "Retention time of records in seconds"
-msgstr ""
+msgstr "Retention time of records in seconds"
 
 #: internal/parser/releases.go:136
 msgid "Return to a previous release"
-msgstr ""
+msgstr "Return to a previous release"
+
+#: internal/commands/workspaces.go:97
+msgid "Role:"
+msgstr "Role:"
+
+#: internal/commands/releases.go:141
+msgid "Rolling back one release... "
+msgstr "Rolling back one release... "
+
+#: internal/commands/releases.go:143
+#, c-format
+msgid "Rolling back to v%d... "
+msgstr "Rolling back to v%d... "
 
 #: internal/parser/releases.go:137
 msgid "Rolls back to a previous application release"
-msgstr ""
+msgstr "Rolls back to a previous application release"
+
+#: internal/commands/routing.go:25
+msgid "Routing is disabled."
+msgstr "Routing is disabled."
+
+#: internal/commands/routing.go:23
+msgid "Routing is enabled."
+msgstr "Routing is enabled."
 
 #: internal/parser/apps.go:154
 msgid "Run a command in an ephemeral app container"
-msgstr ""
+msgstr "Run a command in an ephemeral app container"
+
+#: internal/commands/apps.go:243
+#, c-format
+msgid "Running '%s'...\n"
+msgstr "Running '%s'...\n"
 
 #: internal/parser/apps.go:155
 msgid "Runs a command inside an ephemeral app container"
-msgstr ""
+msgstr "Runs a command inside an ephemeral app container"
+
+#: internal/commands/certs.go:36
+msgid "SAN"
+msgstr "SAN"
+
+#: internal/commands/routes.go:34
+msgid "SERVICES"
+msgstr "SERVICES"
+
+#: internal/commands/volumes.go:275
+msgid "SIZE"
+msgstr "SIZE"
+
+#: internal/commands/limits.go:177
+msgid "SPEC"
+msgstr "SPEC"
+
+#: internal/commands/ps.go:228 internal/commands/pts.go:153
+msgid "STARTED"
+msgstr "STARTED"
+
+#: internal/commands/ps.go:228 internal/commands/releases.go:33
+msgid "STATE"
+msgstr "STATE"
+
+#: internal/commands/releases.go:33
+msgid "SUMMARY"
+msgstr "SUMMARY"
 
 #: internal/parser/builds.go:116
 msgid "Save process info to the local"
-msgstr ""
+msgstr "Save process info to the local"
 
 #: internal/parser/pts.go:124
 msgid "Scale process types of replicas"
-msgstr ""
+msgstr "Scale process types of replicas"
 
 #: internal/parser/pts.go:125
 msgid "Scales an application's processes by type"
-msgstr ""
+msgstr "Scales an application's processes by type"
+
+#: internal/commands/pts.go:71
+#, c-format
+msgid "Scaling process types... but first, %s!\n"
+msgstr "Scaling process types... but first, %s!\n"
 
 #: internal/parser/limits.go:126
 msgid ""
 "Search keywords separated by commas, matching must satisfy all of the "
 "specified."
 msgstr ""
+"Search keywords separated by commas, matching must satisfy all of the "
+"specified."
 
-#: internal/parser/volumes.go:110
+#: internal/parser/volumes.go:112
 msgid "Secret access key for authentication"
-msgstr ""
+msgstr "Secret access key for authentication"
 
 #: internal/parser/config.go:225
 msgid "Selects environment groups to attach an app ptype"
-msgstr ""
+msgstr "Selects environment groups to attach an app ptype"
 
 #: internal/parser/config.go:250
 msgid "Selects environment groups to detach an app ptype"
-msgstr ""
+msgstr "Selects environment groups to detach an app ptype"
 
-#: internal/parser/volumes.go:228
+#: internal/parser/volumes.go:230
 msgid "Serve a WebDAV service for the volume"
-msgstr ""
+msgstr "Serve a WebDAV service for the volume"
+
+#: internal/commands/tls.go:30
+msgid "Server:"
+msgstr "Server:"
 
 #: internal/parser/autoscale.go:64
 msgid "Set autoscale option per process type for an app"
-msgstr ""
+msgstr "Set autoscale option per process type for an app"
 
 #: internal/parser/config.go:85
 msgid "Set environment variables for an app"
-msgstr ""
+msgstr "Set environment variables for an app"
 
 #: internal/parser/healthchecks.go:90
 msgid "Set healthchecks for an application"
-msgstr ""
+msgstr "Set healthchecks for an application"
 
 #: internal/parser/lifecycles.go:84
 msgid "Set lifecycles for an application"
@@ -1010,23 +2256,23 @@ msgstr "Set lifecycles for an application"
 
 #: internal/parser/registry.go:76
 msgid "Set registry info for an app"
-msgstr ""
+msgstr "Set registry info for an app"
 
 #: internal/parser/limits.go:70
 msgid "Set resource limits for an app"
-msgstr ""
+msgstr "Set resource limits for an app"
 
 #: internal/parser/timeouts.go:64
 msgid "Set resource timeouts for an app"
-msgstr ""
+msgstr "Set resource timeouts for an app"
 
 #: internal/parser/tags.go:86
 msgid "Set tags for an application"
-msgstr ""
+msgstr "Set tags for an application"
 
 #: internal/parser/config.go:86
 msgid "Sets environment variables for an application or config group"
-msgstr ""
+msgstr "Sets environment variables for an application or config group"
 
 #: internal/parser/config.go:184
 msgid ""
@@ -1153,6 +2399,12 @@ msgid ""
 "Mostly used for administration/maintenance information, note for "
 "application. This information isn't send to scheduler."
 msgstr ""
+"Sets labels for an application.\n"
+"\n"
+"A label is a key/value pair used to label an application. This label is a "
+"general information for drycc user.\n"
+"Mostly used for administration/maintenance information, note for "
+"application. This information isn't send to scheduler."
 
 #: internal/parser/lifecycles.go:85
 msgid ""
@@ -1246,6 +2498,9 @@ msgid ""
 "as those used for\n"
 "'podmain login' to the private registry."
 msgstr ""
+"Sets registry information for an application. These credentials are the same "
+"as those used for\n"
+"'podmain login' to the private registry."
 
 #: internal/parser/limits.go:71
 msgid ""
@@ -1254,6 +2509,10 @@ msgid ""
 "A resource limit is a finite resource within a pod which we can apply\n"
 "restrictions through Kubernetes."
 msgstr ""
+"Sets resource limits for an application.\n"
+"\n"
+"A resource limit is a finite resource within a pod which we can apply\n"
+"restrictions through Kubernetes."
 
 #: internal/parser/tags.go:87
 msgid ""
@@ -1265,10 +2524,21 @@ msgid ""
 "matching the\n"
 "scheduler-configured metadata."
 msgstr ""
+"Sets tags for an application.\n"
+"\n"
+"A tag is a key/value pair used to tag an application's containers and is "
+"passed to the\n"
+"scheduler. This is often used to restrict workloads to specific hosts "
+"matching the\n"
+"scheduler-configured metadata."
 
 #: internal/parser/timeouts.go:65
 msgid "Sets termination grace period for an application"
-msgstr ""
+msgstr "Sets termination grace period for an application"
+
+#: internal/commands/builds.go:31
+msgid "Sha:"
+msgstr "Sha:"
 
 #: cmd/root.go:77
 msgid "Shortcut Commands:"
@@ -1276,7 +2546,7 @@ msgstr "Shortcut Commands:"
 
 #: internal/parser/certs.go:41
 msgid "Show certificate information for an SSL application"
-msgstr ""
+msgstr "Show certificate information for an SSL application"
 
 #: internal/parser/addons.go:86
 msgid "Show connection details for an addon"
@@ -1324,13 +2594,15 @@ msgstr ""
 
 #: internal/parser/update.go:21
 msgid "Simulate an update, only print the version info."
-msgstr ""
+msgstr "Simulate an update, only print the version info."
 
 #: internal/parser/apps.go:223
 msgid ""
 "Skips the prompt for the application name. \n"
 "<app> is the uniquely identifiable name for the application"
 msgstr ""
+"Skips the prompt for the application name. \n"
+"<app> is the uniquely identifiable name for the application"
 
 #: internal/parser/workspaces.go:120
 msgid "Skips the prompt for the workspace name"
@@ -1338,29 +2610,95 @@ msgstr "Skips the prompt for the workspace name"
 
 #: internal/parser/ps.go:76
 msgid "Specify if the logs should be streamed"
-msgstr ""
+msgstr "Specify if the logs should be streamed"
+
+#: internal/commands/builds.go:34
+msgid "Stack:"
+msgstr "Stack:"
+
+#: internal/commands/apps.go:134
+msgid "Started:"
+msgstr "Started:"
+
+#: internal/commands/volumes.go:168
+msgid "Starting WebDAV file access service "
+msgstr "Starting WebDAV file access service "
+
+#: internal/commands/certs.go:129
+msgid "Starts At:"
+msgstr "Starts At:"
+
+#: internal/commands/pts.go:201
+msgid "Startup:"
+msgstr "Startup:"
+
+#: internal/commands/ps.go:144 internal/commands/releases.go:60
+#: internal/commands/apps.go:132
+msgid "State:"
+msgstr "State:"
+
+#: internal/commands/ps.go:134 internal/commands/tls.go:39
+msgid "Status:"
+msgstr "Status:"
 
 #: internal/parser/ps.go:113
 msgid "Stdin is a TTY"
-msgstr ""
+msgstr "Stdin is a TTY"
+
+#: internal/commands/certs.go:131
+msgid "Subject Alt Name:"
+msgstr "Subject Alt Name:"
+
+#: internal/commands/certs.go:133
+msgid "Subject:"
+msgstr "Subject:"
+
+#: internal/commands/releases.go:65
+msgid "Summary:"
+msgstr "Summary:"
 
 #: internal/parser/workspaces.go:218
 msgid "Switch the default workspace"
 msgstr "Switch the default workspace"
 
+#: internal/commands/workspaces.go:224
+#, c-format
+msgid "Switched to workspace %s\n"
+msgstr "Switched to workspace %s\n"
+
 #: internal/parser/workspaces.go:219
 msgid "Switches the default workspace in the client configuration"
 msgstr "Switches the default workspace in the client configuration"
 
+#: internal/commands/services.go:40
+msgid "TARGET_PORT"
+msgstr "TARGET_PORT"
+
+#: internal/commands/limits.go:140
+msgid "THREADS"
+msgstr "THREADS"
+
+#: internal/commands/timeouts.go:28
+msgid "TIMEOUT"
+msgstr "TIMEOUT"
+
+#: internal/commands/token.go:103
+msgid "TOKEN"
+msgstr "TOKEN"
+
+#: internal/commands/volumes.go:275
+msgid "TYPE"
+msgstr "TYPE"
+
 #: internal/parser/autoscale.go:74
 msgid "Target CPU utilization percentage"
-msgstr ""
+msgstr "Target CPU utilization percentage"
 
 #: cmd/root.go:31
 msgid "The Drycc command-line client issues API calls to a Drycc controller"
-msgstr "Drycc命令行客户端向Drycc控制器发出API调用"
+msgstr "The Drycc command-line client issues API calls to a Drycc controller"
 
-#: internal/parser/volumes.go:112
+#: internal/parser/volumes.go:114
 msgid ""
 "The FUSE backend for object storage mounts: mountpoint or geesefs (default "
 "mountpoint)"
@@ -1425,33 +2763,33 @@ msgid "The email address of the user to invite"
 msgstr "The email address of the user to invite"
 
 #: internal/parser/shortcuts.go:53 internal/parser/apps.go:150
-#: internal/parser/volumes.go:254
+#: internal/parser/volumes.go:256
 msgid "The filesystem path"
-msgstr ""
+msgstr "The filesystem path"
 
 #: internal/parser/config.go:34 internal/parser/config.go:64
 msgid "The group for which the config needs to be listed"
-msgstr ""
+msgstr "The group for which the config needs to be listed"
 
 #: internal/parser/config.go:157
 msgid "The group for which the config needs to be pull"
-msgstr ""
+msgstr "The group for which the config needs to be pull"
 
 #: internal/parser/config.go:195
 msgid "The group for which the config needs to be push"
-msgstr ""
+msgstr "The group for which the config needs to be push"
 
 #: internal/parser/config.go:93
 msgid "The group for which the config needs to be set"
-msgstr ""
+msgstr "The group for which the config needs to be set"
 
 #: internal/parser/config.go:122
 msgid "The group for which the config needs to be unset"
-msgstr ""
+msgstr "The group for which the config needs to be unset"
 
 #: internal/parser/config.go:220
 msgid "The group that requires attach configurations"
-msgstr ""
+msgstr "The group that requires attach configurations"
 
 #: internal/parser/config.go:247
 msgid "The group that requires detach configurations"
@@ -1465,17 +2803,17 @@ msgstr ""
 "The healthcheck probe, such as 'startup_probe' 'liveness_probe' or "
 "'readiness_probe'"
 
-#: internal/parser/volumes.go:104
+#: internal/parser/volumes.go:106
 msgid "The hostname or ip address of the nfs server"
-msgstr ""
+msgstr "The hostname or ip address of the nfs server"
 
 #: internal/parser/tokens.go:78
 msgid "The id of the token for controller authentication"
-msgstr ""
+msgstr "The id of the token for controller authentication"
 
 #: internal/parser/healthchecks.go:185
 msgid "The initial delay timeout for the probe"
-msgstr ""
+msgstr "The initial delay timeout for the probe"
 
 #: internal/parser/lifecycles.go:78
 msgid "The lifecycle handler, such as 'post_start' 'pre_stop'"
@@ -1483,7 +2821,7 @@ msgstr "The lifecycle handler, such as 'post_start' 'pre_stop'"
 
 #: internal/parser/limits.go:67
 msgid "The limit plan id to apply to the process type"
-msgstr ""
+msgstr "The limit plan id to apply to the process type"
 
 #: internal/parser/certs.go:23 internal/parser/certs.go:48
 #: internal/parser/domains.go:22 internal/parser/domains.go:43
@@ -1496,17 +2834,17 @@ msgstr ""
 #: internal/parser/workspaces.go:94 internal/parser/addons.go:24
 #: internal/parser/addons.go:48 internal/parser/addons.go:154
 #: internal/parser/tokens.go:22 internal/parser/tokens.go:40
-#: internal/parser/volumes.go:25 internal/parser/volumes.go:164
+#: internal/parser/volumes.go:27 internal/parser/volumes.go:166
 msgid "The maximum number of results to display"
-msgstr ""
+msgstr "The maximum number of results to display"
 
 #: internal/parser/certs.go:106
 msgid "The name of the cert to get information from"
-msgstr ""
+msgstr "The name of the cert to get information from"
 
 #: internal/parser/certs.go:84
 msgid "The name of the cert to remove from the app"
-msgstr ""
+msgstr "The name of the cert to remove from the app"
 
 #: internal/parser/workspaces.go:62 internal/parser/workspaces.go:83
 #: internal/parser/workspaces.go:110 internal/parser/workspaces.go:132
@@ -1517,85 +2855,90 @@ msgstr "The name of the workspace"
 
 #: internal/parser/ps.go:75
 msgid "The number of lines to display, -1 showing all log lines"
-msgstr ""
+msgstr "The number of lines to display, -1 showing all log lines"
 
 #: internal/parser/shortcuts.go:95 internal/parser/pts.go:121
 msgid "The number of processes"
-msgstr ""
+msgstr "The number of processes"
 
 #: internal/parser/healthchecks.go:186
 msgid "The number of seconds after which the probe times out"
-msgstr ""
+msgstr "The number of seconds after which the probe times out"
 
 #: internal/parser/registry.go:73
 msgid "The password of the registry"
-msgstr ""
+msgstr "The password of the registry"
 
 #: internal/parser/ps.go:99 internal/parser/ps.go:130 internal/parser/ps.go:152
 #: internal/parser/shortcuts.go:66
 msgid "The pod name for the application"
-msgstr ""
+msgstr "The pod name for the application"
+
+#: internal/commands/volumes.go:224 internal/commands/volumes.go:253
+msgid "The pods should be restart, please check the pods up or not.\n"
+msgstr "The pods should be restart, please check the pods up or not.\n"
 
 #: internal/parser/certs.go:61
 msgid "The private key of the SSL certificate"
-msgstr ""
+msgstr "The private key of the SSL certificate"
 
 #: internal/parser/shortcuts.go:94 internal/parser/tags.go:26
 #: internal/parser/tags.go:60 internal/parser/tags.go:100
 #: internal/parser/tags.go:131 internal/parser/pts.go:62
 #: internal/parser/pts.go:120 internal/parser/pts.go:157
-#: internal/parser/volumes.go:253 internal/parser/volumes.go:278
+#: internal/parser/volumes.go:255 internal/parser/volumes.go:280
 msgid "The process name as defined in your Procfile"
-msgstr ""
+msgstr "The process name as defined in your Procfile"
 
 #: internal/parser/releases.go:132
 msgid "The process name as defined in your Procfile, such as 'web'"
-msgstr ""
+msgstr "The process name as defined in your Procfile, such as 'web'"
 
 #: internal/parser/timeouts.go:60 internal/parser/timeouts.go:86
 msgid "The process type as defined in your Procfile"
-msgstr ""
+msgstr "The process type as defined in your Procfile"
 
 #: internal/parser/limits.go:66 internal/parser/limits.go:96
 msgid "The process type as defined in your Procfile, such as 'web' or 'worker'"
 msgstr ""
+"The process type as defined in your Procfile, such as 'web' or 'worker'"
 
 #: internal/parser/autoscale.go:59
 msgid "The process type to add to the application's autoscale settings"
-msgstr ""
+msgstr "The process type to add to the application's autoscale settings"
 
 #: internal/parser/autoscale.go:96
 msgid "The process type to remove from the application's autoscale settings"
-msgstr ""
+msgstr "The process type to remove from the application's autoscale settings"
 
 #: internal/parser/domains.go:62
 msgid "The ptype for domain"
-msgstr ""
+msgstr "The ptype for domain"
 
 #: internal/parser/registry.go:27 internal/parser/registry.go:51
 #: internal/parser/registry.go:86 internal/parser/registry.go:108
 msgid "The ptype for registry"
-msgstr ""
+msgstr "The ptype for registry"
 
 #: internal/parser/config.go:33 internal/parser/config.go:63
 msgid "The ptype for which the config needs to be listed"
-msgstr ""
+msgstr "The ptype for which the config needs to be listed"
 
 #: internal/parser/config.go:155
 msgid "The ptype for which the config needs to be pull"
-msgstr ""
+msgstr "The ptype for which the config needs to be pull"
 
 #: internal/parser/config.go:194
 msgid "The ptype for which the config needs to be push"
-msgstr ""
+msgstr "The ptype for which the config needs to be push"
 
 #: internal/parser/config.go:92
 msgid "The ptype for which the config needs to be set"
-msgstr ""
+msgstr "The ptype for which the config needs to be set"
 
 #: internal/parser/config.go:121
 msgid "The ptype for which the config needs to be unset"
-msgstr ""
+msgstr "The ptype for which the config needs to be unset"
 
 #: internal/parser/healthchecks.go:178
 msgid "The ptype for which the health check needs to be applied"
@@ -1607,7 +2950,7 @@ msgstr "The ptype for which the health check needs to be listed"
 
 #: internal/parser/healthchecks.go:224
 msgid "The ptype for which the health check needs to be removed"
-msgstr ""
+msgstr "The ptype for which the health check needs to be removed"
 
 #: internal/parser/lifecycles.go:179
 msgid "The ptype for which the lifecycle handler needs to be applied"
@@ -1623,15 +2966,15 @@ msgstr "The ptype for which the lifecycle needs to be listed"
 
 #: internal/parser/config.go:219
 msgid "The ptype that requires attach configurations"
-msgstr ""
+msgstr "The ptype that requires attach configurations"
 
 #: internal/parser/config.go:246
 msgid "The ptype that requires detach configurations"
-msgstr ""
+msgstr "The ptype that requires detach configurations"
 
 #: internal/parser/certs.go:60
 msgid "The public key of the SSL certificate"
-msgstr ""
+msgstr "The public key of the SSL certificate"
 
 #: internal/parser/lifecycles.go:184
 msgid "The relative URL path for 'http_get' actions"
@@ -1643,7 +2986,7 @@ msgstr "The relative URL path for 'http_get' probes"
 
 #: internal/parser/releases.go:76 internal/parser/releases.go:133
 msgid "The release of the application, such as '1'"
-msgstr ""
+msgstr "The release of the application, such as '1'"
 
 #: internal/parser/workspaces.go:201
 msgid "The role to assign: admin, member, or viewer"
@@ -1651,11 +2994,11 @@ msgstr "The role to assign: admin, member, or viewer"
 
 #: internal/parser/shortcuts.go:54 internal/parser/apps.go:151
 msgid "The shell command to run inside the container"
-msgstr ""
+msgstr "The shell command to run inside the container"
 
 #: internal/parser/builds.go:65
 msgid "The stack name for the application"
-msgstr ""
+msgstr "The stack name for the application"
 
 #: internal/parser/lifecycles.go:186
 msgid "The stop signal to send to the container"
@@ -1663,19 +3006,19 @@ msgstr "The stop signal to send to the container"
 
 #: internal/parser/tags.go:82
 msgid "The tag key"
-msgstr ""
+msgstr "The tag key"
 
 #: internal/parser/tags.go:119
 msgid "The tag key to unset"
-msgstr ""
+msgstr "The tag key to unset"
 
 #: internal/parser/tags.go:83
 msgid "The tag value"
-msgstr ""
+msgstr "The tag value"
 
 #: internal/parser/routes.go:43 internal/parser/routes.go:101
 msgid "The unique name of the route"
-msgstr ""
+msgstr "The unique name of the route"
 
 #: internal/parser/autodeploy.go:20 internal/parser/autorollback.go:19
 #: internal/parser/autoscale.go:21 internal/parser/builds.go:21
@@ -1693,13 +3036,13 @@ msgstr ""
 #: internal/parser/apps.go:162 internal/parser/apps.go:182
 #: internal/parser/apps.go:199 internal/parser/apps.go:222
 #: internal/parser/apps.go:245 internal/parser/addons.go:23
-#: internal/parser/volumes.go:24
+#: internal/parser/volumes.go:26
 msgid "The uniquely identifiable name for the application"
-msgstr ""
+msgstr "The uniquely identifiable name for the application"
 
 #: internal/parser/healthchecks.go:30 internal/parser/lifecycles.go:30
 msgid "The uniquely identifiable name of the application"
-msgstr ""
+msgstr "The uniquely identifiable name of the application"
 
 #: internal/parser/workspaces.go:183
 msgid "The username of the member to update"
@@ -1707,7 +3050,7 @@ msgstr "The username of the member to update"
 
 #: internal/parser/registry.go:72
 msgid "The username of the registry"
-msgstr ""
+msgstr "The username of the registry"
 
 #: internal/parser/workspaces.go:155
 msgid "The username to remove from the workspace"
@@ -1715,24 +3058,24 @@ msgstr "The username to remove from the workspace"
 
 #: internal/parser/timeouts.go:61
 msgid "The value to apply to the process type in seconds"
-msgstr ""
+msgstr "The value to apply to the process type in seconds"
 
 #: internal/parser/builds.go:22 internal/parser/builds.go:87
 #: internal/parser/builds.go:112
 msgid "The version for which the build info needs to be displayed"
-msgstr ""
+msgstr "The version for which the build info needs to be displayed"
 
 #: internal/parser/config.go:35 internal/parser/config.go:65
 msgid "The version for which the config needs to be listed"
-msgstr ""
+msgstr "The version for which the config needs to be listed"
 
 #: internal/parser/config.go:156
 msgid "The version for which the config needs to be pull"
-msgstr ""
+msgstr "The version for which the config needs to be pull"
 
 #: internal/parser/healthchecks.go:32 internal/parser/healthchecks.go:56
 msgid "The version for which the health check needs to be listed"
-msgstr ""
+msgstr "The version for which the health check needs to be listed"
 
 #: internal/parser/lifecycles.go:32 internal/parser/lifecycles.go:56
 msgid "The version for which the lifecycle needs to be listed"
@@ -1740,53 +3083,57 @@ msgstr "The version for which the lifecycle needs to be listed"
 
 #: internal/parser/limits.go:22 internal/parser/limits.go:47
 msgid "The version for which the limit needs to be listed"
-msgstr ""
+msgstr "The version for which the limit needs to be listed"
 
 #: internal/parser/registry.go:28 internal/parser/registry.go:52
 msgid "The version for which the registry needs to be listed"
-msgstr ""
+msgstr "The version for which the registry needs to be listed"
 
 #: internal/parser/tags.go:27 internal/parser/tags.go:61
 msgid "The version for which the tag needs to be listed"
-msgstr ""
+msgstr "The version for which the tag needs to be listed"
 
 #: internal/parser/timeouts.go:22 internal/parser/timeouts.go:44
 msgid "The version for which the timeout needs to be listed"
-msgstr ""
+msgstr "The version for which the timeout needs to be listed"
 
 #: internal/parser/shortcuts.go:52 internal/parser/apps.go:149
-#: internal/parser/volumes.go:61 internal/parser/volumes.go:137
-#: internal/parser/volumes.go:232 internal/parser/volumes.go:252
-#: internal/parser/volumes.go:277
+#: internal/parser/volumes.go:63 internal/parser/volumes.go:139
+#: internal/parser/volumes.go:234 internal/parser/volumes.go:254
+#: internal/parser/volumes.go:279
 msgid "The volume name"
-msgstr ""
+msgstr "The volume name"
 
-#: internal/parser/volumes.go:180
+#: internal/parser/volumes.go:182
 msgid "The volume name to be info"
-msgstr ""
+msgstr "The volume name to be info"
 
-#: internal/parser/volumes.go:206
+#: internal/parser/volumes.go:208
 msgid "The volume name to be removed"
-msgstr ""
+msgstr "The volume name to be removed"
 
-#: internal/parser/volumes.go:62 internal/parser/volumes.go:138
+#: internal/parser/volumes.go:64 internal/parser/volumes.go:140
 msgid "The volume size, such as '500G'"
-msgstr ""
+msgstr "The volume size, such as '500G'"
 
-#: internal/parser/volumes.go:103
+#: internal/parser/volumes.go:105
 msgid "The volume type, such as csi, nfs, oss"
-msgstr ""
+msgstr "The volume type, such as csi, nfs, oss"
+
+#: internal/commands/tls.go:37
+msgid "Time:"
+msgstr "Time:"
 
 #: internal/parser/builds.go:68 internal/parser/builds.go:115
 #: internal/parser/pts.go:99 internal/parser/releases.go:117
 #: internal/parser/tokens.go:90
 msgid "To proceed, type \"yes\""
-msgstr ""
+msgstr "To proceed, type \"yes\""
 
 #: internal/parser/config.go:94 internal/parser/config.go:123
 #: internal/parser/config.go:198
 msgid "To proceed, type 'yes'"
-msgstr ""
+msgstr "To proceed, type 'yes'"
 
 #: internal/parser/apps.go:236
 msgid "Transfer app to another workspace"
@@ -1796,37 +3143,91 @@ msgstr "Transfer app to another workspace"
 msgid "Transfer application to another workspace."
 msgstr "Transfer application to another workspace."
 
+#: internal/commands/apps.go:367
+#, c-format
+msgid "Transferring %s to %s... "
+msgstr "Transferring %s to %s... "
+
 #: internal/parser/autoscale.go:100
 msgid "Turn off autoscale for an app"
-msgstr ""
+msgstr "Turn off autoscale for an app"
 
 #: internal/parser/autoscale.go:63
 msgid "Turn on autoscale for an app"
-msgstr ""
+msgstr "Turn on autoscale for an app"
+
+#: internal/commands/tls.go:38 internal/commands/volumes.go:55
+msgid "Type:"
+msgstr "Type:"
+
+#: internal/commands/apps.go:115
+msgid "UID:"
+msgstr "UID:"
+
+#: internal/commands/pts.go:153
+msgid "UP-TO-DATE"
+msgstr "UP-TO-DATE"
+
+#: internal/commands/domains.go:27 internal/commands/apps.go:77
+#: internal/commands/workspaces.go:29 internal/commands/token.go:35
+msgid "UPDATED"
+msgstr "UPDATED"
+
+#: internal/commands/apps.go:112
+msgid "URL:"
+msgstr "URL:"
+
+#: internal/commands/apps.go:201
+msgid "USED"
+msgstr "USED"
+
+#: internal/commands/registry.go:36 internal/commands/token.go:103
+msgid "USERNAME"
+msgstr "USERNAME"
+
+#: internal/commands/token.go:35
+msgid "UUID"
+msgstr "UUID"
+
+#: internal/commands/releases.go:59 internal/commands/tls.go:23
+#: internal/commands/volumes.go:53 internal/commands/healthchecks.go:76
+#: internal/commands/healthchecks.go:93 internal/commands/lifecycles.go:60
+#: internal/commands/apps.go:113 internal/commands/builds.go:32
+msgid "UUID:"
+msgstr "UUID:"
 
 #: internal/parser/apps.go:193
 msgid "Unarchive an application"
 msgstr "Unarchive an application"
 
+#: internal/commands/apps.go:298
+#, c-format
+msgid "Unarchiving %s... "
+msgstr "Unarchiving %s... "
+
 #: internal/parser/domains.go:75
 msgid "Unbinds a domain for an application"
-msgstr ""
+msgstr "Unbinds a domain for an application"
 
-#: internal/parser/volumes.go:281
+#: internal/parser/volumes.go:283
 msgid "Unmount a volume from process of the application"
-msgstr ""
+msgstr "Unmount a volume from process of the application"
+
+#: internal/commands/volumes.go:241
+msgid "Unmounting volume... "
+msgstr "Unmounting volume... "
 
 #: internal/parser/autoscale.go:101
 msgid "Unset autoscale per process type for an app"
-msgstr ""
+msgstr "Unset autoscale per process type for an app"
 
 #: internal/parser/config.go:114
 msgid "Unset environment variables for an app"
-msgstr ""
+msgstr "Unset environment variables for an app"
 
 #: internal/parser/healthchecks.go:212
 msgid "Unset healthchecks for an application"
-msgstr ""
+msgstr "Unset healthchecks for an application"
 
 #: internal/parser/lifecycles.go:209
 msgid "Unset lifecycle handler for an application"
@@ -1834,61 +3235,119 @@ msgstr "Unset lifecycle handler for an application"
 
 #: internal/parser/registry.go:101
 msgid "Unset registry info for an app"
-msgstr ""
+msgstr "Unset registry info for an app"
 
 #: internal/parser/limits.go:99
 msgid "Unset resource limits for an app"
-msgstr ""
+msgstr "Unset resource limits for an app"
 
 #: internal/parser/timeouts.go:89
 msgid "Unset resource timeouts for an app"
-msgstr ""
+msgstr "Unset resource timeouts for an app"
 
 #: internal/parser/tags.go:122
 msgid "Unset tags for an application"
-msgstr ""
+msgstr "Unset tags for an application"
 
 #: internal/parser/config.go:115
 msgid "Unsets an environment variable for an application or config group"
-msgstr ""
+msgstr "Unsets an environment variable for an application or config group"
 
 #: internal/parser/labels.go:91
 msgid "Unsets labels for an application"
-msgstr ""
+msgstr "Unsets labels for an application"
 
 #: internal/parser/registry.go:102
 msgid "Unsets registry information for an application"
-msgstr ""
+msgstr "Unsets registry information for an application"
 
 #: internal/parser/timeouts.go:90
 msgid ""
 "Unsets timeouts for an application. Default value (30s) or set by drycc "
 "controller"
 msgstr ""
+"Unsets timeouts for an application. Default value (30s) or set by drycc "
+"controller"
 
 #: internal/parser/workspaces.go:186
 msgid "Update a member's role and/or alerts in a workspace"
 msgstr "Update a member's role and/or alerts in a workspace"
 
+#: internal/commands/update.go:50
+#, c-format
+msgid "Update workflow cli from %s to %s... "
+msgstr "Update workflow cli from %s to %s... "
+
 #: internal/parser/update.go:15 internal/parser/update.go:16
 msgid "Update workflow cli to latest release"
-msgstr ""
+msgstr "Update workflow cli to latest release"
+
+#: internal/commands/certs.go:137 internal/commands/releases.go:64
+#: internal/commands/healthchecks.go:78 internal/commands/healthchecks.go:95
+#: internal/commands/lifecycles.go:62 internal/commands/apps.go:119
+#: internal/commands/apps.go:152 internal/commands/workspaces.go:81
+#: internal/commands/builds.go:36
+msgid "Updated:"
+msgstr "Updated:"
+
+#: internal/commands/volumes.go:71
+msgid "Updated: "
+msgstr "Updated: "
+
+#: internal/commands/workspaces.go:192
+#, c-format
+msgid "Updating %s in %s... "
+msgstr "Updating %s in %s... "
+
+#: internal/commands/keys.go:107
+#, c-format
+msgid "Uploading %s to drycc..."
+msgstr "Uploading %s to drycc..."
+
+#: internal/commands/workspaces.go:95
+msgid "User:"
+msgstr "User:"
+
+#: internal/commands/volumes.go:180
+msgid "Username:"
+msgstr "Username:"
+
+#: internal/commands/tags.go:38 internal/commands/labels.go:28
+#: internal/commands/addons.go:84
+msgid "VALUE"
+msgstr "VALUE"
+
+#: internal/commands/limits.go:29 internal/commands/limits.go:177
+msgid "VCPUS"
+msgstr "VCPUS"
+
+#: internal/commands/releases.go:33
+msgid "VERSION"
+msgstr "VERSION"
+
+#: internal/commands/apps.go:169
+msgid "Value:"
+msgstr "Value:"
+
+#: internal/commands/releases.go:69
+msgid "Version:"
+msgstr "Version:"
 
 #: internal/parser/tls.go:39
 msgid "View TLS settings information"
-msgstr ""
+msgstr "View TLS settings information"
 
 #: internal/parser/routing.go:34
 msgid "View application's routability information"
-msgstr ""
+msgstr "View application's routability information"
 
 #: internal/parser/autorollback.go:33
 msgid "View autorollback info for an application"
-msgstr ""
+msgstr "View autorollback info for an application"
 
 #: internal/parser/apps.go:84
 msgid "View info about an application"
-msgstr ""
+msgstr "View info about an application"
 
 #: internal/parser/apps.go:102
 msgid "View resource quota for an application"
@@ -1896,9 +3355,17 @@ msgstr "View resource quota for an application"
 
 #: internal/parser/apps.go:163
 msgid "Volume mounts in format 'volume:path'"
-msgstr ""
+msgstr "Volume mounts in format 'volume:path'"
 
-#: internal/commands/builds.go:67
+#: internal/commands/apps.go:77
+msgid "WORKSPACE"
+msgstr "WORKSPACE"
+
+#: internal/commands/token.go:91
+msgid "Waiting for login... "
+msgstr "Waiting for login... "
+
+#: internal/commands/builds.go:69
 msgid ""
 "Warning: Both .drycc/ and Procfile found. .drycc/ takes priority and "
 "Procfile will be ignored. Consider removing Procfile if it's no longer "
@@ -1907,6 +3374,15 @@ msgstr ""
 "Warning: Both .drycc/ and Procfile found. .drycc/ takes priority and "
 "Procfile will be ignored. Consider removing Procfile if it's no longer "
 "needed."
+
+#: internal/commands/volumes.go:187
+#, c-format
+msgid "WebDAV service for volume %s is running. Press Ctrl+C to stop.\n"
+msgstr "WebDAV service for volume %s is running. Press Ctrl+C to stop.\n"
+
+#: internal/commands/keys.go:131
+msgid "Which would you like to use with Drycc? "
+msgstr "Which would you like to use with Drycc? "
 
 #: internal/parser/addons.go:143
 msgid ""
@@ -1916,21 +3392,428 @@ msgstr ""
 "Without a name argument, lists all addon classes in the catalog. With a "
 "name, shows detailed information about that class including its plans."
 
+#: internal/commands/version.go:18
+#, c-format
+msgid "Workflow CLI API Version:        %s\n"
+msgstr "Workflow CLI API Version:        %s\n"
+
+#: internal/commands/version.go:17
+#, c-format
+msgid "Workflow CLI Version:            %s\n"
+msgstr "Workflow CLI Version:            %s\n"
+
+#: internal/commands/version.go:32
+#, c-format
+msgid "Workflow Controller API Version: %s\n"
+msgstr "Workflow Controller API Version: %s\n"
+
+#: internal/commands/apps.go:117
+msgid "Workspace:"
+msgstr "Workspace:"
+
+#: internal/commands/auth.go:97
+#, c-format
+msgid "You are %s at %s\n"
+msgstr "You are %s at %s\n"
+
+#: internal/commands/auth.go:95
+#, c-format
+msgid "You are %s at %s, workspace %s\n"
+msgstr "You are %s at %s, workspace %s\n"
+
+#: internal/commands/update.go:69
+msgid "You are already running the most recent version."
+msgstr "You are already running the most recent version."
+
+#: internal/commands/releases.go:87
+msgid "action:"
+msgstr "action:"
+
+#: internal/commands/apps.go:341
+#, c-format
+msgid "app %s does not match confirm %s, aborting"
+msgstr "app %s does not match confirm %s, aborting"
+
+#: internal/parser/workspaces.go:195
+msgid "at least one of --role or --alerts must be specified"
+msgstr "at least one of --role or --alerts must be specified"
+
+#: internal/commands/token.go:87
+msgid "browser login Location missing key"
+msgstr "browser login Location missing key"
+
+#: internal/commands/token.go:192
+#, c-format
+msgid "browser login failed: %w"
+msgstr "browser login failed: %w"
+
+#: internal/commands/token.go:79
+msgid "browser login response missing Location"
+msgstr "browser login response missing Location"
+
+#: internal/commands/token.go:185
+msgid "browser login returned an invalid token"
+msgstr "browser login returned an invalid token"
+
+#: internal/commands/token.go:170
+msgid "browser login timed out waiting for authorization"
+msgstr "browser login timed out waiting for authorization"
+
+#: internal/commands/builds.go:222
+msgid "cancel the build create action"
+msgstr "cancel the build create action"
+
+#: internal/commands/builds.go:237
+msgid "cancel the build fetch action"
+msgstr "cancel the build fetch action"
+
+#: internal/commands/config.go:443 internal/commands/config.go:484
+msgid "cancel the config action"
+msgstr "cancel the config action"
+
+#: internal/commands/token.go:71
+#, c-format
+msgid "cancel the creation of %s's token, aborting"
+msgstr "cancel the creation of %s's token, aborting"
+
+#: internal/commands/releases.go:111
+msgid "cancel the deploy action"
+msgstr "cancel the deploy action"
+
+#: internal/commands/pts.go:102
+msgid "cancel the restart action"
+msgstr "cancel the restart action"
+
+#: pkg/settings/settings.go:56
+#, c-format
+msgid ""
+"client configuration file not found at: %s\n"
+"Are you logged in? Use 'drycc login' or 'drycc register' to get started"
+msgstr ""
+"client configuration file not found at: %s\n"
+"Are you logged in? Use 'drycc login' or 'drycc register' to get started"
+
+#: internal/commands/services.go:15
+msgid "controller does not support name-addressed services; upgrade controller"
+msgstr ""
+"controller does not support name-addressed services; upgrade controller"
+
+#: pkg/git/git.go:23
+msgid "could not find remote matching app in 'git remote -v'"
+msgstr "could not find remote matching app in 'git remote -v'"
+
+#: internal/parser/parse.go:26
+#, c-format
+msgid "could not find separator in header (%s)"
+msgstr "could not find separator in header (%s)"
+
+#: internal/parser/healthchecks.go:144 internal/parser/lifecycles.go:127
+#, c-format
+msgid "could not parse headers: %s"
+msgstr "could not parse headers: %s"
+
+#: internal/parser/healthchecks.go:149 internal/parser/healthchecks.go:164
+#: internal/parser/lifecycles.go:132 internal/parser/lifecycles.go:155
+#, c-format
+msgid "could not parse port: %s"
+msgstr "could not parse port: %s"
+
+#: internal/parser/lifecycles.go:147
+#, c-format
+msgid "could not parse sleep duration: %s"
+msgstr "could not parse sleep duration: %s"
+
 #: internal/parser/builds.go:49
 msgid "default container image"
+msgstr "default container image"
+
+#: internal/commands/autodeploy.go:49 internal/commands/autodeploy.go:73
+#: internal/commands/autorollback.go:49 internal/commands/autorollback.go:73
+#: internal/commands/autoscale.go:67 internal/commands/autoscale.go:93
+#: internal/commands/ps.go:218 internal/commands/routing.go:50
+#: internal/commands/routing.go:75 internal/commands/services.go:121
+#: internal/commands/services.go:148 internal/commands/update.go:66
+#: internal/commands/certs.go:74 internal/commands/certs.go:110
+#: internal/commands/certs.go:156 internal/commands/certs.go:179
+#: internal/commands/domains.go:61 internal/commands/domains.go:82
+#: internal/commands/labels.go:66 internal/commands/labels.go:96
+#: internal/commands/tls.go:64 internal/commands/tls.go:85
+#: internal/commands/tls.go:106 internal/commands/tls.go:127
+#: internal/commands/tls.go:148 internal/commands/volumes.go:104
+#: internal/commands/volumes.go:134 internal/commands/volumes.go:155
+#: internal/commands/apps.go:287 internal/commands/apps.go:308
+#: internal/commands/apps.go:374 internal/commands/workspaces.go:141
+#: internal/commands/workspaces.go:161 internal/commands/workspaces.go:181
+#: internal/commands/gateways.go:100 internal/commands/gateways.go:120
+#: internal/commands/routes.go:122 internal/commands/routes.go:142
+#: internal/commands/addons.go:128 internal/commands/addons.go:148
+#: internal/commands/token.go:136 internal/commands/builds.go:86
+#: internal/commands/builds.go:122
+msgid "done"
+msgstr "done"
+
+#: internal/commands/volumes.go:223 internal/commands/volumes.go:252
+msgid "done\n"
+msgstr "done\n"
+
+#: internal/commands/limits.go:86 internal/commands/limits.go:118
+#: internal/commands/registry.go:78 internal/commands/registry.go:108
+#: internal/commands/tags.go:80 internal/commands/tags.go:110
+#: internal/commands/timeouts.go:67 internal/commands/timeouts.go:100
+#: internal/commands/healthchecks.go:143 internal/commands/healthchecks.go:187
+#: internal/commands/lifecycles.go:102 internal/commands/lifecycles.go:140
+#: internal/commands/config.go:150 internal/commands/config.go:194
+#: internal/commands/config.go:341 internal/commands/config.go:368
+msgid ""
+"done\n"
+"\n"
 msgstr ""
+"done\n"
+"\n"
+
+#: internal/commands/pts.go:82 internal/commands/pts.go:119
+#: internal/commands/pts.go:143 internal/commands/releases.go:129
+#: internal/commands/apps.go:351
+#, c-format
+msgid "done in %ds\n"
+msgstr "done in %ds\n"
+
+#: internal/commands/workspaces.go:201
+#, c-format
+msgid "done, %s is now role=%s alerts=%v in %s\n"
+msgstr "done, %s is now role=%s alerts=%v in %s\n"
+
+#: internal/commands/apps.go:41 internal/commands/workspaces.go:61
+#, c-format
+msgid "done, created %s\n"
+msgstr "done, created %s\n"
+
+#: internal/commands/releases.go:154
+#, c-format
+msgid "done, v%d\n"
+msgstr "done, v%d\n"
+
+#: pkg/settings/settings.go:150
+msgid ""
+"environment settings are read-only; set DRYCC_WORKSPACE to change the "
+"workspace"
+msgstr ""
+"environment settings are read-only; set DRYCC_WORKSPACE to change the "
+"workspace"
+
+#: internal/commands/releases.go:89
+msgid "exception:"
+msgstr "exception:"
+
+#: internal/commands/builds.go:155
+#, c-format
+msgid "failed to create config directory: %w"
+msgstr "failed to create config directory: %w"
+
+#: internal/commands/builds.go:145
+#, c-format
+msgid "failed to create directory: %w"
+msgstr "failed to create directory: %w"
+
+#: internal/commands/builds.go:185
+#, c-format
+msgid "failed to marshal pipeline config: %w"
+msgstr "failed to marshal pipeline config: %w"
+
+#: internal/commands/builds.go:118
+#, c-format
+msgid "failed to write Dryccfile: %w"
+msgstr "failed to write Dryccfile: %w"
+
+#: internal/commands/builds.go:111
+#, c-format
+msgid "failed to write Procfile: %w"
+msgstr "failed to write Procfile: %w"
+
+#: internal/commands/builds.go:170
+#, c-format
+msgid "failed to write env file: %w"
+msgstr "failed to write env file: %w"
+
+#: internal/commands/builds.go:190
+#, c-format
+msgid "failed to write pipeline file: %w"
+msgstr "failed to write pipeline file: %w"
 
 #: internal/parser/builds.go:52
 msgid "imports an image and deploys as a new release"
+msgstr "imports an image and deploys as a new release"
+
+#: internal/parser/volumes.go:77
+#, c-format
+msgid "invalid --oss-backend %q: must be mountpoint or geesefs"
+msgstr "invalid --oss-backend %q: must be mountpoint or geesefs"
+
+#: pkg/settings/settings.go:120
+#, c-format
+msgid "invalid DRYCC_RESPONSE_LIMIT value %q: %w"
+msgstr "invalid DRYCC_RESPONSE_LIMIT value %q: %w"
+
+#: pkg/settings/settings.go:111
+#, c-format
+msgid "invalid DRYCC_SSL_VERIFY value %q: %w"
+msgstr "invalid DRYCC_SSL_VERIFY value %q: %w"
+
+#: pkg/ssh/ssh.go:25
+#, c-format
+msgid "invalid SSH public key %s"
+msgstr "invalid SSH public key %s"
+
+#: internal/parser/lifecycles.go:162
+#, c-format
+msgid ""
+"invalid action type %s, Must be one of: \"http_get\", \"sleep\", \"exec\", "
+"\"tcp_socket\""
 msgstr ""
+"invalid action type %s, Must be one of: \"http_get\", \"sleep\", \"exec\", "
+"\"tcp_socket\""
+
+#: internal/parser/tls.go:70 internal/parser/tls.go:99
+#, c-format
+msgid "invalid action: %s, please use 'enable' or 'disable'"
+msgstr "invalid action: %s, please use 'enable' or 'disable'"
+
+#: internal/commands/addons.go:106
+#, c-format
+msgid "invalid addon configuration: %w"
+msgstr "invalid addon configuration: %w"
+
+#: internal/commands/addons.go:112
+msgid "invalid addon configuration: missing kind"
+msgstr "invalid addon configuration: missing kind"
+
+#: internal/commands/addons.go:109
+msgid "invalid addon configuration: missing name"
+msgstr "invalid addon configuration: missing name"
+
+#: internal/commands/addons.go:115
+msgid "invalid addon configuration: missing plan"
+msgstr "invalid addon configuration: missing plan"
+
+#: internal/commands/token.go:83
+#, c-format
+msgid "invalid browser login Location %q: %w"
+msgstr "invalid browser login Location %q: %w"
+
+#: internal/commands/gateways.go:83
+#, c-format
+msgid "invalid gateway configuration: %w"
+msgstr "invalid gateway configuration: %w"
+
+#: internal/commands/gateways.go:86
+msgid "invalid gateway configuration: missing name"
+msgstr "invalid gateway configuration: missing name"
+
+#: pkg/git/git.go:25
+msgid "invalid output in 'git remote -v'"
+msgstr "invalid output in 'git remote -v'"
+
+#: internal/parser/healthchecks.go:171
+#, c-format
+msgid ""
+"invalid probe type %s, Must be one of: \"http_get\", \"exec\", \"tcp_socket\""
+msgstr ""
+"invalid probe type %s, Must be one of: \"http_get\", \"exec\", \"tcp_socket\""
+
+#: internal/commands/routes.go:105
+#, c-format
+msgid "invalid route configuration: %w"
+msgstr "invalid route configuration: %w"
+
+#: internal/commands/routes.go:103
+#, c-format
+msgid ""
+"invalid route configuration: %w\n"
+"(hint: rules must be a list, did you forget the [[rules]] header?)"
+msgstr ""
+"invalid route configuration: %w\n"
+"(hint: rules must be a list, did you forget the [[rules]] header?)"
+
+#: internal/commands/routes.go:108
+msgid "invalid route configuration: missing name"
+msgstr "invalid route configuration: missing name"
+
+#: internal/commands/services.go:98
+#, c-format
+msgid "invalid service configuration: %w"
+msgstr "invalid service configuration: %w"
+
+#: internal/commands/services.go:101
+msgid "invalid service configuration: missing name"
+msgstr "invalid service configuration: missing name"
+
+#: internal/commands/services.go:104
+msgid "invalid service configuration: missing ptype"
+msgstr "invalid service configuration: missing ptype"
+
+#: internal/parser/releases.go:86
+#, c-format
+msgid "invalid version format: %v"
+msgstr "invalid version format: %v"
+
+#: internal/parser/lifecycles.go:172
+#, c-format
+msgid ""
+"lifecycle handler %s is invalid. Must be one of 'post_start' or 'pre_stop'"
+msgstr ""
+"lifecycle handler %s is invalid. Must be one of 'post_start' or 'pre_stop'"
+
+#: internal/parser/lifecycles.go:234
+#, c-format
+msgid ""
+"lifecycle handler type %s is invalid. Must be one of 'post_start' or "
+"'pre_stop'"
+msgstr ""
+"lifecycle handler type %s is invalid. Must be one of 'post_start' or "
+"'pre_stop'"
 
 #: internal/parser/version.go:22
 msgid "list api and controller versions."
-msgstr ""
+msgstr "list api and controller versions."
+
+#: internal/commands/ps.go:372
+#, c-format
+msgid "message is not string, type: %T"
+msgstr "message is not string, type: %T"
 
 #: internal/parser/autoscale.go:72
 msgid "minimum replicas to keep around"
+msgstr "minimum replicas to keep around"
+
+#: internal/commands/apps.go:226
+#, c-format
+msgid "no domain assigned to %s"
+msgstr "no domain assigned to %s"
+
+#: internal/loader/loader.go:13
+msgid ""
+"no workspace specified, set a default workspace with 'drycc workspaces "
+"switch'"
 msgstr ""
+"no workspace specified, set a default workspace with 'drycc workspaces "
+"switch'"
+
+#: internal/parser/healthchecks.go:245
+#, c-format
+msgid "probe type %s is invalid. Must be one of %s"
+msgstr "probe type %s is invalid. Must be one of %s"
+
+#: internal/commands/releases.go:88
+msgid "ptypes:"
+msgstr "ptypes:"
+
+#: internal/commands/update.go:52 internal/commands/token.go:128
+msgid "skip"
+msgstr "skip"
+
+#: internal/commands/releases.go:86
+msgid "state:"
+msgstr "state:"
 
 #: internal/parser/healthchecks.go:85
 msgid "the healthcheck probe type, such as 'http_get', 'exec' or 'tcp_socket'"
@@ -1946,17 +3829,19 @@ msgstr ""
 
 #: internal/parser/labels.go:85
 msgid "the label key to unset, for example: \"git_repo\" or \"team\""
-msgstr ""
+msgstr "the label key to unset, for example: \"git_repo\" or \"team\""
 
 #: internal/parser/labels.go:56
 msgid "the label key, for example: \"git_repo\" or \"team\""
-msgstr ""
+msgstr "the label key, for example: \"git_repo\" or \"team\""
 
 #: internal/parser/labels.go:57
 msgid ""
 "the label value, for example: \"https://github.com/drycc/workflow\" or "
 "\"frontend\""
 msgstr ""
+"the label value, for example: \"https://github.com/drycc/workflow\" or "
+"\"frontend\""
 
 #: internal/parser/lifecycles.go:79
 msgid ""
@@ -1970,153 +3855,36 @@ msgstr ""
 msgid "the lifecycle handler type, such as 'post_start' or 'pre_stop'"
 msgstr "the lifecycle handler type, such as 'post_start' or 'pre_stop'"
 
-#~ msgid "Port is the network port, the listener received"
-#~ msgstr "Port is the network port, the listener received"
+#: internal/commands/update.go:40
+#, c-format
+msgid "unable to obtain version: %s, %s"
+msgstr "unable to obtain version: %s, %s"
 
-#~ msgid "Protocol specifies the network protocol this listener received"
-#~ msgstr "Protocol specifies the network protocol this listener received"
+#: pkg/ssh/ssh.go:34
+#, c-format
+msgid "unknown SSH public key ID for %s"
+msgstr "unknown SSH public key ID for %s"
 
-#~ msgid ""
-#~ "Sets lifecycle handlers for an application.\n"
-#~ "\n"
-#~ "Lifecycle handlers allow you to run actions at specific points in a "
-#~ "container's lifecycle.\n"
-#~ "Two types of lifecycle handlers are supported: 'postStart' and "
-#~ "'preStop'.\n"
-#~ "\n"
-#~ "A 'postStart' handler runs immediately after a container is created. If "
-#~ "the handler fails,\n"
-#~ "the container is terminated and restarted according to its restart "
-#~ "policy.\n"
-#~ "\n"
-#~ "A 'preStop' handler runs immediately before a container is terminated. "
-#~ "This handler must\n"
-#~ "complete before the container termination signal is sent. If the handler "
-#~ "fails, the\n"
-#~ "container enters a termination grace period and is then forcefully "
-#~ "terminated.\n"
-#~ "\n"
-#~ "Each lifecycle handler can be configured with one of the following action "
-#~ "types:\n"
-#~ "\n"
-#~ "'httpGet': Performs an HTTP GET request to the container. The action is "
-#~ "considered\n"
-#~ "successful if the response status code is in the 200-399 range. 'httpGet' "
-#~ "actions require\n"
-#~ "a port number to specify where to send the HTTP request.\n"
-#~ "\n"
-#~ "'exec': Executes a command inside the container. The action is considered "
-#~ "successful if\n"
-#~ "the command exits with status code 0. 'exec' actions accept a list of "
-#~ "command arguments\n"
-#~ "to run inside the container.\n"
-#~ "\n"
-#~ "'tcpSocket': Attempts to open a TCP socket connection to the container. "
-#~ "The action is\n"
-#~ "considered successful if a connection can be established. 'tcpSocket' "
-#~ "actions require a\n"
-#~ "port number to specify where to attempt the connection.\n"
-#~ "\n"
-#~ "'sleep': Waits for a specified duration before proceeding. 'sleep' "
-#~ "actions accept a\n"
-#~ "duration in seconds to wait.\n"
-#~ msgstr ""
-#~ "Sets lifecycle handlers for an application.\n"
-#~ "\n"
-#~ "Lifecycle handlers allow you to run actions at specific points in a "
-#~ "container's lifecycle.\n"
-#~ "Two types of lifecycle handlers are supported: 'postStart' and "
-#~ "'preStop'.\n"
-#~ "\n"
-#~ "A 'postStart' handler runs immediately after a container is created. If "
-#~ "the handler fails,\n"
-#~ "the container is terminated and restarted according to its restart "
-#~ "policy.\n"
-#~ "\n"
-#~ "A 'preStop' handler runs immediately before a container is terminated. "
-#~ "This handler must\n"
-#~ "complete before the container termination signal is sent. If the handler "
-#~ "fails, the\n"
-#~ "container enters a termination grace period and is then forcefully "
-#~ "terminated.\n"
-#~ "\n"
-#~ "Each lifecycle handler can be configured with one of the following action "
-#~ "types:\n"
-#~ "\n"
-#~ "'httpGet': Performs an HTTP GET request to the container. The action is "
-#~ "considered\n"
-#~ "successful if the response status code is in the 200-399 range. 'httpGet' "
-#~ "actions require\n"
-#~ "a port number to specify where to send the HTTP request.\n"
-#~ "\n"
-#~ "'exec': Executes a command inside the container. The action is considered "
-#~ "successful if\n"
-#~ "the command exits with status code 0. 'exec' actions accept a list of "
-#~ "command arguments\n"
-#~ "to run inside the container.\n"
-#~ "\n"
-#~ "'tcpSocket': Attempts to open a TCP socket connection to the container. "
-#~ "The action is\n"
-#~ "considered successful if a connection can be established. 'tcpSocket' "
-#~ "actions require a\n"
-#~ "port number to specify where to attempt the connection.\n"
-#~ "\n"
-#~ "'sleep': Waits for a specified duration before proceeding. 'sleep' "
-#~ "actions accept a\n"
-#~ "duration in seconds to wait.\n"
+#: internal/commands/healthchecks.go:173
+#, c-format
+msgid "unknown container probe type: %s"
+msgstr "unknown container probe type: %s"
 
-#~ msgid "The HTTP headers to send for 'httpGet' actions, separated by commas"
-#~ msgstr "The HTTP headers to send for 'httpGet' actions, separated by commas"
+#: internal/commands/healthchecks.go:129
+#, c-format
+msgid "unknown healthcheck type: %s"
+msgstr "unknown healthcheck type: %s"
 
-#~ msgid ""
-#~ "The arguments required for the lifecycle action. 'exec' accepts a list of "
-#~ "arguments;\n"
-#~ "                  'sleep' accepts duration in seconds; 'httpGet' and "
-#~ "'tcpSocket' accept a port number."
-#~ msgstr ""
-#~ "The arguments required for the lifecycle action. 'exec' accepts a list of "
-#~ "arguments;\n"
-#~ "                  'sleep' accepts duration in seconds; 'httpGet' and "
-#~ "'tcpSocket' accept a port number."
+#: internal/commands/lifecycles.go:128
+#, c-format
+msgid "unknown lifecycle handler: %s"
+msgstr "unknown lifecycle handler: %s"
 
-#~ msgid "The following compatible plugins are available:"
-#~ msgstr "The following compatible plugins are available:"
+#: internal/commands/token.go:152 internal/commands/token.go:157
+msgid "warning: Cannot open browser"
+msgstr "warning: Cannot open browser"
 
-#~ msgid ""
-#~ "The healthcheck probe, such as 'startupProbe' 'livenessProbe' or "
-#~ "'readinessProbe'"
-#~ msgstr ""
-#~ "The healthcheck probe, such as 'startupProbe' 'livenessProbe' or "
-#~ "'readinessProbe'"
-
-#~ msgid "The lifecycle handler, such as 'postStart' 'preStop'"
-#~ msgstr "The lifecycle handler, such as 'postStart' 'preStop'"
-
-#~ msgid "The port exposed by this service"
-#~ msgstr "The port exposed by this service"
-
-#~ msgid "The relative URL path for 'httpGet' actions"
-#~ msgstr "The relative URL path for 'httpGet' actions"
-
-#~ msgid "Unable to find any drycc plugins in your PATH"
-#~ msgstr "Unable to find any drycc plugins in your PATH"
-
-#~ msgid "procfile type which should handle the request, e.g. webhooks"
-#~ msgstr "procfile type which should handle the request, e.g. webhooks"
-
-#~ msgid ""
-#~ "the healthcheck probe, such as 'startupProbe' 'livenessProbe' or "
-#~ "'readinessProbe'"
-#~ msgstr ""
-#~ "the healthcheck probe, such as 'startupProbe' 'livenessProbe' or "
-#~ "'readinessProbe'"
-
-#~ msgid ""
-#~ "the lifecycle action type, such as 'httpGet', 'exec', 'sleep' or "
-#~ "'tcpSocket'"
-#~ msgstr ""
-#~ "the lifecycle action type, such as 'httpGet', 'exec', 'sleep' or "
-#~ "'tcpSocket'"
-
-#~ msgid "the lifecycle handler type, such as 'postStart' or 'preStop'"
-#~ msgstr "the lifecycle handler type, such as 'postStart' or 'preStop'"
+#: internal/commands/workspaces.go:129
+#, c-format
+msgid "workspace %s does not match confirm %s, aborting"
+msgstr "workspace %s does not match confirm %s, aborting"

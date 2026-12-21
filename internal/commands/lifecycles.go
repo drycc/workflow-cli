@@ -6,6 +6,7 @@ import (
 	"github.com/drycc/controller-sdk-go/api"
 	"github.com/drycc/controller-sdk-go/config"
 	"github.com/drycc/workflow-cli/internal/loader"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 func getLifecycleHandlerString(ptype, handler, signal string, lifecycleHandler *api.LifecycleHandler) string {
@@ -41,7 +42,7 @@ func (d *DryccCmd) LifecyclesList(appID, ptype string, version int) error {
 		return err
 	}
 	if len(config.Lifecycle) == 0 {
-		d.Println(fmt.Sprintf("No lifecycle found in %s app.", appID))
+		d.Println(fmt.Sprintf(i18n.T("No lifecycle found in %s app."), appID))
 		return nil
 	}
 
@@ -55,11 +56,11 @@ func (d *DryccCmd) LifecyclesList(appID, ptype string, version int) error {
 	}
 
 	table := d.getDefaultFormatTable([]string{})
-	table.Append([]string{"App:", config.App})
-	table.Append([]string{"UUID:", config.UUID})
-	table.Append([]string{"Created:", d.formatTime(config.Created)})
-	table.Append([]string{"Updated:", d.formatTime(config.Updated)})
-	table.Append([]string{"Lifecycle:"})
+	table.Append([]string{i18n.T("App:"), config.App})
+	table.Append([]string{i18n.T("UUID:"), config.UUID})
+	table.Append([]string{i18n.T("Created:"), d.formatTime(config.Created)})
+	table.Append([]string{i18n.T("Updated:"), d.formatTime(config.Updated)})
+	table.Append([]string{i18n.T("Lifecycle:")})
 	for _, ptype := range sortPtypes(ptypes) {
 		if lifecycle, ok := config.Lifecycle[ptype]; ok {
 			if lifecycle.StopSignal != "" {
@@ -85,7 +86,7 @@ func (d *DryccCmd) LifecyclesSet(appID, ptype string, lifecycle *api.Lifecycle) 
 		return err
 	}
 
-	d.Print("Applying lifecycle... ")
+	d.Print(i18n.T("Applying lifecycle... "))
 
 	quit := progress(d.WOut)
 	configObj := api.Config{Lifecycle: make(map[string]*api.Lifecycle)}
@@ -98,7 +99,7 @@ func (d *DryccCmd) LifecyclesSet(appID, ptype string, lifecycle *api.Lifecycle) 
 		return err
 	}
 
-	d.Print("done\n\n")
+	d.Print(i18n.T("done\n\n"))
 
 	return d.LifecyclesList(appID, ptype, -1)
 }
@@ -110,7 +111,7 @@ func (d *DryccCmd) LifecyclesUnset(appID, ptype string, handlers []string) error
 		return err
 	}
 
-	d.Print("Applying lifecycle... ")
+	d.Print(i18n.T("Applying lifecycle... "))
 
 	quit := progress(d.WOut)
 
@@ -124,7 +125,7 @@ func (d *DryccCmd) LifecyclesUnset(appID, ptype string, handlers []string) error
 		case "pre_stop":
 			lifecycle.PreStop = &nullLifecycleHandler
 		default:
-			return fmt.Errorf("unknown lifecycle handler: %s", handler)
+			return fmt.Errorf(i18n.T("unknown lifecycle handler: %s"), handler)
 		}
 	}
 	configObj.Lifecycle[ptype] = lifecycle
@@ -136,7 +137,7 @@ func (d *DryccCmd) LifecyclesUnset(appID, ptype string, handlers []string) error
 		return err
 	}
 
-	d.Print("done\n\n")
+	d.Print(i18n.T("done\n\n"))
 
 	return d.LifecyclesList(appID, ptype, -1)
 }

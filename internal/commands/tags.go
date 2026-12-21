@@ -7,6 +7,7 @@ import (
 	"github.com/drycc/controller-sdk-go/api"
 	"github.com/drycc/controller-sdk-go/config"
 	"github.com/drycc/workflow-cli/internal/loader"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 // TagsList lists an app's tags.
@@ -21,7 +22,7 @@ func (d *DryccCmd) TagsList(appID, ptype string, version int) error {
 		return err
 	}
 	if len(config.Tags) == 0 {
-		d.Println(fmt.Sprintf("No tags found in %s app.", appID))
+		d.Println(fmt.Sprintf(i18n.T("No tags found in %s app."), appID))
 		return nil
 	}
 
@@ -34,7 +35,7 @@ func (d *DryccCmd) TagsList(appID, ptype string, version int) error {
 		}
 	}
 
-	table := d.getDefaultFormatTable([]string{"PTYPE", "KEY", "VALUE"})
+	table := d.getDefaultFormatTable([]string{i18n.T("PTYPE"), i18n.T("KEY"), i18n.T("VALUE")})
 	for _, ptype := range sortPtypes(ptypes) {
 		if tags, ok := config.Tags[ptype]; ok {
 			for _, key := range *sortKeys(tags) {
@@ -63,7 +64,7 @@ func (d *DryccCmd) TagsSet(appID, ptype string, tags []string) error {
 		return err
 	}
 
-	d.Print("Applying tags... ")
+	d.Print(i18n.T("Applying tags... "))
 
 	quit := progress(d.WOut)
 	configObj := api.Config{Tags: make(map[string]api.ConfigTags)}
@@ -76,7 +77,7 @@ func (d *DryccCmd) TagsSet(appID, ptype string, tags []string) error {
 		return err
 	}
 
-	d.Print("done\n\n")
+	d.Print(i18n.T("done\n\n"))
 
 	return d.TagsList(appID, ptype, -1)
 }
@@ -88,7 +89,7 @@ func (d *DryccCmd) TagsUnset(appID, ptype string, tags []string) error {
 		return err
 	}
 
-	d.Print("Applying tags... ")
+	d.Print(i18n.T("Applying tags... "))
 
 	quit := progress(d.WOut)
 
@@ -106,7 +107,7 @@ func (d *DryccCmd) TagsUnset(appID, ptype string, tags []string) error {
 		return err
 	}
 
-	d.Print("done\n\n")
+	d.Print(i18n.T("done\n\n"))
 
 	return d.TagsList(appID, ptype, -1)
 }
@@ -130,8 +131,8 @@ func parseTag(tag string) (string, string, error) {
 	parts := strings.Split(tag, "=")
 
 	if len(parts) != 2 || parts[0] == "" || parts[1] == "" {
-		return "", "", fmt.Errorf(`%s is invalid, Must be in format key=value
-Examples: rack=1 evironment=production`, tag)
+		return "", "", fmt.Errorf(i18n.T(`%s is invalid, Must be in format key=value
+Examples: rack=1 evironment=production`), tag)
 	}
 
 	return parts[0], parts[1], nil

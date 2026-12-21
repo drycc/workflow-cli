@@ -83,7 +83,7 @@ func releasesInfoCommand(cmdr *commands.DryccCmd) *cobra.Command {
 			versionStr := args[0]
 			version, err := strconv.Atoi(strings.TrimPrefix(versionStr, "v"))
 			if err != nil {
-				return fmt.Errorf("invalid version format: %v", err)
+				return fmt.Errorf(i18n.T("invalid version format: %v"), err)
 			}
 			return cmdr.ReleasesInfo(app, version)
 		},
@@ -162,7 +162,7 @@ func releasesRollbackCommand(cmdr *commands.DryccCmd) *cobra.Command {
 func versionFromString(version string) (int, error) {
 	if version[:1] == "v" {
 		if len(version) < 2 {
-			return -1, fmt.Errorf("%s is not in the form 'v#'", version)
+			return -1, fmt.Errorf(i18n.T("%s is not in the form 'v#'"), version)
 		}
 
 		return strconv.Atoi(version[1:])

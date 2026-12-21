@@ -4,6 +4,7 @@ import (
 	"github.com/drycc/controller-sdk-go/api"
 	"github.com/drycc/controller-sdk-go/appsettings"
 	"github.com/drycc/workflow-cli/internal/loader"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 // AutorollbackInfo provides information about the status of app autorollback.
@@ -19,9 +20,9 @@ func (d *DryccCmd) AutorollbackInfo(appID string) error {
 	}
 
 	if appSettings.Autorollback == nil || *appSettings.Autorollback {
-		d.Println("Autorollback is enabled.")
+		d.Println(i18n.T("Autorollback is enabled."))
 	} else {
-		d.Println("Autorollback is disabled.")
+		d.Println(i18n.T("Autorollback is disabled."))
 	}
 	return nil
 }
@@ -33,7 +34,7 @@ func (d *DryccCmd) AutorollbackEnable(appID string) error {
 		return err
 	}
 
-	d.Printf("Enabling autorollback for %s... ", appID)
+	d.Printf(i18n.T("Enabling autorollback for %s... "), appID)
 
 	quit := progress(d.WOut)
 	appSettings := api.AppSettings{Autorollback: api.NewAutorollback()}
@@ -45,7 +46,7 @@ func (d *DryccCmd) AutorollbackEnable(appID string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -56,7 +57,7 @@ func (d *DryccCmd) AutorollbackDisable(appID string) error {
 		return err
 	}
 
-	d.Printf("Disabling autorollback for %s... ", appID)
+	d.Printf(i18n.T("Disabling autorollback for %s... "), appID)
 
 	quit := progress(d.WOut)
 	appSettings := api.AppSettings{Autorollback: api.NewAutorollback()}
@@ -69,6 +70,6 @@ func (d *DryccCmd) AutorollbackDisable(appID string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }

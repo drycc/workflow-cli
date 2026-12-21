@@ -1,6 +1,7 @@
 package parser
 
 import (
+	"errors"
 	"fmt"
 
 	"github.com/drycc/workflow-cli/internal/commands"
@@ -69,10 +70,10 @@ func volumesAddCommand(cmdr *commands.DryccCmd) *cobra.Command {
 			flags.size = args[1]
 			if flags.ossBackend != "" {
 				if flags.vtype != "oss" {
-					return fmt.Errorf("--oss-backend only applies to --type=oss")
+					return errors.New(i18n.T("--oss-backend only applies to --type=oss"))
 				}
 				if flags.ossBackend != "mountpoint" && flags.ossBackend != "geesefs" {
-					return fmt.Errorf("invalid --oss-backend %q: must be mountpoint or geesefs", flags.ossBackend)
+					return fmt.Errorf(i18n.T("invalid --oss-backend %q: must be mountpoint or geesefs"), flags.ossBackend)
 				}
 			}
 			parameters := make(map[string]any)

@@ -13,6 +13,7 @@ import (
 	"github.com/drycc/controller-sdk-go/api"
 	"github.com/drycc/controller-sdk-go/auth"
 	"github.com/drycc/controller-sdk-go/tokens"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 	"github.com/drycc/workflow-cli/pkg/settings"
 )
 
@@ -31,7 +32,7 @@ func (d *DryccCmd) TokensList(results int) error {
 	if d.checkAPICompatibility(s.Client, err) != nil {
 		return err
 	}
-	table := d.getDefaultFormatTable([]string{"UUID", "OWNER", "ALIAS", "KEY", "CREATE", "UPDATED"})
+	table := d.getDefaultFormatTable([]string{i18n.T("UUID"), i18n.T("OWNER"), i18n.T("ALIAS"), i18n.T("KEY"), i18n.T("CREATE"), i18n.T("UPDATED")})
 	for _, token := range tokens {
 		table.Append([]string{
 			token.UUID,
@@ -57,17 +58,17 @@ func (d *DryccCmd) TokensAdd(c *drycc.Client, alias, confirm string, render bool
 	}
 
 	if confirm == "" {
-		d.Printf(` !    WARNING: Make sure to copy your token now.
+		d.Print(i18n.T(` !    WARNING: Make sure to copy your token now.
  !    You won't be able to see it again, please confirm whether to continue.
  !    To proceed, type "yes" !
 
-> `)
+> `))
 
 		fmt.Scanln(&confirm)
 	}
 
 	if confirm != "yes" {
-		return nil, fmt.Errorf("cancel the creation of %s's token, aborting", alias)
+		return nil, fmt.Errorf(i18n.T("cancel the creation of %s's token, aborting"), alias)
 	}
 
 	location, err := auth.Login(c)
@@ -75,21 +76,21 @@ func (d *DryccCmd) TokensAdd(c *drycc.Client, alias, confirm string, render bool
 		return nil, err
 	}
 	if location == "" {
-		return nil, errors.New("browser login response missing Location")
+		return nil, errors.New(i18n.T("browser login response missing Location"))
 	}
 	u, err := url.Parse(location)
 	if err != nil {
-		return nil, fmt.Errorf("invalid browser login Location %q: %w", location, err)
+		return nil, fmt.Errorf(i18n.T("invalid browser login Location %q: %w"), location, err)
 	}
 	key := u.Query().Get("key")
 	if key == "" {
-		return nil, errors.New("browser login Location missing key")
+		return nil, errors.New(i18n.T("browser login Location missing key"))
 	}
 
-	d.Printf("Opening browser to %s\n", location)
-	d.Print("Waiting for login... ")
+	d.Printf(i18n.T("Opening browser to %s\n"), location)
+	d.Print(i18n.T("Waiting for login... "))
 	if err = d.openBrower(location); err != nil {
-		d.Print("Cannot open browser, please visit the website in yourself")
+		d.Print(i18n.T("Cannot open browser, please visit the website in yourself"))
 	}
 	quit := progress(d.WOut)
 	token, err := d.doToken(c, key, alias)
@@ -99,7 +100,7 @@ func (d *DryccCmd) TokensAdd(c *drycc.Client, alias, confirm string, render bool
 		return nil, err
 	}
 	if render {
-		table := d.getDefaultFormatTable([]string{"USERNAME", "TOKEN"})
+		table := d.getDefaultFormatTable([]string{i18n.T("USERNAME"), i18n.T("TOKEN")})
 		table.Append([]string{token.Username, token.Token})
 		table.Render()
 	}
@@ -114,17 +115,17 @@ func (d *DryccCmd) TokensRemove(id, confirm string) error {
 	}
 
 	if confirm == "" {
-		d.Printf(` !    WARNING: You cannot undo this action.
+		d.Print(i18n.T(` !    WARNING: You cannot undo this action.
  !    Any using this token will no longer be able to access the Controller API.
  !    To proceed, type "yes" !
 
-> `)
+> `))
 
 		fmt.Scanln(&confirm)
 	}
 
 	if confirm != "yes" {
-		d.Println("skip")
+		d.Println(i18n.T("skip"))
 		return nil
 	}
 
@@ -132,7 +133,7 @@ func (d *DryccCmd) TokensRemove(id, confirm string) error {
 	if err != nil {
 		return err
 	}
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -148,12 +149,12 @@ func (d *DryccCmd) openBrower(URL string) error {
 	}
 	run, ok := commands[runtime.GOOS]
 	if !ok {
-		return errors.New("warning: Cannot open browser")
+		return errors.New(i18n.T("warning: Cannot open browser"))
 	}
 	cmd := exec.Command(run, URL)
 	err := cmd.Start()
 	if err != nil {
-		return errors.New("warning: Cannot open browser")
+		return errors.New(i18n.T("warning: Cannot open browser"))
 	}
 
 	return nil
@@ -166,7 +167,7 @@ const (
 
 func (d *DryccCmd) doToken(c *drycc.Client, key, alias string) (*api.AuthTokenResponse, error) {
 	deadline := time.Now().Add(d.tokenTimeout())
-	timeoutErr := errors.New("browser login timed out waiting for authorization")
+	timeoutErr := errors.New(i18n.T("browser login timed out waiting for authorization"))
 	for {
 		remaining := time.Until(deadline)
 		if remaining <= 0 {
@@ -181,14 +182,14 @@ func (d *DryccCmd) doToken(c *drycc.Client, key, alias string) (*api.AuthTokenRe
 				d.checkAPICompatibility(c, err)
 			}
 			if token.Token == "" || token.Token == "fail" {
-				return nil, errors.New("browser login returned an invalid token")
+				return nil, errors.New(i18n.T("browser login returned an invalid token"))
 			}
 			return &token, nil
 		}
 
 		var notFound drycc.ErrNotFound
 		if !errors.As(err, &notFound) {
-			return nil, fmt.Errorf("browser login failed: %w", err)
+			return nil, fmt.Errorf(i18n.T("browser login failed: %w"), err)
 		}
 		remaining = time.Until(deadline)
 		if remaining <= 0 {

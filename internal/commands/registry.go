@@ -6,6 +6,7 @@ import (
 	"github.com/drycc/controller-sdk-go/api"
 	"github.com/drycc/controller-sdk-go/config"
 	"github.com/drycc/workflow-cli/internal/loader"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 // RegistryList lists an app's registry information.
@@ -20,7 +21,7 @@ func (d *DryccCmd) RegistryList(appID, ptype string, version int) error {
 		return err
 	}
 	if len(config.Registry) == 0 {
-		d.Println(fmt.Sprintf("No registrys found in %s app.", appID))
+		d.Println(fmt.Sprintf(i18n.T("No registries found in %s app."), appID))
 		return nil
 	}
 	ptypes := []string{}
@@ -32,7 +33,7 @@ func (d *DryccCmd) RegistryList(appID, ptype string, version int) error {
 		}
 	}
 
-	table := d.getDefaultFormatTable([]string{"PTYPE", "USERNAME", "PASSWORD"})
+	table := d.getDefaultFormatTable([]string{i18n.T("PTYPE"), i18n.T("USERNAME"), i18n.T("PASSWORD")})
 	for _, ptype := range sortPtypes(ptypes) {
 		if config.Registry[ptype]["username"] != nil {
 			table.Append([]string{
@@ -55,7 +56,7 @@ func (d *DryccCmd) RegistrySet(appID, ptype, username, password string) error {
 		return err
 	}
 
-	d.Print("Applying registry information... ")
+	d.Print(i18n.T("Applying registry information... "))
 
 	quit := progress(d.WOut)
 
@@ -74,7 +75,7 @@ func (d *DryccCmd) RegistrySet(appID, ptype, username, password string) error {
 		return err
 	}
 
-	d.Print("done\n\n")
+	d.Print(i18n.T("done\n\n"))
 
 	return d.RegistryList(appID, ptype, -1)
 }
@@ -86,7 +87,7 @@ func (d *DryccCmd) RegistryUnset(appID, ptype string) error {
 		return err
 	}
 
-	d.Print("Applying registry information... ")
+	d.Print(i18n.T("Applying registry information... "))
 
 	quit := progress(d.WOut)
 
@@ -104,7 +105,7 @@ func (d *DryccCmd) RegistryUnset(appID, ptype string) error {
 		return err
 	}
 
-	d.Print("done\n\n")
+	d.Print(i18n.T("done\n\n"))
 
 	return nil
 }

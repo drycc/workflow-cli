@@ -7,6 +7,7 @@ import (
 	"runtime"
 	"strings"
 
+	"github.com/drycc/workflow-cli/pkg/i18n"
 	"github.com/drycc/workflow-cli/version"
 	"github.com/minio/selfupdate"
 )
@@ -36,7 +37,7 @@ func (d *DryccCmd) latestVersion() (string, string, error) {
 			return version, url, nil
 		}
 	}
-	return "", "", fmt.Errorf("unable to obtain version: %s, %s", runtime.GOOS, runtime.GOARCH)
+	return "", "", fmt.Errorf(i18n.T("unable to obtain version: %s, %s"), runtime.GOOS, runtime.GOARCH)
 }
 
 // Update workflow-cli to latest release
@@ -46,9 +47,9 @@ func (d *DryccCmd) Update(dryRun bool) error {
 		return err
 	}
 	if latestVersion != version.Version {
-		d.Printf("Update workflow cli from %s to %s... ", version.Version, latestVersion)
+		d.Printf(i18n.T("Update workflow cli from %s to %s... "), version.Version, latestVersion)
 		if dryRun {
-			d.Println("skip")
+			d.Println(i18n.T("skip"))
 		} else {
 			resp, err := http.Get(downloadURL)
 			if err != nil {
@@ -62,10 +63,10 @@ func (d *DryccCmd) Update(dryRun bool) error {
 			if err != nil {
 				return err
 			}
-			d.Println("done")
+			d.Println(i18n.T("done"))
 		}
 	} else {
-		d.Println("You are already running the most recent version.")
+		d.Println(i18n.T("You are already running the most recent version."))
 	}
 	return nil
 }

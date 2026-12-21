@@ -3,6 +3,7 @@ package commands
 import (
 	"bufio"
 	"bytes"
+	"errors"
 	"fmt"
 	"os"
 	"regexp"
@@ -14,6 +15,7 @@ import (
 	"github.com/drycc/controller-sdk-go/appsettings"
 	"github.com/drycc/controller-sdk-go/config"
 	"github.com/drycc/workflow-cli/internal/loader"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 // ConfigInfo for an app
@@ -79,7 +81,7 @@ func (d *DryccCmd) ConfigInfo(appID string, ptype string, group string, version 
 
 	// print group
 	for group, configVars := range cv.Group {
-		d.Println("---\n# Group:", group)
+		d.Println(i18n.T("---\n# Group:"), group)
 		var content string
 		for _, configVar := range configVars {
 			content += fmt.Sprintf("%s=%v\n", configVar.Name, configVar.Value)
@@ -88,10 +90,10 @@ func (d *DryccCmd) ConfigInfo(appID string, ptype string, group string, version 
 	}
 	// print ptype
 	for ptype, ptypeValue := range cv.Ptype {
-		d.Printf("---\n# Ptype %s config\n", ptype)
+		d.Printf(i18n.T("---\n# Ptype %s config\n"), ptype)
 
 		if len(ptypeValue.Env) > 0 {
-			d.Println("## env")
+			d.Println(i18n.T("## env"))
 			var content string
 			for _, configVar := range ptypeValue.Env {
 				content += fmt.Sprintf("%s=%v\n", configVar.Name, configVar.Value)
@@ -100,7 +102,7 @@ func (d *DryccCmd) ConfigInfo(appID string, ptype string, group string, version 
 		}
 
 		if len(ptypeValue.Ref) > 0 {
-			d.Println("## ref")
+			d.Println(i18n.T("## ref"))
 			var content string
 			for _, ref := range ptypeValue.Ref {
 				content += fmt.Sprintf("- %s\n", ref)
@@ -134,7 +136,7 @@ func (d *DryccCmd) ConfigSet(appID string, ptype string, group string, configVar
 		return err
 	}
 
-	d.Print("Creating config... ")
+	d.Print(i18n.T("Creating config... "))
 
 	quit := progress(d.WOut)
 	configObj := api.Config{Values: configMap}
@@ -144,7 +146,7 @@ func (d *DryccCmd) ConfigSet(appID string, ptype string, group string, configVar
 	if d.checkAPICompatibility(s.Client, err) != nil {
 		return err
 	}
-	d.Print("done\n\n")
+	d.Print(i18n.T("done\n\n"))
 	return nil
 }
 
@@ -163,7 +165,7 @@ func (d *DryccCmd) ConfigUnset(appID string, ptype string, group string, configV
 		return err
 	}
 
-	d.Print("Removing config... ")
+	d.Print(i18n.T("Removing config... "))
 
 	quit := progress(d.WOut)
 	valuesMaps := []api.ConfigValue{}
@@ -188,7 +190,7 @@ func (d *DryccCmd) ConfigUnset(appID string, ptype string, group string, configV
 		return err
 	}
 
-	d.Print("done\n\n")
+	d.Print(i18n.T("done\n\n"))
 	return nil
 }
 
@@ -203,7 +205,7 @@ func (d *DryccCmd) ConfigPull(appID, ptype, group, fileName string, interactive 
 		group = "global"
 	}
 	if ptype != "" && group != "" {
-		d.Println("Only one of ptype and group can be selected.")
+		d.Println(i18n.T("Only one of ptype and group can be selected."))
 		return nil
 	}
 	configVars, err := config.List(s.Client, appID, -1)
@@ -231,7 +233,7 @@ func (d *DryccCmd) ConfigPull(appID, ptype, group, fileName string, interactive 
 
 	if !overwrite {
 		if _, err := os.Stat(fileName); err == nil {
-			return fmt.Errorf("%s already exists, pass -o to overwrite", fileName)
+			return fmt.Errorf(i18n.T("%s already exists, pass -o to overwrite"), fileName)
 		}
 	}
 
@@ -245,7 +247,7 @@ func (d *DryccCmd) ConfigPull(appID, ptype, group, fileName string, interactive 
 			if ok {
 				if value.Value != localValue {
 					var confirm string
-					d.Printf("%s: overwrite %s with %s? (y/N) ", value.Name, localValue, value)
+					d.Printf(i18n.T("%s: overwrite %s with %s? (y/N) "), value.Name, localValue, value)
 
 					fmt.Scanln(&confirm)
 
@@ -319,7 +321,7 @@ func (d *DryccCmd) ConfigAttach(appID string, ptype string, groups string) error
 		return err
 	}
 
-	d.Print("Attach config... ")
+	d.Print(i18n.T("Attach config... "))
 
 	quit := progress(d.WOut)
 	gs := strings.Split(groups, ",")
@@ -335,7 +337,7 @@ func (d *DryccCmd) ConfigAttach(appID string, ptype string, groups string) error
 		return err
 	}
 
-	d.Print("done\n\n")
+	d.Print(i18n.T("done\n\n"))
 	return nil
 }
 
@@ -346,7 +348,7 @@ func (d *DryccCmd) ConfigDetach(appID string, ptype string, groups string) error
 		return err
 	}
 
-	d.Print("Detach config... ")
+	d.Print(i18n.T("Detach config... "))
 
 	quit := progress(d.WOut)
 	gs := strings.Split(groups, ",")
@@ -362,7 +364,7 @@ func (d *DryccCmd) ConfigDetach(appID string, ptype string, groups string) error
 		return err
 	}
 
-	d.Print("done\n\n")
+	d.Print(i18n.T("done\n\n"))
 	return nil
 }
 
@@ -389,7 +391,7 @@ func parseConfig(ptype, group string, configVars []string) ([]api.ConfigValue, e
 			configMap = append(configMap, value)
 
 		} else {
-			return nil, fmt.Errorf("'%s' does not match the pattern 'key=var', ex: MODE=test", config)
+			return nil, fmt.Errorf(i18n.T("'%s' does not match the pattern 'key=var', ex: MODE=test"), config)
 		}
 	}
 
@@ -420,7 +422,7 @@ func formatConfig(configVars []api.ConfigValue) string {
 
 func configConfirmAction(s *drycc.Client, appID string, ptype string, group string, confirm string) error {
 	if ptype != "" && group != "" {
-		fmt.Println("Only one of ptype and group can be selected.")
+		fmt.Println(i18n.T("Only one of ptype and group can be selected."))
 		return nil
 	} else if ptype == "" && group == "" {
 		group = "global"
@@ -429,15 +431,15 @@ func configConfirmAction(s *drycc.Client, appID string, ptype string, group stri
 	appSettings, _ := appsettings.List(s, appID)
 	autodeploy := appSettings.Autodeploy == nil || *appSettings.Autodeploy
 	if ptype == "" && group == "" && (confirm == "" || confirm != "yes") && autodeploy {
-		fmt.Printf(` !    WARNING: Potentially Config Action
+		fmt.Print(i18n.T(` !    WARNING: Potentially Config Action
  !    This command will deploy all processes of the application
  !    To proceed, type "yes" !
 
-> `)
+> `))
 
 		fmt.Scanln(&confirm)
 		if confirm != "yes" {
-			return fmt.Errorf("cancel the config action")
+			return errors.New(i18n.T("cancel the config action"))
 		}
 	}
 	return nil
@@ -457,7 +459,7 @@ func configConfirmActionStdin(s *drycc.Client, appID string, ptype string, group
 	}
 
 	if ptype != "" && group != "" {
-		fmt.Println("Only one of ptype and group can be selected.")
+		fmt.Println(i18n.T("Only one of ptype and group can be selected."))
 		return nil
 	}
 
@@ -465,11 +467,11 @@ func configConfirmActionStdin(s *drycc.Client, appID string, ptype string, group
 	autodeploy := appSettings.Autodeploy == nil || *appSettings.Autodeploy
 
 	if ptype == "" && group == "" && (confirm == "" || confirm != "yes") && autodeploy {
-		fmt.Printf(` !    WARNING: Potentially Config Action
+		fmt.Print(i18n.T(` !    WARNING: Potentially Config Action
  !    This command will deploy all processes of the application
  !    To proceed, type "yes" !
 
-> `)
+> `))
 
 		confirm, err := reader.ReadString('\n')
 		if err != nil {
@@ -478,7 +480,7 @@ func configConfirmActionStdin(s *drycc.Client, appID string, ptype string, group
 
 		confirm = strings.TrimSpace(confirm)
 		if confirm != "yes" {
-			return fmt.Errorf("cancel the config action")
+			return errors.New(i18n.T("cancel the config action"))
 		}
 	}
 	return nil

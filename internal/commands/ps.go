@@ -17,6 +17,7 @@ import (
 	"github.com/drycc/controller-sdk-go/events"
 	"github.com/drycc/controller-sdk-go/ps"
 	"github.com/drycc/workflow-cli/internal/loader"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 	"github.com/drycc/workflow-cli/pkg/logging"
 	"golang.org/x/net/websocket"
 )
@@ -118,29 +119,29 @@ func (d *DryccCmd) PsDescribe(appID, podID string) error {
 	}
 	table := d.getDefaultFormatTable([]string{})
 	for _, containerState := range podState {
-		table.Append([]string{"Container:", containerState.Container})
-		table.Append([]string{"Image:", containerState.Image})
-		table.Append([]string{"Command:"})
+		table.Append([]string{i18n.T("Container:"), containerState.Container})
+		table.Append([]string{i18n.T("Image:"), containerState.Image})
+		table.Append([]string{i18n.T("Command:")})
 		for _, command := range containerState.Command {
 			table.Append([]string{"", fmt.Sprintf("- %v", command)})
 		}
-		table.Append([]string{"Args:"})
+		table.Append([]string{i18n.T("Args:")})
 		for _, arg := range containerState.Args {
 			table.Append([]string{"", fmt.Sprintf("- %v", arg)})
 		}
 		// Status/Reason/Message
 		if containerState.Status != "" {
-			table.Append([]string{"Status:", containerState.Status})
+			table.Append([]string{i18n.T("Status:"), containerState.Status})
 		}
 		if containerState.Reason != "" {
-			table.Append([]string{"Reason:", containerState.Reason})
+			table.Append([]string{i18n.T("Reason:"), containerState.Reason})
 		}
 		if containerState.Message != "" {
-			table.Append([]string{"Message:", containerState.Message})
+			table.Append([]string{i18n.T("Message:"), containerState.Message})
 		}
 		// State
 		for key := range containerState.State {
-			table.Append([]string{"State:", key})
+			table.Append([]string{i18n.T("State:"), key})
 			value := containerState.State[key]
 			for innerKey := range value {
 				innerValue := strconv.Quote(fmt.Sprintf("%v", value[innerKey]))
@@ -148,7 +149,7 @@ func (d *DryccCmd) PsDescribe(appID, podID string) error {
 					if value[innerKey] != nil {
 						innerValue = d.formatTime(fmt.Sprintf("%s", value[innerKey]))
 					} else {
-						innerValue = "<none>"
+						innerValue = i18n.T("<none>")
 					}
 				}
 				table.Append([]string{d.indentString(innerKey, 2), strings.Trim(innerValue, `"`)})
@@ -156,7 +157,7 @@ func (d *DryccCmd) PsDescribe(appID, podID string) error {
 		}
 		// LastState
 		for key := range containerState.LastState {
-			table.Append([]string{"Last State:", key})
+			table.Append([]string{i18n.T("Last State:"), key})
 			value := containerState.LastState[key]
 			for innerKey := range value {
 				innerValue := strconv.Quote(fmt.Sprintf("%v", value[innerKey]))
@@ -164,14 +165,14 @@ func (d *DryccCmd) PsDescribe(appID, podID string) error {
 					if value[innerKey] != nil {
 						innerValue = d.formatTime(fmt.Sprintf("%s", value[innerKey]))
 					} else {
-						innerValue = "<none>"
+						innerValue = i18n.T("<none>")
 					}
 				}
 				table.Append([]string{d.indentString(innerKey, 2), strings.Trim(innerValue, `"`)})
 			}
 		}
-		table.Append([]string{"Ready:", fmt.Sprintf("%v", containerState.Ready)})
-		table.Append([]string{"Restart Count:", fmt.Sprintf("%v", containerState.RestartCount)})
+		table.Append([]string{i18n.T("Ready:"), fmt.Sprintf("%v", containerState.Ready)})
+		table.Append([]string{i18n.T("Restart Count:"), fmt.Sprintf("%v", containerState.RestartCount)})
 		table.Append([]string{})
 	}
 	table.Render()
@@ -183,8 +184,8 @@ func (d *DryccCmd) PsDescribe(appID, podID string) error {
 	if len(events) != 0 {
 		// table event
 		te := d.getDefaultFormatTable([]string{})
-		te.Append([]string{"Events:"})
-		te.Append([]string{d.indentString("REASON", 2), "MESSAGE", "CREATED"})
+		te.Append([]string{i18n.T("Events:")})
+		te.Append([]string{d.indentString(i18n.T("REASON"), 2), i18n.T("MESSAGE"), i18n.T("CREATED")})
 		for _, ev := range events {
 			te.Append([]string{
 				d.indentString(ev.Reason, 2),
@@ -204,7 +205,7 @@ func (d *DryccCmd) PsDelete(appID string, podIDs []string) error {
 		return err
 	}
 	pods := strings.Join(podIDs, ",")
-	d.Printf("Deleting %s from %s... ", pods, appID)
+	d.Printf(i18n.T("Deleting %s from %s... "), pods, appID)
 
 	quit := progress(d.WOut)
 	err = ps.Delete(s.Client, appID, pods)
@@ -214,7 +215,7 @@ func (d *DryccCmd) PsDelete(appID string, podIDs []string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -222,9 +223,9 @@ func printProcesses(d *DryccCmd, appID string, input []api.Pods) {
 	processes := ps.ByType(input)
 
 	if len(processes) == 0 {
-		d.Println(fmt.Sprintf("No processes found in %s app.", appID))
+		d.Println(fmt.Sprintf(i18n.T("No processes found in %s app."), appID))
 	} else {
-		table := d.getDefaultFormatTable([]string{"NAME", "RELEASE", "STATE", "PTYPE", "READY", "RESTARTS", "STARTED"})
+		table := d.getDefaultFormatTable([]string{i18n.T("NAME"), i18n.T("RELEASE"), i18n.T("STATE"), i18n.T("PTYPE"), i18n.T("READY"), i18n.T("RESTARTS"), i18n.T("STARTED")})
 		for _, process := range processes {
 			for _, pod := range process.PodsList {
 				table.Append([]string{
@@ -351,7 +352,7 @@ func parsePsTargets(targets []string) (map[string]int, error) {
 				return nil, err
 			}
 		} else {
-			return nil, fmt.Errorf("'%s' does not match the pattern 'ptype=num', ex: web=2", target)
+			return nil, fmt.Errorf(i18n.T("'%s' does not match the pattern 'ptype=num', ex: web=2"), target)
 		}
 	}
 
@@ -368,7 +369,7 @@ func parseChannelMessage(data string) (string, error) {
 			if message, ok := value.(string); ok {
 				return message, nil
 			}
-			return "", fmt.Errorf("message is not string, type: %T", message)
+			return "", fmt.Errorf(i18n.T("message is not string, type: %T"), message)
 		}
 		return "", nil
 	}

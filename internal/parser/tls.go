@@ -67,7 +67,7 @@ func tlsForceCommand(cmdr *commands.DryccCmd) *cobra.Command {
 			case "disable":
 				return cmdr.TLSForceDisable(app)
 			}
-			return fmt.Errorf("invalid action: %s, please use 'enable' or 'disable'", action)
+			return fmt.Errorf(i18n.T("invalid action: %s, please use 'enable' or 'disable'"), action)
 		},
 	}
 
@@ -96,7 +96,7 @@ func tlsAutoCommand(cmdr *commands.DryccCmd) *cobra.Command {
 			case "disable":
 				return cmdr.TLSAutoDisable(app)
 			}
-			return fmt.Errorf("invalid action: %s, please use 'enable' or 'disable'", action)
+			return fmt.Errorf(i18n.T("invalid action: %s, please use 'enable' or 'disable'"), action)
 		},
 	}
 

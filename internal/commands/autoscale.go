@@ -6,6 +6,7 @@ import (
 	"github.com/drycc/controller-sdk-go/api"
 	"github.com/drycc/controller-sdk-go/appsettings"
 	"github.com/drycc/workflow-cli/internal/loader"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 // AutoscaleList tells the informations about app's autoscale status
@@ -20,9 +21,9 @@ func (d *DryccCmd) AutoscaleList(appID string) error {
 		return err
 	}
 	if appSettings.Autoscale == nil {
-		d.Println("No autoscale rules found.")
+		d.Println(i18n.T("No autoscale rules found."))
 	} else {
-		table := d.getDefaultFormatTable([]string{"PTYPE", "PERCENT", "MIN", "MAX"})
+		table := d.getDefaultFormatTable([]string{i18n.T("PTYPE"), i18n.T("PERCENT"), i18n.T("MIN"), i18n.T("MAX")})
 		for process, kv := range appSettings.Autoscale {
 			table.Append([]string{
 				process,
@@ -44,7 +45,7 @@ func (d *DryccCmd) AutoscaleSet(appID string, ptype string, minCPU int, maxCPU i
 		return err
 	}
 
-	d.Printf("Applying autoscale settings for process type %s on %s... ", ptype, appID)
+	d.Printf(i18n.T("Applying autoscale settings for process type %s on %s... "), ptype, appID)
 
 	quit := progress(d.WOut)
 	data := map[string]*api.Autoscale{
@@ -63,7 +64,7 @@ func (d *DryccCmd) AutoscaleSet(appID string, ptype string, minCPU int, maxCPU i
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -74,7 +75,7 @@ func (d *DryccCmd) AutoscaleUnset(appID string, ptype string) error {
 		return err
 	}
 
-	d.Printf("Removing autoscale for process type %s on %s... ", ptype, appID)
+	d.Printf(i18n.T("Removing autoscale for process type %s on %s... "), ptype, appID)
 
 	quit := progress(d.WOut)
 	data := map[string]*api.Autoscale{
@@ -89,6 +90,6 @@ func (d *DryccCmd) AutoscaleUnset(appID string, ptype string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }

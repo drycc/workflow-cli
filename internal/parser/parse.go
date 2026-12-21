@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/drycc/controller-sdk-go/api"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 func parseHeaders(headers []string) ([]*api.KVPair, error) {
@@ -22,7 +23,7 @@ func parseHeaders(headers []string) ([]*api.KVPair, error) {
 func parseHeader(header string) (*api.KVPair, error) {
 	headerParts := strings.SplitN(header, ":", 2)
 	if len(headerParts) != 2 {
-		return nil, fmt.Errorf("could not find separator in header (%s)", header)
+		return nil, fmt.Errorf(i18n.T("could not find separator in header (%s)"), header)
 	}
 	return &api.KVPair{
 		Name:  strings.TrimSpace(headerParts[0]),

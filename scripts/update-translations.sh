@@ -42,9 +42,8 @@ TRANSLATIONS="pkg/i18n/translations"
 WORFLOW_CLI_FILES=()
 WORFLOW_CLI_DEFAULT_LOCATIONS=(
   "cmd"
-  "internal/parser"
-  "internal/commands"
-  "pkg/settings"
+  "internal"
+  "pkg"
 )
 
 generate_pot="false"
@@ -99,7 +98,7 @@ fi
 if [[ "${generate_pot}" == "true" ]]; then
   echo "Extracting strings to POT"
   # shellcheck disable=SC2046
-  go-xgettext -k=i18n.T $(grep -lr "i18n.T" "${WORFLOW_CLI_FILES[@]}") > tmp.pot
+  go-xgettext -k=i18n.T $(grep -lr "i18n.T" "${WORFLOW_CLI_FILES[@]}" | grep -v '_test.go' | grep -v '^pkg/i18n/i18n.go$') > tmp.pot
   perl -pi -e 's/CHARSET/UTF-8/' tmp.pot
   perl -pi -e 's/\\(?!n"\n|")/\\\\/g' tmp.pot
   ensure-temp-dir

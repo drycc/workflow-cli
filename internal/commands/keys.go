@@ -10,6 +10,7 @@ import (
 
 	"github.com/drycc/controller-sdk-go/api"
 	"github.com/drycc/controller-sdk-go/keys"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 	"github.com/drycc/workflow-cli/pkg/settings"
 	"github.com/drycc/workflow-cli/pkg/ssh"
 )
@@ -31,7 +32,7 @@ func (d *DryccCmd) KeysList(results int) error {
 	}
 
 	if len(keys) > 0 {
-		table := d.getDefaultFormatTable([]string{"ID", "KEY"})
+		table := d.getDefaultFormatTable([]string{i18n.T("ID"), i18n.T("KEY")})
 		for _, key := range keys {
 			table.Append([]string{
 				key.ID,
@@ -40,7 +41,7 @@ func (d *DryccCmd) KeysList(results int) error {
 		}
 		table.Render()
 	} else {
-		d.Println("No any key found.")
+		d.Println(i18n.T("No any key found."))
 	}
 	return nil
 }
@@ -52,14 +53,14 @@ func (d *DryccCmd) KeyRemove(keyID string) error {
 		return err
 	}
 
-	d.Printf("Removing %s SSH Key...", keyID)
+	d.Printf(i18n.T("Removing %s SSH Key..."), keyID)
 
 	if err = keys.Delete(s.Client, keyID); d.checkAPICompatibility(s.Client, err) != nil {
 		d.Println()
 		return err
 	}
 
-	d.Println(" done")
+	d.Println(i18n.T(" done"))
 	return nil
 }
 
@@ -103,46 +104,46 @@ func (d *DryccCmd) KeyAdd(name string, keyLocation string) error {
 		key.ID = name
 	}
 
-	d.Printf("Uploading %s to drycc...", filepath.Base(key.Name))
+	d.Printf(i18n.T("Uploading %s to drycc..."), filepath.Base(key.Name))
 
 	if _, err = keys.New(s.Client, key.ID, key.Public); d.checkAPICompatibility(s.Client, err) != nil {
 		d.Println()
 		return err
 	}
 
-	d.Println(" done")
+	d.Println(i18n.T(" done"))
 	return nil
 }
 
 func chooseKey(keys []api.KeyCreateRequest, input io.Reader,
 	wOut io.Writer,
 ) (api.KeyCreateRequest, error) {
-	fmt.Fprintln(wOut, "Found the following SSH public keys:")
+	fmt.Fprintln(wOut, i18n.T("Found the following SSH public keys:"))
 
 	for i, key := range keys {
 		fmt.Fprintf(wOut, "%d) %s %s\n", i+1, filepath.Base(key.Name), key.ID)
 	}
 
-	fmt.Fprintln(wOut, "0) Enter path to pubfile (or use keys:add <key_path>)")
+	fmt.Fprintln(wOut, i18n.T("0) Enter path to pubfile (or use keys:add <key_path>)"))
 
 	var selected string
 
-	fmt.Fprint(wOut, "Which would you like to use with Drycc? ")
+	fmt.Fprint(wOut, i18n.T("Which would you like to use with Drycc? "))
 	fmt.Fscanln(input, &selected)
 
 	numSelected, err := strconv.Atoi(selected)
 	if err != nil {
-		return api.KeyCreateRequest{}, fmt.Errorf("%s is not a valid integer", selected)
+		return api.KeyCreateRequest{}, fmt.Errorf(i18n.T("%s is not a valid integer"), selected)
 	}
 
 	if numSelected < 0 || numSelected > len(keys) {
-		return api.KeyCreateRequest{}, fmt.Errorf("%d is not a valid option", numSelected)
+		return api.KeyCreateRequest{}, fmt.Errorf(i18n.T("%d is not a valid option"), numSelected)
 	}
 
 	if numSelected == 0 {
 		var filename string
 
-		fmt.Fprint(wOut, "Enter the path to the pubkey file: ")
+		fmt.Fprint(wOut, i18n.T("Enter the path to the pubkey file: "))
 		fmt.Fscanln(input, &filename)
 
 		return getKey(filename)
@@ -184,7 +185,7 @@ func getKey(filename string) (api.KeyCreateRequest, error) {
 	backupID := strings.Split(filepath.Base(filename), ".")[0]
 	keyInfo, err := ssh.ParsePubKey(backupID, keyContents)
 	if err != nil {
-		return api.KeyCreateRequest{}, fmt.Errorf("%s is not a valid ssh key", filename)
+		return api.KeyCreateRequest{}, fmt.Errorf(i18n.T("%s is not a valid ssh key"), filename)
 	}
 	return api.KeyCreateRequest{ID: keyInfo.ID, Public: keyInfo.Public, Name: filename}, nil
 }

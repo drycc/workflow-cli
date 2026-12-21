@@ -141,12 +141,12 @@ port number to perform the socket connection on the Container.
 				}
 				parsedHeaders, err := parseHeaders(headers)
 				if err != nil {
-					return fmt.Errorf("could not parse headers: %s", err)
+					return fmt.Errorf(i18n.T("could not parse headers: %s"), err)
 				}
 
 				port, err := strconv.Atoi(args[2])
 				if err != nil {
-					return fmt.Errorf("could not parse port: %s", err)
+					return fmt.Errorf(i18n.T("could not parse port: %s"), err)
 				}
 				probe.HTTPGet = &api.HTTPGetAction{
 					Path:        flags.path,
@@ -161,14 +161,14 @@ port number to perform the socket connection on the Container.
 			case "tcp_socket":
 				port, err := strconv.Atoi(args[2])
 				if err != nil {
-					return fmt.Errorf("could not parse port: %s", err)
+					return fmt.Errorf(i18n.T("could not parse port: %s"), err)
 				}
 
 				probe.TCPSocket = &api.TCPSocketAction{
 					Port: port,
 				}
 			default:
-				return fmt.Errorf("invalid probe type %s, Must be one of: \"http_get\", \"exec\", \"tcp_socket\"", probeType)
+				return fmt.Errorf(i18n.T("invalid probe type %s, Must be one of: \"http_get\", \"exec\", \"tcp_socket\""), probeType)
 			}
 
 			return cmdr.HealthchecksSet(app, healthType, healthchecksFlags.ptype, probe)
@@ -242,7 +242,7 @@ func checkProbeType(probe string) error {
 		}
 	}
 	if !found {
-		return fmt.Errorf("probe type %s is invalid. Must be one of %s", probe, probeTypes)
+		return fmt.Errorf(i18n.T("probe type %s is invalid. Must be one of %s"), probe, probeTypes)
 	}
 	return nil
 }

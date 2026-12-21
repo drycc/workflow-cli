@@ -1,6 +1,7 @@
 package commands
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"sort"
@@ -8,6 +9,7 @@ import (
 	"github.com/drycc/controller-sdk-go/addons"
 	"github.com/drycc/workflow-cli/internal/loader"
 	"github.com/drycc/workflow-cli/pkg/coder"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 	"github.com/drycc/workflow-cli/pkg/settings"
 )
 
@@ -26,9 +28,9 @@ func (d *DryccCmd) AddonsList(appID string, results int) error {
 		return err
 	}
 	if count == 0 {
-		d.Println(fmt.Sprintf("No addons found in %s app.", appID))
+		d.Println(fmt.Sprintf(i18n.T("No addons found in %s app."), appID))
 	} else {
-		table := d.getDefaultFormatTable([]string{"NAME", "KIND", "PLAN"})
+		table := d.getDefaultFormatTable([]string{i18n.T("NAME"), i18n.T("KIND"), i18n.T("PLAN")})
 		for _, instance := range instances {
 			table.Append([]string{instance.Name, instance.Kind, instance.Plan})
 		}
@@ -78,7 +80,7 @@ func (d *DryccCmd) AddonsConnection(appID, name string) error {
 	}
 	sort.Strings(keys)
 
-	table := d.getDefaultFormatTable([]string{"KEY", "VALUE"})
+	table := d.getDefaultFormatTable([]string{i18n.T("KEY"), i18n.T("VALUE")})
 	for _, key := range keys {
 		table.Append([]string{key, fmt.Sprintf("%v", connection[key])})
 	}
@@ -100,19 +102,19 @@ func (d *DryccCmd) AddonsApply(appID, filePath string) error {
 
 	c := &coder.AddonCoder{}
 	if err := c.Decode(tomlData); err != nil {
-		return fmt.Errorf("invalid addon configuration: %w", err)
+		return fmt.Errorf(i18n.T("invalid addon configuration: %w"), err)
 	}
 	if c.Name == "" {
-		return fmt.Errorf("invalid addon configuration: missing name")
+		return errors.New(i18n.T("invalid addon configuration: missing name"))
 	}
 	if c.Request.Kind == "" {
-		return fmt.Errorf("invalid addon configuration: missing kind")
+		return errors.New(i18n.T("invalid addon configuration: missing kind"))
 	}
 	if c.Request.Plan == "" {
-		return fmt.Errorf("invalid addon configuration: missing plan")
+		return errors.New(i18n.T("invalid addon configuration: missing plan"))
 	}
 
-	d.Printf("Applying addon %s to %s... ", c.Name, appID)
+	d.Printf(i18n.T("Applying addon %s to %s... "), c.Name, appID)
 
 	quit := progress(d.WOut)
 	_, err = addons.Upsert(s.Client, appID, c.Name, c.Request)
@@ -122,7 +124,7 @@ func (d *DryccCmd) AddonsApply(appID, filePath string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -132,7 +134,7 @@ func (d *DryccCmd) AddonsRemove(appID, name string) error {
 	if err != nil {
 		return err
 	}
-	d.Printf("Removing addon %s from %s... ", name, appID)
+	d.Printf(i18n.T("Removing addon %s from %s... "), name, appID)
 
 	quit := progress(d.WOut)
 	err = addons.Delete(s.Client, appID, name)
@@ -142,7 +144,7 @@ func (d *DryccCmd) AddonsRemove(appID, name string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -161,9 +163,9 @@ func (d *DryccCmd) AddonsClassesList(results int) error {
 		return err
 	}
 	if count == 0 {
-		d.Println("No addon classes found.")
+		d.Println(i18n.T("No addon classes found."))
 	} else {
-		table := d.getDefaultFormatTable([]string{"NAME", "KIND", "DESCRIPTION"})
+		table := d.getDefaultFormatTable([]string{i18n.T("NAME"), i18n.T("KIND"), i18n.T("DESCRIPTION")})
 		for _, class := range classes {
 			table.Append([]string{class.Name, class.Kind, class.Description})
 		}

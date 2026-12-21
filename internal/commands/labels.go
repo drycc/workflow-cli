@@ -7,6 +7,7 @@ import (
 	"github.com/drycc/controller-sdk-go/api"
 	"github.com/drycc/controller-sdk-go/appsettings"
 	"github.com/drycc/workflow-cli/internal/loader"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 // LabelsList list app's labels
@@ -22,9 +23,9 @@ func (d *DryccCmd) LabelsList(appID string) error {
 	}
 
 	if len(appSettings.Label) == 0 {
-		d.Println(fmt.Sprintf("No labels found in %s app.", appID))
+		d.Println(fmt.Sprintf(i18n.T("No labels found in %s app."), appID))
 	} else {
-		table := d.getDefaultFormatTable([]string{"KEY", "VALUE"})
+		table := d.getDefaultFormatTable([]string{i18n.T("KEY"), i18n.T("VALUE")})
 		for _, key := range *sortKeys(appSettings.Label) {
 			table.Append([]string{
 				key,
@@ -49,7 +50,7 @@ func (d *DryccCmd) LabelsSet(appID string, labels []string) error {
 		return err
 	}
 
-	d.Printf("Applying labels on %s... ", appID)
+	d.Printf(i18n.T("Applying labels on %s... "), appID)
 
 	quit := progress(d.WOut)
 
@@ -62,7 +63,7 @@ func (d *DryccCmd) LabelsSet(appID string, labels []string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -79,7 +80,7 @@ func (d *DryccCmd) LabelsUnset(appID string, labels []string) error {
 		labelsMap[label] = nil
 	}
 
-	d.Printf("Removing labels on %s... ", appID)
+	d.Printf(i18n.T("Removing labels on %s... "), appID)
 
 	quit := progress(d.WOut)
 
@@ -92,7 +93,7 @@ func (d *DryccCmd) LabelsUnset(appID string, labels []string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -115,8 +116,8 @@ func parseLabel(label string) (string, string, error) {
 	parts := strings.Split(label, "=")
 
 	if len(parts) != 2 || parts[0] == "" || parts[1] == "" {
-		return "", "", fmt.Errorf(`%s is invalid, Must be in format key=value
-Examples: git_repo=https://github.com/drycc/workflow team=frontend`, label)
+		return "", "", fmt.Errorf(i18n.T(`%s is invalid, Must be in format key=value
+Examples: git_repo=https://github.com/drycc/workflow team=frontend`), label)
 	}
 
 	return parts[0], parts[1], nil

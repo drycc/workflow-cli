@@ -1,7 +1,7 @@
 package parser
 
 import (
-	"fmt"
+	"errors"
 
 	"github.com/drycc/workflow-cli/internal/commands"
 	"github.com/drycc/workflow-cli/internal/completion"
@@ -192,7 +192,7 @@ func workspacesUpdate(cmdr *commands.DryccCmd) *cobra.Command {
 				alerts = &v
 			}
 			if flags.role == "" && alerts == nil {
-				return fmt.Errorf("at least one of --role or --alerts must be specified")
+				return errors.New(i18n.T("at least one of --role or --alerts must be specified"))
 			}
 			return cmdr.WorkspacesUpdate(args[0], args[1], flags.role, alerts)
 		},

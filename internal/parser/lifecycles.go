@@ -124,12 +124,12 @@ duration in seconds to wait.
 				}
 				parsedHeaders, err := parseHeaders(headers)
 				if err != nil {
-					return fmt.Errorf("could not parse headers: %s", err)
+					return fmt.Errorf(i18n.T("could not parse headers: %s"), err)
 				}
 
 				port, err := strconv.Atoi(args[2])
 				if err != nil {
-					return fmt.Errorf("could not parse port: %s", err)
+					return fmt.Errorf(i18n.T("could not parse port: %s"), err)
 				}
 				lifecycleHandler.HTTPGet = &api.HTTPGetAction{
 					Path:        flags.path,
@@ -144,7 +144,7 @@ duration in seconds to wait.
 			case "sleep":
 				seconds, err := strconv.Atoi(args[2])
 				if err != nil {
-					return fmt.Errorf("could not parse sleep duration: %s", err)
+					return fmt.Errorf(i18n.T("could not parse sleep duration: %s"), err)
 				}
 				lifecycleHandler.Sleep = &api.SleepAction{
 					Seconds: seconds,
@@ -152,14 +152,14 @@ duration in seconds to wait.
 			case "tcp_socket":
 				port, err := strconv.Atoi(args[2])
 				if err != nil {
-					return fmt.Errorf("could not parse port: %s", err)
+					return fmt.Errorf(i18n.T("could not parse port: %s"), err)
 				}
 
 				lifecycleHandler.TCPSocket = &api.TCPSocketAction{
 					Port: port,
 				}
 			default:
-				return fmt.Errorf("invalid action type %s, Must be one of: \"http_get\", \"sleep\", \"exec\", \"tcp_socket\"", action)
+				return fmt.Errorf(i18n.T("invalid action type %s, Must be one of: \"http_get\", \"sleep\", \"exec\", \"tcp_socket\""), action)
 			}
 			handler := args[0]
 			lifecycle := &api.Lifecycle{StopSignal: flags.stopSignal}
@@ -169,7 +169,7 @@ duration in seconds to wait.
 			case "pre_stop":
 				lifecycle.PreStop = &lifecycleHandler
 			default:
-				return fmt.Errorf("lifecycle handler %s is invalid. Must be one of 'post_start' or 'pre_stop'", handler)
+				return fmt.Errorf(i18n.T("lifecycle handler %s is invalid. Must be one of 'post_start' or 'pre_stop'"), handler)
 			}
 
 			return cmdr.LifecyclesSet(app, flags.ptype, lifecycle)
@@ -231,6 +231,6 @@ func checkLifecycleHandlerType(lifecycleHandlerType string) error {
 	case "post_start", "pre_stop":
 		return nil
 	default:
-		return fmt.Errorf("lifecycle handler type %s is invalid. Must be one of 'post_start' or 'pre_stop'", lifecycleHandlerType)
+		return fmt.Errorf(i18n.T("lifecycle handler type %s is invalid. Must be one of 'post_start' or 'pre_stop'"), lifecycleHandlerType)
 	}
 }

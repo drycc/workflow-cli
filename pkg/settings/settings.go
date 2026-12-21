@@ -2,12 +2,14 @@ package settings
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
 	"strconv"
 
 	drycc "github.com/drycc/controller-sdk-go"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 	"github.com/drycc/workflow-cli/version"
 )
 
@@ -50,8 +52,8 @@ func Load(cf string) (*Settings, error) {
 
 	if _, err := os.Stat(filename); err != nil {
 		if os.IsNotExist(err) {
-			return nil, fmt.Errorf(`client configuration file not found at: %s
-Are you logged in? Use 'drycc login' or 'drycc register' to get started`, filename)
+			return nil, fmt.Errorf(i18n.T(`client configuration file not found at: %s
+Are you logged in? Use 'drycc login' or 'drycc register' to get started`), filename)
 		}
 
 		return nil, err
@@ -98,14 +100,14 @@ Are you logged in? Use 'drycc login' or 'drycc register' to get started`, filena
 
 func loadEnvironment(token, endpoint string) (*Settings, error) {
 	if token == "" || endpoint == "" {
-		return nil, fmt.Errorf("DRYCC_TOKEN and DRYCC_ENDPOINT must both be set and non-empty")
+		return nil, errors.New(i18n.T("DRYCC_TOKEN and DRYCC_ENDPOINT must both be set and non-empty"))
 	}
 
 	verifySSL := true
 	if value, ok := os.LookupEnv("DRYCC_SSL_VERIFY"); ok {
 		parsed, err := strconv.ParseBool(value)
 		if err != nil {
-			return nil, fmt.Errorf("invalid DRYCC_SSL_VERIFY value %q: %w", value, err)
+			return nil, fmt.Errorf(i18n.T("invalid DRYCC_SSL_VERIFY value %q: %w"), value, err)
 		}
 		verifySSL = parsed
 	}
@@ -114,7 +116,7 @@ func loadEnvironment(token, endpoint string) (*Settings, error) {
 	if value, ok := os.LookupEnv("DRYCC_RESPONSE_LIMIT"); ok {
 		parsed, err := strconv.Atoi(value)
 		if err != nil {
-			return nil, fmt.Errorf("invalid DRYCC_RESPONSE_LIMIT value %q: %w", value, err)
+			return nil, fmt.Errorf(i18n.T("invalid DRYCC_RESPONSE_LIMIT value %q: %w"), value, err)
 		}
 		limit = parsed
 	}
@@ -126,7 +128,7 @@ func loadEnvironment(token, endpoint string) (*Settings, error) {
 	caCert := os.Getenv("DRYCC_CA_CERT")
 	if caCert != "" {
 		if err := client.SetCACertFile(caCert); err != nil {
-			return nil, fmt.Errorf("DRYCC_CA_CERT: %w", err)
+			return nil, fmt.Errorf(i18n.T("DRYCC_CA_CERT: %w"), err)
 		}
 	}
 	client.UserAgent = UserAgent
@@ -144,7 +146,7 @@ func loadEnvironment(token, endpoint string) (*Settings, error) {
 // Save settings to a file
 func (s *Settings) Save(cf string) (string, error) {
 	if s.readOnly {
-		return "", fmt.Errorf("environment settings are read-only; set DRYCC_WORKSPACE to change the workspace")
+		return "", errors.New(i18n.T("environment settings are read-only; set DRYCC_WORKSPACE to change the workspace"))
 	}
 
 	controller, _ := NormalizeControllerURL(s.Client.ControllerURL.String())

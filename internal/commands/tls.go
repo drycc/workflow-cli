@@ -5,6 +5,7 @@ import (
 
 	"github.com/drycc/controller-sdk-go/tls"
 	"github.com/drycc/workflow-cli/internal/loader"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 // TLSInfo prints info about the TLS settings for the given app.
@@ -19,24 +20,24 @@ func (d *DryccCmd) TLSInfo(appID string) error {
 		return err
 	}
 	table := d.getDefaultFormatTable([]string{})
-	table.Append([]string{"UUID:", tls.UUID})
-	table.Append([]string{"CertsAuto:", fmt.Sprintf("%v", tls.CertsAutoEnabled != nil && *(tls.CertsAutoEnabled))})
-	table.Append([]string{"HTTPSEnforced:", fmt.Sprintf("%v", tls.HTTPSEnforced != nil && *(tls.HTTPSEnforced))})
+	table.Append([]string{i18n.T("UUID:"), tls.UUID})
+	table.Append([]string{i18n.T("CertsAuto:"), fmt.Sprintf("%v", tls.CertsAutoEnabled != nil && *(tls.CertsAutoEnabled))})
+	table.Append([]string{i18n.T("HTTPSEnforced:"), fmt.Sprintf("%v", tls.HTTPSEnforced != nil && *(tls.HTTPSEnforced))})
 	// Issuer
-	table.Append([]string{"Issuer:", ""})
+	table.Append([]string{i18n.T("Issuer:"), ""})
 	if tls.Issuer != nil {
-		table.Append([]string{"", "Email:", safeGetString(tls.Issuer.Email)})
-		table.Append([]string{"", "Server:", safeGetString(tls.Issuer.Server)})
+		table.Append([]string{"", i18n.T("Email:"), safeGetString(tls.Issuer.Email)})
+		table.Append([]string{"", i18n.T("Server:"), safeGetString(tls.Issuer.Server)})
 	}
 	// Events
-	table.Append([]string{"Events:", ""})
+	table.Append([]string{i18n.T("Events:"), ""})
 	for _, event := range tls.Events {
-		table.Append([]string{"", "Name:", event["name"]})
-		table.Append([]string{"", "Kind:", event["kind"]})
-		table.Append([]string{"", "Time:", event["time"]})
-		table.Append([]string{"", "Type:", event["type"]})
-		table.Append([]string{"", "Status:", event["status"]})
-		table.Append([]string{"", "Message:", d.wrapString(event["message"])})
+		table.Append([]string{"", i18n.T("Name:"), event["name"]})
+		table.Append([]string{"", i18n.T("Kind:"), event["kind"]})
+		table.Append([]string{"", i18n.T("Time:"), event["time"]})
+		table.Append([]string{"", i18n.T("Type:"), event["type"]})
+		table.Append([]string{"", i18n.T("Status:"), event["status"]})
+		table.Append([]string{"", i18n.T("Message:"), d.wrapString(event["message"])})
 		table.Append([]string{""})
 	}
 	table.Render()
@@ -50,7 +51,7 @@ func (d *DryccCmd) TLSForceEnable(appID string) error {
 		return err
 	}
 
-	d.Printf("Enabling https-only requests for %s... ", appID)
+	d.Printf(i18n.T("Enabling https-only requests for %s... "), appID)
 
 	quit := progress(d.WOut)
 	_, err = tls.EnableHTTPSEnforced(s.Client, appID)
@@ -60,7 +61,7 @@ func (d *DryccCmd) TLSForceEnable(appID string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -71,7 +72,7 @@ func (d *DryccCmd) TLSForceDisable(appID string) error {
 		return err
 	}
 
-	d.Printf("Disabling https-only requests for %s... ", appID)
+	d.Printf(i18n.T("Disabling https-only requests for %s... "), appID)
 
 	quit := progress(d.WOut)
 	_, err = tls.DisableHTTPSEnforced(s.Client, appID)
@@ -81,7 +82,7 @@ func (d *DryccCmd) TLSForceDisable(appID string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -92,7 +93,7 @@ func (d *DryccCmd) TLSAutoEnable(appID string) error {
 		return err
 	}
 
-	d.Printf("Enabling certs-auto requests for %s... ", appID)
+	d.Printf(i18n.T("Enabling certs-auto requests for %s... "), appID)
 
 	quit := progress(d.WOut)
 	_, err = tls.EnableCertsAutoEnabled(s.Client, appID)
@@ -102,7 +103,7 @@ func (d *DryccCmd) TLSAutoEnable(appID string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -113,7 +114,7 @@ func (d *DryccCmd) TLSAutoDisable(appID string) error {
 		return err
 	}
 
-	d.Printf("Disabling certs-auto requests for %s... ", appID)
+	d.Printf(i18n.T("Disabling certs-auto requests for %s... "), appID)
 
 	quit := progress(d.WOut)
 	_, err = tls.DisableCertsAutoEnabled(s.Client, appID)
@@ -123,7 +124,7 @@ func (d *DryccCmd) TLSAutoDisable(appID string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -134,7 +135,7 @@ func (d *DryccCmd) TLSAutoIssuer(appID string, email string, server string, keyI
 		return err
 	}
 
-	d.Printf("Adding issuer requests for %s... ", appID)
+	d.Printf(i18n.T("Adding issuer requests for %s... "), appID)
 
 	quit := progress(d.WOut)
 	_, err = tls.AddCertsIssuer(s.Client, appID, email, server, keyID, keySecret)
@@ -144,6 +145,6 @@ func (d *DryccCmd) TLSAutoIssuer(appID string, email string, server string, keyI
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }

@@ -5,11 +5,7 @@ import (
 
 	"github.com/drycc/workflow-cli/internal/loader"
 	"github.com/drycc/workflow-cli/pkg/git"
-)
-
-const (
-	remoteCreationMsg = "Git remote %s successfully created for app %s.\n"
-	remoteDeletionMsg = "Git remotes for app %s removed.\n"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 // GitRemote creates a git remote for a drycc app.
@@ -27,7 +23,7 @@ func (d *DryccCmd) GitRemote(appID, remote string, force bool) error {
 			if err != nil {
 				return err
 			}
-			d.Printf(remoteCreationMsg, remote, appID)
+			d.Printf(i18n.T("Git remote %s successfully created for app %s.\n"), remote, appID)
 			return nil
 		}
 
@@ -37,12 +33,12 @@ func (d *DryccCmd) GitRemote(appID, remote string, force bool) error {
 	expectedURL := git.RepositoryURL(s.Client.ControllerURL.Host, appID)
 
 	if remoteURL == expectedURL {
-		d.Printf("Remote %s already exists and is correctly configured for app %s.\n", remote, appID)
+		d.Printf(i18n.T("Remote %s already exists and is correctly configured for app %s.\n"), remote, appID)
 		return nil
 	}
 
 	if force {
-		d.Printf("Deleting git remote %s.\n", remote)
+		d.Printf(i18n.T("Deleting git remote %s.\n"), remote)
 		err := git.DeleteRemote(git.DefaultCmd, remote)
 		if err != nil {
 			return err
@@ -51,15 +47,11 @@ func (d *DryccCmd) GitRemote(appID, remote string, force bool) error {
 		if err != nil {
 			return err
 		}
-		d.Printf(remoteCreationMsg, remote, appID)
+		d.Printf(i18n.T("Git remote %s successfully created for app %s.\n"), remote, appID)
 		return nil
 	}
 
-	msg := "Remote %s already exists, please run 'drycc git remote -f' to overwrite\n"
-	msg += "Existing remote URL: %s\n"
-	msg += "When forced, will overwrite with: %s"
-
-	return fmt.Errorf(msg, remote, remoteURL, expectedURL)
+	return fmt.Errorf(i18n.T("Remote %s already exists, please run 'drycc git remote -f' to overwrite\nExisting remote URL: %s\nWhen forced, will overwrite with: %s"), remote, remoteURL, expectedURL)
 }
 
 // GitRemove removes a application git remote from a repository
@@ -74,6 +66,6 @@ func (d *DryccCmd) GitRemove(appID string) error {
 		return err
 	}
 
-	d.Printf(remoteDeletionMsg, appID)
+	d.Printf(i18n.T("Git remotes for app %s removed.\n"), appID)
 	return nil
 }

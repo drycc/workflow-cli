@@ -2,6 +2,7 @@ package commands
 
 import (
 	drycc "github.com/drycc/controller-sdk-go"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 	"github.com/drycc/workflow-cli/pkg/settings"
 	"github.com/drycc/workflow-cli/version"
 )
@@ -13,8 +14,8 @@ func (d *DryccCmd) Version(all bool) error {
 		return nil
 	}
 
-	d.Printf("Workflow CLI Version:            %s\n", version.Version)
-	d.Printf("Workflow CLI API Version:        %s\n", drycc.APIVersion)
+	d.Printf(i18n.T("Workflow CLI Version:            %s\n"), version.Version)
+	d.Printf(i18n.T("Workflow CLI API Version:        %s\n"), drycc.APIVersion)
 
 	s, err := settings.Load(d.ConfigFile)
 	if err != nil {
@@ -28,6 +29,6 @@ func (d *DryccCmd) Version(all bool) error {
 		return err
 	}
 
-	d.Printf("Workflow Controller API Version: %s\n", s.Client.ControllerAPIVersion)
+	d.Printf(i18n.T("Workflow Controller API Version: %s\n"), s.Client.ControllerAPIVersion)
 	return nil
 }

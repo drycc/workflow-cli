@@ -7,6 +7,7 @@ import (
 	"github.com/drycc/controller-sdk-go/api"
 	"github.com/drycc/controller-sdk-go/config"
 	"github.com/drycc/workflow-cli/internal/loader"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 // TimeoutsList lists an app's timeouts.
@@ -22,9 +23,9 @@ func (d *DryccCmd) TimeoutsList(appID string, version int) error {
 	}
 
 	if len(config.Timeout) == 0 {
-		d.Println("Default (30 sec) or controlled by drycc controller.")
+		d.Println(i18n.T("Default (30 sec) or controlled by drycc controller."))
 	} else {
-		table := d.getDefaultFormatTable([]string{"PTYPE", "TIMEOUT"})
+		table := d.getDefaultFormatTable([]string{i18n.T("PTYPE"), i18n.T("TIMEOUT")})
 		for _, key := range *sortKeys(config.Timeout) {
 			table.Append([]string{
 				key,
@@ -49,7 +50,7 @@ func (d *DryccCmd) TimeoutsSet(appID string, timeouts []string) error {
 		return err
 	}
 
-	d.Print("Applying timeouts... ")
+	d.Print(i18n.T("Applying timeouts... "))
 
 	quit := progress(d.WOut)
 	configObj := api.Config{}
@@ -63,7 +64,7 @@ func (d *DryccCmd) TimeoutsSet(appID string, timeouts []string) error {
 		return err
 	}
 
-	d.Print("done\n\n")
+	d.Print(i18n.T("done\n\n"))
 
 	return d.TimeoutsList(appID, -1)
 }
@@ -75,7 +76,7 @@ func (d *DryccCmd) TimeoutsUnset(appID string, timeouts []string) error {
 		return err
 	}
 
-	d.Print("Applying timeouts... ")
+	d.Print(i18n.T("Applying timeouts... "))
 
 	quit := progress(d.WOut)
 
@@ -96,7 +97,7 @@ func (d *DryccCmd) TimeoutsUnset(appID string, timeouts []string) error {
 		return err
 	}
 
-	d.Print("done\n\n")
+	d.Print(i18n.T("done\n\n"))
 
 	return d.TimeoutsList(appID, -1)
 }
@@ -120,8 +121,8 @@ func parseTimeout(timeout string) (string, string, error) {
 	regex := regexp.MustCompile("^([a-z0-9]+(?:-[a-z0-9]+)*)=([0-9]+)$")
 
 	if !regex.MatchString(timeout) {
-		return "", "", fmt.Errorf(`%s doesn't fit format type=#
-Examples: web=30 worker=300`, timeout)
+		return "", "", fmt.Errorf(i18n.T(`%s doesn't fit format type=#
+Examples: web=30 worker=300`), timeout)
 	}
 
 	capture := regex.FindStringSubmatch(timeout)

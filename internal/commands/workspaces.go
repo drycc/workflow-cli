@@ -6,6 +6,7 @@ import (
 	"github.com/drycc/controller-sdk-go/workspaces"
 	"github.com/drycc/controller-sdk-go/workspaces/invitations"
 	"github.com/drycc/controller-sdk-go/workspaces/members"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 	"github.com/drycc/workflow-cli/pkg/settings"
 )
 
@@ -25,7 +26,7 @@ func (d *DryccCmd) WorkspacesList(results int) error {
 		return err
 	}
 	if count > 0 {
-		table := d.getDefaultFormatTable([]string{"NAME", "EMAIL", "CREATED", "UPDATED"})
+		table := d.getDefaultFormatTable([]string{i18n.T("NAME"), i18n.T("EMAIL"), i18n.T("CREATED"), i18n.T("UPDATED")})
 		for _, ws := range wkspaces {
 			table.Append([]string{
 				ws.ID,
@@ -36,7 +37,7 @@ func (d *DryccCmd) WorkspacesList(results int) error {
 		}
 		table.Render()
 	} else {
-		d.Println("No workspaces found.")
+		d.Println(i18n.T("No workspaces found."))
 	}
 	return nil
 }
@@ -48,7 +49,7 @@ func (d *DryccCmd) WorkspacesCreate(name, email string) error {
 		return err
 	}
 
-	d.Print("Creating Workspace... ")
+	d.Print(i18n.T("Creating Workspace... "))
 	quit := progress(d.WOut)
 	ws, err := workspaces.Create(s.Client, name, email)
 	quit <- true
@@ -57,7 +58,7 @@ func (d *DryccCmd) WorkspacesCreate(name, email string) error {
 		return err
 	}
 
-	d.Printf("done, created %s\n", ws.ID)
+	d.Printf(i18n.T("done, created %s\n"), ws.ID)
 	return nil
 }
 
@@ -74,10 +75,10 @@ func (d *DryccCmd) WorkspacesInfo(name string, results int) error {
 	}
 
 	table := d.getDefaultFormatTable([]string{})
-	table.Append([]string{"Name:", ws.ID})
-	table.Append([]string{"Email:", ws.Email})
-	table.Append([]string{"Created:", d.formatTime(ws.Created)})
-	table.Append([]string{"Updated:", d.formatTime(ws.Updated)})
+	table.Append([]string{i18n.T("Name:"), ws.ID})
+	table.Append([]string{i18n.T("Email:"), ws.Email})
+	table.Append([]string{i18n.T("Created:"), d.formatTime(ws.Created)})
+	table.Append([]string{i18n.T("Updated:"), d.formatTime(ws.Updated)})
 
 	if results == defaultLimit {
 		results = s.Limit
@@ -89,18 +90,18 @@ func (d *DryccCmd) WorkspacesInfo(name string, results int) error {
 		return err
 	}
 	if len(mems) > 0 {
-		table.Append([]string{"Members:"})
+		table.Append([]string{i18n.T("Members:")})
 		for index, m := range mems {
-			table.Append([]string{"", "User:", m.User})
-			table.Append([]string{"", "Email:", m.Email})
-			table.Append([]string{"", "Role:", m.Role})
-			table.Append([]string{"", "Alerts:", fmt.Sprintf("%v", m.Alerts)})
+			table.Append([]string{"", i18n.T("User:"), m.User})
+			table.Append([]string{"", i18n.T("Email:"), m.Email})
+			table.Append([]string{"", i18n.T("Role:"), m.Role})
+			table.Append([]string{"", i18n.T("Alerts:"), fmt.Sprintf("%v", m.Alerts)})
 			if len(mems) > index+1 {
 				table.Append([]string{""})
 			}
 		}
 	} else {
-		table.Append([]string{"Members:", safeGetString("")})
+		table.Append([]string{i18n.T("Members:"), safeGetString("")})
 	}
 
 	table.Render()
@@ -115,20 +116,20 @@ func (d *DryccCmd) WorkspacesDelete(name, confirm string) error {
 	}
 
 	if confirm == "" {
-		d.Printf(` !    WARNING: Potentially Destructive Action
+		d.Printf(i18n.T(` !    WARNING: Potentially Destructive Action
  !    This command will destroy the workspace: %s
  !    To proceed, type "%s" or re-run this command with --confirm=%s
 
-> `, name, name, name)
+> `), name, name, name)
 
 		fmt.Scanln(&confirm)
 	}
 
 	if confirm != name {
-		return fmt.Errorf("workspace %s does not match confirm %s, aborting", name, confirm)
+		return fmt.Errorf(i18n.T("workspace %s does not match confirm %s, aborting"), name, confirm)
 	}
 
-	d.Printf("Destroying %s... ", name)
+	d.Printf(i18n.T("Destroying %s... "), name)
 	quit := progress(d.WOut)
 	err = workspaces.Delete(s.Client, name)
 	quit <- true
@@ -137,7 +138,7 @@ func (d *DryccCmd) WorkspacesDelete(name, confirm string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -148,7 +149,7 @@ func (d *DryccCmd) WorkspacesInvite(workspace, email string) error {
 		return err
 	}
 
-	d.Printf("Inviting %s to %s... ", email, workspace)
+	d.Printf(i18n.T("Inviting %s to %s... "), email, workspace)
 	quit := progress(d.WOut)
 	_, err = invitations.Create(s.Client, workspace, email)
 	quit <- true
@@ -157,7 +158,7 @@ func (d *DryccCmd) WorkspacesInvite(workspace, email string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -168,7 +169,7 @@ func (d *DryccCmd) WorkspacesRemove(workspace, username string) error {
 		return err
 	}
 
-	d.Printf("Removing %s from %s... ", username, workspace)
+	d.Printf(i18n.T("Removing %s from %s... "), username, workspace)
 	quit := progress(d.WOut)
 	err = members.Delete(s.Client, workspace, username)
 	quit <- true
@@ -177,7 +178,7 @@ func (d *DryccCmd) WorkspacesRemove(workspace, username string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -188,7 +189,7 @@ func (d *DryccCmd) WorkspacesUpdate(workspace, username, role string, alerts *bo
 		return err
 	}
 
-	d.Printf("Updating %s in %s... ", username, workspace)
+	d.Printf(i18n.T("Updating %s in %s... "), username, workspace)
 	quit := progress(d.WOut)
 	member, err := members.Update(s.Client, workspace, username, role, alerts)
 	quit <- true
@@ -197,7 +198,7 @@ func (d *DryccCmd) WorkspacesUpdate(workspace, username, role string, alerts *bo
 		return err
 	}
 
-	d.Printf("done, %s is now role=%s alerts=%v in %s\n", member.User, member.Role, member.Alerts, workspace)
+	d.Printf(i18n.T("done, %s is now role=%s alerts=%v in %s\n"), member.User, member.Role, member.Alerts, workspace)
 	return nil
 }
 
@@ -220,7 +221,7 @@ func (d *DryccCmd) WorkspacesSwitch(name string) error {
 		return err
 	}
 
-	d.Printf("Switched to workspace %s\n", name)
-	d.Printf("Configuration file written to %s\n", filename)
+	d.Printf(i18n.T("Switched to workspace %s\n"), name)
+	d.Printf(i18n.T("Configuration file written to %s\n"), filename)
 	return nil
 }

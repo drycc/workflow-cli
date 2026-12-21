@@ -95,15 +95,31 @@ it in the interface is the #1 missed step.
   prose and identifiers (`addons`, `AddonInstance`, `AddonClass`). Keep it.
 
 ### i18n — every user-facing string goes through `i18n.T()`
-All `Short`/`Long`/flag descriptions/`<name>` arg descriptions must be wrapped:
+All `Short`/`Long`/flag descriptions/`<name>` arg descriptions and every runtime
+string a user can see must be wrapped: errors (`fmt.Errorf`/`errors.New`),
+`d.Print*` output, progress/success messages, prompts, table headers and detail
+row labels. Keep one complete format string per message (including `%s`/`%w`
+order) and apply arguments outside the translation:
 ```go
 Short: i18n.T("Show connection details for an addon"),
+return fmt.Errorf(i18n.T("failed to write Procfile: %w"), err)
+d.Printf(i18n.T("No addons found in %s app.\n"), appID)
+table := d.getDefaultFormatTable([]string{i18n.T("NAME"), i18n.T("VALUE")})
 ```
-After adding/changing strings, regenerate catalogs:
+Not translated: cobra `Use` syntax, `Example` command lines, flag names, API
+paths, `key=value`/`type=#unit` machine formats and technical identifiers
+(`http_get`, `post_start`, env var names). Never call `i18n.T` from a
+package-level var/const (it loads the locale before `main`/`TestMain`); use a
+function or translate at the call site.
+
+Catalogs live in `pkg/i18n/translations/drycc/{en_US,zh_CN}`; `en_US` must stay
+an exact mirror of the msgid (tests assert English output), and zh_CN must have
+no empty msgstr. After adding/changing strings, regenerate catalogs:
 ```bash
 export PATH="$PATH:$(go env GOPATH)/bin"   # go-xgettext lives here
 go install github.com/gosexy/gettext/go-xgettext@latest   # one-time
 bash scripts/update-translations.sh -xkg     # extract + fix .po + build .mo
+go test ./internal/i18ncheck                 # coverage gate (also runs in go test ./...)
 ```
 Then translate the new `msgstr ""` entries in
 `pkg/i18n/translations/drycc/zh_CN/LC_MESSAGES/cli.po` (English is the source —

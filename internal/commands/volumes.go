@@ -12,6 +12,7 @@ import (
 	"github.com/drycc/controller-sdk-go/volumes"
 	"github.com/drycc/workflow-cli/internal/loader"
 	"github.com/drycc/workflow-cli/pkg/coder"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 // VolumesList list volumes in the application
@@ -30,7 +31,7 @@ func (d *DryccCmd) VolumesList(appID string, results int) error {
 	}
 
 	if count == 0 {
-		d.Println("Could not find any volume.")
+		d.Println(i18n.T("Could not find any volume."))
 	} else {
 		printVolumes(d, volumes)
 	}
@@ -49,25 +50,25 @@ func (d *DryccCmd) VolumesInfo(appID, name string) error {
 		return err
 	}
 	table := d.getDefaultFormatTable([]string{})
-	table.Append([]string{"UUID:", volume.UUID})
-	table.Append([]string{"Name:", volume.Name})
-	table.Append([]string{"Type:", volume.Type})
+	table.Append([]string{i18n.T("UUID:"), volume.UUID})
+	table.Append([]string{i18n.T("Name:"), volume.Name})
+	table.Append([]string{i18n.T("Type:"), volume.Type})
 	// table append path
-	table.Append([]string{"Path:"})
+	table.Append([]string{i18n.T("Path:")})
 	path, err := coder.MarshalTOML(volume.Path)
 	if err != nil {
 		return err
 	}
 	table.Append([]string{"", string(path)})
 	// table append parameters
-	table.Append([]string{"Parameters:"})
+	table.Append([]string{i18n.T("Parameters:")})
 	parameters, err := coder.MarshalTOML(volume.Parameters)
 	if err != nil {
 		return err
 	}
 	table.Append([]string{"", string(parameters)})
-	table.Append([]string{"Created: ", d.formatTime(volume.Created)})
-	table.Append([]string{"Updated: ", d.formatTime(volume.Updated)})
+	table.Append([]string{i18n.T("Created: "), d.formatTime(volume.Created)})
+	table.Append([]string{i18n.T("Updated: "), d.formatTime(volume.Updated)})
 	table.Render()
 	return nil
 }
@@ -80,11 +81,11 @@ func (d *DryccCmd) VolumesCreate(appID, name, vType, size string, parameters map
 	}
 	regex := regexp.MustCompile("^([1-9][0-9]*[gG])$")
 	if !regex.MatchString(size) {
-		return fmt.Errorf(`%s doesn't fit format #unit
-Examples: 2G 2g`, size)
+		return fmt.Errorf(i18n.T(`%s doesn't fit format #unit
+Examples: 2G 2g`), size)
 	}
 
-	d.Printf("Creating %s to %s... ", name, appID)
+	d.Printf(i18n.T("Creating %s to %s... "), name, appID)
 
 	quit := progress(d.WOut)
 	volume := api.Volume{
@@ -100,7 +101,7 @@ Examples: 2G 2g`, size)
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -112,11 +113,11 @@ func (d *DryccCmd) VolumesExpand(appID, name, size string) error {
 	}
 	regex := regexp.MustCompile("^([1-9][0-9]*[gG])$")
 	if !regex.MatchString(size) {
-		return fmt.Errorf(`%s doesn't fit format #unit
-Examples: 2G 2g`, size)
+		return fmt.Errorf(i18n.T(`%s doesn't fit format #unit
+Examples: 2G 2g`), size)
 	}
 
-	d.Printf("Expand %s to %s... ", name, appID)
+	d.Printf(i18n.T("Expand %s to %s... "), name, appID)
 
 	quit := progress(d.WOut)
 	volume := api.Volume{
@@ -130,7 +131,7 @@ Examples: 2G 2g`, size)
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -141,7 +142,7 @@ func (d *DryccCmd) VolumesDelete(appID, name string) error {
 		return err
 	}
 
-	d.Printf("Deleting %s from %s... ", name, appID)
+	d.Printf(i18n.T("Deleting %s from %s... "), name, appID)
 
 	quit := progress(d.WOut)
 	err = volumes.Delete(s.Client, appID, name)
@@ -151,7 +152,7 @@ func (d *DryccCmd) VolumesDelete(appID, name string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -164,7 +165,7 @@ func (d *DryccCmd) VolumesServe(appID, name string) error {
 	parent, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
-	d.Print("Starting WebDAV file access service ")
+	d.Print(i18n.T("Starting WebDAV file access service "))
 	quit := progress(d.WOut)
 	ctx, filer, err := volumes.Serve(parent, s.Client, appID, name)
 	quit <- true
@@ -175,15 +176,15 @@ func (d *DryccCmd) VolumesServe(appID, name string) error {
 
 	d.Print("\n\n")
 	table := d.getDefaultFormatTable([]string{})
-	table.Append([]string{"Endpoint:", filer["endpoint"]})
-	table.Append([]string{"Username:", filer["username"]})
-	table.Append([]string{"Password:", filer["password"]})
+	table.Append([]string{i18n.T("Endpoint:"), filer["endpoint"]})
+	table.Append([]string{i18n.T("Username:"), filer["username"]})
+	table.Append([]string{i18n.T("Password:"), filer["password"]})
 	table.Render()
 	d.Print("\n")
 
 	signalChan := make(chan os.Signal, 1)
 	signal.Notify(signalChan, os.Interrupt)
-	d.Printf("WebDAV service for volume %s is running. Press Ctrl+C to stop.\n", name)
+	d.Printf(i18n.T("WebDAV service for volume %s is running. Press Ctrl+C to stop.\n"), name)
 	for {
 		select {
 		case <-signalChan:
@@ -208,7 +209,7 @@ func (d *DryccCmd) VolumesMount(appID string, name string, volumeVars []string) 
 		return err
 	}
 
-	d.Print("Mounting volume... ")
+	d.Print(i18n.T("Mounting volume... "))
 
 	quit := progress(d.WOut)
 	volumeObj := api.Volume{Path: volumeMap}
@@ -219,8 +220,8 @@ func (d *DryccCmd) VolumesMount(appID string, name string, volumeVars []string) 
 		return err
 	}
 
-	d.Print("done\n")
-	d.Print("The pods should be restart, please check the pods up or not.\n")
+	d.Print(i18n.T("done\n"))
+	d.Print(i18n.T("The pods should be restart, please check the pods up or not.\n"))
 
 	return nil
 }
@@ -237,7 +238,7 @@ func (d *DryccCmd) VolumesUnmount(appID string, name string, volumeVars []string
 		valuesMap[volumeVar] = nil
 	}
 
-	d.Print("Unmounting volume... ")
+	d.Print(i18n.T("Unmounting volume... "))
 
 	quit := progress(d.WOut)
 	volumeObj := api.Volume{Path: valuesMap}
@@ -248,8 +249,8 @@ func (d *DryccCmd) VolumesUnmount(appID string, name string, volumeVars []string
 		return err
 	}
 
-	d.Print("done\n")
-	d.Print("The pods should be restart, please check the pods up or not.\n")
+	d.Print(i18n.T("done\n"))
+	d.Print(i18n.T("The pods should be restart, please check the pods up or not.\n"))
 
 	return nil
 }
@@ -262,7 +263,7 @@ func parseVolume(volumeVars []string) (map[string]any, error) {
 			captures := regex.FindStringSubmatch(volume)
 			volumeMap[captures[1]] = captures[2]
 		} else {
-			return nil, fmt.Errorf("'%s' does not match the pattern 'key=var', ex: MODE=test", volume)
+			return nil, fmt.Errorf(i18n.T("'%s' does not match the pattern 'key=var', ex: MODE=test"), volume)
 		}
 	}
 
@@ -271,7 +272,7 @@ func parseVolume(volumeVars []string) (map[string]any, error) {
 
 // printVolumes format volume data
 func printVolumes(d *DryccCmd, volumes api.Volumes) {
-	table := d.getDefaultFormatTable([]string{"NAME", "TYPE", "PTYPE", "PATH", "SIZE"})
+	table := d.getDefaultFormatTable([]string{i18n.T("NAME"), i18n.T("TYPE"), i18n.T("PTYPE"), i18n.T("PATH"), i18n.T("SIZE")})
 	for _, volume := range volumes {
 		if len(volume.Path) > 0 {
 			for _, key := range *sortKeys(volume.Path) {

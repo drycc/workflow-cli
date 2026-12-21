@@ -12,6 +12,7 @@ import (
 
 	drycc "github.com/drycc/controller-sdk-go"
 	"github.com/drycc/controller-sdk-go/api"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 	"github.com/olekukonko/tablewriter"
 	"github.com/olekukonko/tablewriter/pkg/twwarp"
 	"github.com/olekukonko/tablewriter/renderer"
@@ -70,10 +71,10 @@ func limitCount(objs, total int) string {
 func (d *DryccCmd) checkAPICompatibility(c *drycc.Client, err error) error {
 	if err == drycc.ErrAPIMismatch {
 		if !d.Warned {
-			d.PrintErrf(`!    WARNING: Client and server API versions do not match. Please consider upgrading.
+			d.PrintErrf(i18n.T(`!    WARNING: Client and server API versions do not match. Please consider upgrading.
 !    Client version: %s
 !    Server version: %s
-`, drycc.APIVersion, c.ControllerAPIVersion)
+`), drycc.APIVersion, c.ControllerAPIVersion)
 			d.Warned = true
 		}
 
@@ -252,7 +253,7 @@ func sortPtypes(ptypes []string) []string {
 
 func safeGetString(data string) string {
 	if data == "" {
-		return "<none>"
+		return i18n.T("<none>")
 	}
 	return data
 }

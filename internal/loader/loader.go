@@ -2,11 +2,16 @@
 package loader
 
 import (
-	"fmt"
+	"errors"
 
 	"github.com/drycc/workflow-cli/pkg/git"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 	"github.com/drycc/workflow-cli/pkg/settings"
 )
+
+func workspaceRequiredError() error {
+	return errors.New(i18n.T("no workspace specified, set a default workspace with 'drycc workspaces switch'"))
+}
 
 // LoadAppSettings loads settings file, validates workspace, and looks up the app name
 func LoadAppSettings(cf string, appID string) (string, *settings.Settings, error) {
@@ -16,7 +21,7 @@ func LoadAppSettings(cf string, appID string) (string, *settings.Settings, error
 	}
 
 	if s.Workspace == "" {
-		return "", nil, fmt.Errorf("no workspace specified, set a default workspace with 'drycc workspaces switch'")
+		return "", nil, workspaceRequiredError()
 	}
 
 	if appID == "" {
@@ -38,7 +43,7 @@ func LoadWorkspace(cf string) (string, *settings.Settings, error) {
 	}
 
 	if s.Workspace == "" {
-		return "", nil, fmt.Errorf("no workspace specified, set a default workspace with 'drycc workspaces switch'")
+		return "", nil, workspaceRequiredError()
 	}
 
 	return s.Workspace, s, nil

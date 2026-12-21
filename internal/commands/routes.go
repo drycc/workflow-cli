@@ -2,6 +2,7 @@ package commands
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -9,6 +10,7 @@ import (
 	"github.com/drycc/controller-sdk-go/routes"
 	"github.com/drycc/workflow-cli/internal/loader"
 	"github.com/drycc/workflow-cli/pkg/coder"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 // RoutesList lists routes for the app
@@ -26,9 +28,9 @@ func (d *DryccCmd) RoutesList(appID string, results int) error {
 		return err
 	}
 	if count == 0 {
-		d.Println(fmt.Sprintf("No routes found in %s app.", appID))
+		d.Println(fmt.Sprintf(i18n.T("No routes found in %s app."), appID))
 	} else {
-		table := d.getDefaultFormatTable([]string{"NAME", "KIND", "GATEWAYS", "SERVICES"})
+		table := d.getDefaultFormatTable([]string{i18n.T("NAME"), i18n.T("KIND"), i18n.T("GATEWAYS"), i18n.T("SERVICES")})
 		for _, route := range routes {
 			var services []string
 			for _, rule := range route.Rules {
@@ -97,16 +99,16 @@ func (d *DryccCmd) RoutesApply(appID, filePath string) error {
 	c := &coder.RouteCoder{}
 	if err := c.Decode(tomlData); err != nil {
 		if strings.Contains(err.Error(), "rules") {
-			return fmt.Errorf("invalid route configuration: %w\n(hint: rules must be a list, did you forget the [[rules]] header?)", err)
+			return fmt.Errorf(i18n.T("invalid route configuration: %w\n(hint: rules must be a list, did you forget the [[rules]] header?)"), err)
 		}
-		return fmt.Errorf("invalid route configuration: %w", err)
+		return fmt.Errorf(i18n.T("invalid route configuration: %w"), err)
 	}
 	if c.Request.Name == "" {
-		return fmt.Errorf("invalid route configuration: missing name")
+		return errors.New(i18n.T("invalid route configuration: missing name"))
 	}
 	req := c.Request
 
-	d.Printf("Applying route %s to %s... ", req.Name, appID)
+	d.Printf(i18n.T("Applying route %s to %s... "), req.Name, appID)
 
 	quit := progress(d.WOut)
 	_, err = routes.Apply(s.Client, appID, req)
@@ -116,7 +118,7 @@ func (d *DryccCmd) RoutesApply(appID, filePath string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -126,7 +128,7 @@ func (d *DryccCmd) RoutesRemove(appID, name string) error {
 	if err != nil {
 		return err
 	}
-	d.Printf("Removing route %s from %s... ", name, appID)
+	d.Printf(i18n.T("Removing route %s from %s... "), name, appID)
 
 	quit := progress(d.WOut)
 	err = routes.Delete(s.Client, appID, name)
@@ -136,6 +138,6 @@ func (d *DryccCmd) RoutesRemove(appID, name string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }

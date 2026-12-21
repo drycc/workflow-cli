@@ -3,6 +3,8 @@ package ssh
 import (
 	"fmt"
 	"regexp"
+
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 var pubKeyRegex = regexp.MustCompile("^(ssh-rsa|ssh-dss|ssh-ed25519|ecdsa-[^ ]+) ([^ ]+) ?(.*)")
@@ -20,7 +22,7 @@ type ErrInvalidPubKey struct {
 
 // Error is the error interface implementation
 func (e ErrInvalidPubKey) Error() string {
-	return fmt.Sprintf("invalid SSH public key %s", string(e.pubKey))
+	return fmt.Sprintf(i18n.T("invalid SSH public key %s"), string(e.pubKey))
 }
 
 // ErrUnknownPubKeyID is the error returned when an SSH public key is not the expected format
@@ -29,7 +31,7 @@ type ErrUnknownPubKeyID struct {
 }
 
 func (e ErrUnknownPubKeyID) Error() string {
-	return fmt.Sprintf("unknown SSH public key ID for %s", string(e.pubKey))
+	return fmt.Sprintf(i18n.T("unknown SSH public key ID for %s"), string(e.pubKey))
 }
 
 // ParsePubKey parses a byte slice representation of an SSH Public Key into an

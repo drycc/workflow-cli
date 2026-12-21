@@ -9,6 +9,7 @@ import (
 	"github.com/drycc/controller-sdk-go/certs"
 	dtime "github.com/drycc/controller-sdk-go/pkg/time"
 	"github.com/drycc/workflow-cli/internal/loader"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 const dateFormat = "2 Jan 2006"
@@ -30,9 +31,9 @@ func (d *DryccCmd) CertsList(appID string, results int) error {
 	}
 
 	if len(certList) == 0 {
-		d.Println("No certs")
+		d.Println(i18n.T("No certs"))
 	} else {
-		table := d.getDefaultFormatTable([]string{"NAME", "COMMON-NAME", "EXPIRES", "SAN", "DOMAINS"})
+		table := d.getDefaultFormatTable([]string{i18n.T("NAME"), i18n.T("COMMON-NAME"), i18n.T("EXPIRES"), i18n.T("SAN"), i18n.T("DOMAINS")})
 		for _, cert := range certList {
 			expires := safeGetString("")
 			if cert.Expires.Time != nil {
@@ -60,7 +61,7 @@ func (d *DryccCmd) CertAdd(appID string, cert string, key string, name string) e
 		return err
 	}
 
-	d.Print("Adding SSL endpoint... ")
+	d.Print(i18n.T("Adding SSL endpoint... "))
 	quit := progress(d.WOut)
 	err = d.doCertAdd(s.Client, appID, cert, key, name)
 	quit <- true
@@ -70,7 +71,7 @@ func (d *DryccCmd) CertAdd(appID string, cert string, key string, name string) e
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -96,7 +97,7 @@ func (d *DryccCmd) CertRemove(appID string, name string) error {
 		return err
 	}
 
-	d.Printf("Removing %s... ", name)
+	d.Printf(i18n.T("Removing %s... "), name)
 	quit := progress(d.WOut)
 
 	err = certs.Delete(s.Client, appID, name)
@@ -106,7 +107,7 @@ func (d *DryccCmd) CertRemove(appID string, name string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -122,18 +123,18 @@ func (d *DryccCmd) CertInfo(appID string, name string) error {
 	}
 
 	table := d.getDefaultFormatTable([]string{})
-	table.Append([]string{"Name:", safeGetString(cert.Name)})
-	table.Append([]string{"Common Name(s):", safeGetString(cert.CommonName)})
-	table.Append([]string{"Expires At:", safeGetTime(cert.Expires, dateFormat)})
-	table.Append([]string{"Starts At:", safeGetTime(cert.Starts, dateFormat)})
-	table.Append([]string{"Fingerprint:", safeGetString(cert.Fingerprint)})
-	table.Append([]string{"Subject Alt Name:", safeGetString(strings.Join(cert.SubjectAltName[:], ","))})
-	table.Append([]string{"Issuer:", safeGetString(cert.Issuer)})
-	table.Append([]string{"Subject:", safeGetString(cert.Subject)})
+	table.Append([]string{i18n.T("Name:"), safeGetString(cert.Name)})
+	table.Append([]string{i18n.T("Common Name(s):"), safeGetString(cert.CommonName)})
+	table.Append([]string{i18n.T("Expires At:"), safeGetTime(cert.Expires, dateFormat)})
+	table.Append([]string{i18n.T("Starts At:"), safeGetTime(cert.Starts, dateFormat)})
+	table.Append([]string{i18n.T("Fingerprint:"), safeGetString(cert.Fingerprint)})
+	table.Append([]string{i18n.T("Subject Alt Name:"), safeGetString(strings.Join(cert.SubjectAltName[:], ","))})
+	table.Append([]string{i18n.T("Issuer:"), safeGetString(cert.Issuer)})
+	table.Append([]string{i18n.T("Subject:"), safeGetString(cert.Subject)})
 	table.Append([]string{""})
-	table.Append([]string{"Connected Domains:", safeGetString(strings.Join(cert.Domains[:], ","))})
-	table.Append([]string{"Created:", d.formatTime(cert.Created)})
-	table.Append([]string{"Updated:", d.formatTime(cert.Updated)})
+	table.Append([]string{i18n.T("Connected Domains:"), safeGetString(strings.Join(cert.Domains[:], ","))})
+	table.Append([]string{i18n.T("Created:"), d.formatTime(cert.Created)})
+	table.Append([]string{i18n.T("Updated:"), d.formatTime(cert.Updated)})
 	table.Render()
 	return nil
 }
@@ -145,14 +146,14 @@ func (d *DryccCmd) CertAttach(appID string, name, domain string) error {
 		return err
 	}
 
-	d.Printf("Attaching certificate %s to domain %s... ", name, domain)
+	d.Printf(i18n.T("Attaching certificate %s to domain %s... "), name, domain)
 	quit := progress(d.WOut)
 
 	err = certs.Attach(s.Client, appID, name, domain)
 	quit <- true
 	<-quit
 	if d.checkAPICompatibility(s.Client, err) == nil {
-		d.Println("done")
+		d.Println(i18n.T("done"))
 	}
 
 	return err
@@ -165,7 +166,7 @@ func (d *DryccCmd) CertDetach(appID, name, domain string) error {
 		return err
 	}
 
-	d.Printf("Detaching certificate %s from domain %s... ", name, domain)
+	d.Printf(i18n.T("Detaching certificate %s from domain %s... "), name, domain)
 	quit := progress(d.WOut)
 
 	err = certs.Detach(s.Client, appID, name, domain)
@@ -175,7 +176,7 @@ func (d *DryccCmd) CertDetach(appID, name, domain string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 

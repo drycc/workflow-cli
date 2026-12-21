@@ -8,13 +8,31 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
+
+// localizedError renders its message in the current locale when printed.
+// Translation happens on Error() so no locale is loaded at package init.
+type localizedError string
+
+func (e localizedError) Error() string {
+	// The literals are duplicated so go-xgettext can extract them.
+	switch string(e) {
+	case "could not find remote matching app in 'git remote -v'":
+		return i18n.T("could not find remote matching app in 'git remote -v'")
+	case "invalid output in 'git remote -v'":
+		return i18n.T("invalid output in 'git remote -v'")
+	default:
+		return string(e)
+	}
+}
 
 var (
 	// ErrRemoteNotFound is returned when the remote cannot be found in git
-	ErrRemoteNotFound = errors.New("could not find remote matching app in 'git remote -v'")
+	ErrRemoteNotFound = localizedError("could not find remote matching app in 'git remote -v'")
 	// ErrInvalidRepositoryList is an error returned if git returns unparsible output
-	ErrInvalidRepositoryList = errors.New("invalid output in 'git remote -v'")
+	ErrInvalidRepositoryList = localizedError("invalid output in 'git remote -v'")
 )
 
 // Cmd is a method the exeutes the given git command and returns the output or the error.
@@ -37,7 +55,7 @@ func DefaultCmd(cmd []string) (string, error) {
 }
 
 func gitError(err *exec.ExitError, cmd []string) error {
-	msg := fmt.Sprintf("Error when running 'git %s'\n", strings.Join(cmd, " "))
+	msg := fmt.Sprintf(i18n.T("Error when running 'git %s'\n"), strings.Join(cmd, " "))
 	out := string(err.Stderr)
 	if out != "" {
 		msg += strings.TrimSpace(out)

@@ -1,6 +1,7 @@
 package commands
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -25,13 +26,13 @@ func (d *DryccCmd) BuildsInfo(appID string, version int) error {
 		return err
 	}
 	table := d.getDefaultFormatTable([]string{})
-	table.Append([]string{"App:", build.App})
-	table.Append([]string{"Sha:", build.Sha})
-	table.Append([]string{"UUID:", build.UUID})
-	table.Append([]string{"Image:", build.Image})
-	table.Append([]string{"Stack:", build.Stack})
-	table.Append([]string{"Created:", build.Created})
-	table.Append([]string{"Updated:", build.Updated})
+	table.Append([]string{i18n.T("App:"), build.App})
+	table.Append([]string{i18n.T("Sha:"), build.Sha})
+	table.Append([]string{i18n.T("UUID:"), build.UUID})
+	table.Append([]string{i18n.T("Image:"), build.Image})
+	table.Append([]string{i18n.T("Stack:"), build.Stack})
+	table.Append([]string{i18n.T("Created:"), build.Created})
+	table.Append([]string{i18n.T("Updated:"), build.Updated})
 	table.Render()
 
 	return nil
@@ -72,7 +73,7 @@ func (d *DryccCmd) BuildsCreate(appID, image, stack, procfile, dryccpath, confir
 	if err != nil {
 		return err
 	}
-	d.Print("Creating build... ")
+	d.Print(i18n.T("Creating build... "))
 	quit := progress(d.WOut)
 	_, err = builds.New(s.Client, appID, image, stack, procfileMap, dryccfileMap)
 	quit <- true
@@ -81,7 +82,7 @@ func (d *DryccCmd) BuildsCreate(appID, image, stack, procfile, dryccpath, confir
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 
 	return nil
 }
@@ -106,18 +107,18 @@ func (d *DryccCmd) BuildsFetch(appID string, version int, procfile, dryccpath, c
 	if len(build.Procfile) != 0 {
 		err := writeProcfileToPath(d, procfile, build.Procfile, save)
 		if err != nil {
-			return fmt.Errorf("failed to write Procfile: %w", err)
+			return fmt.Errorf(i18n.T("failed to write Procfile: %w"), err)
 		}
 	}
 
 	if len(build.Dryccfile) != 0 {
 		err := writeDryccfileToPath(d, dryccpath, build.Dryccfile, save)
 		if err != nil {
-			return fmt.Errorf("failed to write Dryccfile: %w", err)
+			return fmt.Errorf(i18n.T("failed to write Dryccfile: %w"), err)
 		}
 	}
 	if save {
-		d.Println("done")
+		d.Println(i18n.T("done"))
 	}
 	return nil
 }
@@ -128,7 +129,7 @@ func writeProcfileToPath(d *DryccCmd, procfile string, Procinfo map[string]strin
 		err := os.WriteFile(procfile, []byte(d.toYamlString(Procinfo, 2)), 0o664)
 		return err
 	}
-	d.Println("---\n# Source:", procfile)
+	d.Println(i18n.T("---\n# Source:"), procfile)
 	d.Println(d.toYamlString(Procinfo, 2))
 	return nil
 }
@@ -140,7 +141,7 @@ func writeDryccfileToPath(d *DryccCmd, dryccpath string, dryccfile map[string]an
 		os.ReadDir(dryccpath)
 		err := os.MkdirAll(dryccpath, os.ModePerm)
 		if err != nil {
-			return fmt.Errorf("failed to create directory: %w", err)
+			return fmt.Errorf(i18n.T("failed to create directory: %w"), err)
 		}
 	}
 
@@ -150,7 +151,7 @@ func writeDryccfileToPath(d *DryccCmd, dryccpath string, dryccfile map[string]an
 		if save {
 			err := os.MkdirAll(configDir, os.ModePerm)
 			if err != nil {
-				return fmt.Errorf("failed to create config directory: %w", err)
+				return fmt.Errorf(i18n.T("failed to create config directory: %w"), err)
 			}
 		}
 
@@ -165,10 +166,10 @@ func writeDryccfileToPath(d *DryccCmd, dryccpath string, dryccfile map[string]an
 			if save {
 				err := os.WriteFile(envFilePath, []byte(content), 0o664)
 				if err != nil {
-					return fmt.Errorf("failed to write env file: %w", err)
+					return fmt.Errorf(i18n.T("failed to write env file: %w"), err)
 				}
 			} else {
-				d.Println("---\n# Source:", envFilePath)
+				d.Println(i18n.T("---\n# Source:"), envFilePath)
 				d.Println(content)
 			}
 		}
@@ -180,15 +181,15 @@ func writeDryccfileToPath(d *DryccCmd, dryccpath string, dryccfile map[string]an
 			filePath := filepath.Join(dryccpath, fileName)
 			tomlContent, err := coder.MarshalTOML(pipelineConfig)
 			if err != nil {
-				return fmt.Errorf("failed to marshal pipeline config: %w", err)
+				return fmt.Errorf(i18n.T("failed to marshal pipeline config: %w"), err)
 			}
 			if save {
 				err := os.WriteFile(filePath, tomlContent, 0o664)
 				if err != nil {
-					return fmt.Errorf("failed to write pipeline file: %w", err)
+					return fmt.Errorf(i18n.T("failed to write pipeline file: %w"), err)
 				}
 			} else {
-				d.Println("---\n# Source:", filePath)
+				d.Println(i18n.T("---\n# Source:"), filePath)
 				d.Println(string(tomlContent))
 			}
 		}
@@ -209,15 +210,15 @@ func buildConfirmAction(c *drycc.Client, appID string, procfileMap map[string]st
 
 	if ((len(build.Procfile) != 0 && len(procfileMap) == 0) || (len(build.Dryccfile) != 0 && len(dryccfileMap) == 0)) && (confirm == "" || confirm != "yes") {
 		// hint
-		fmt.Printf(` !    WARNING: Potentially Build Create Action
+		fmt.Print(i18n.T(` !    WARNING: Potentially Build Create Action
  !    The Procfile or drycc file is empty, not last time
  !    To proceed, type "yes" !
 
-> `)
+> `))
 
 		fmt.Scanln(&confirm)
 		if confirm != "yes" {
-			return fmt.Errorf("cancel the build create action")
+			return errors.New(i18n.T("cancel the build create action"))
 		}
 	}
 	return nil
@@ -226,14 +227,13 @@ func buildConfirmAction(c *drycc.Client, appID string, procfileMap map[string]st
 func buildFetchConfirmAction(confirm, procfile, dryccpath string, save bool) error {
 	if save && (confirm == "" || confirm != "yes") {
 		// hint
-		msg := fmt.Sprintf(" !    WARNING: Potentially Build Fetch Action\n"+
-			" !    This operation will overwrite the current \x1b[1m%s\x1b[0m or \x1b[1m%s\x1b[0m locally\n"+
-			" !    To proceed, type \"yes\" !\n\n> ", procfile, dryccpath)
+		highlight := func(value string) string { return "\x1b[1m" + value + "\x1b[0m" }
+		msg := fmt.Sprintf(i18n.T(" !    WARNING: Potentially Build Fetch Action\n !    This operation will overwrite the current %s or %s locally\n !    To proceed, type \"yes\" !\n\n> "), highlight(procfile), highlight(dryccpath))
 
 		fmt.Print(msg)
 		fmt.Scanln(&confirm)
 		if confirm != "yes" {
-			return fmt.Errorf("cancel the build fetch action")
+			return errors.New(i18n.T("cancel the build fetch action"))
 		}
 	}
 	return nil

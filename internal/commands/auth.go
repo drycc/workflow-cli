@@ -48,8 +48,8 @@ func (d *DryccCmd) Login(controller string, sslVerify bool, caCert string) error
 	if err != nil {
 		return err
 	}
-	d.Printf("Logged in as %s\n", token.Username)
-	d.Printf("Configuration file written to %s\n", filename)
+	d.Printf(i18n.T("Logged in as %s\n"), token.Username)
+	d.Printf(i18n.T("Configuration file written to %s\n"), filename)
 	return nil
 }
 
@@ -72,7 +72,7 @@ func (d *DryccCmd) Logout() error {
 		return err
 	}
 
-	d.Println("Logged out")
+	d.Println(i18n.T("Logged out"))
 	return nil
 }
 
@@ -92,9 +92,9 @@ func (d *DryccCmd) Whoami(all bool) error {
 		d.Println(user)
 	} else {
 		if s.Workspace != "" {
-			d.Printf("You are %s at %s, workspace %s\n", s.Username, s.Client.ControllerURL.String(), s.Workspace)
+			d.Printf(i18n.T("You are %s at %s, workspace %s\n"), s.Username, s.Client.ControllerURL.String(), s.Workspace)
 		} else {
-			d.Printf("You are %s at %s\n", s.Username, s.Client.ControllerURL.String())
+			d.Printf(i18n.T("You are %s at %s\n"), s.Username, s.Client.ControllerURL.String())
 		}
 	}
 	return nil

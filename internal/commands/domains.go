@@ -5,6 +5,7 @@ import (
 
 	"github.com/drycc/controller-sdk-go/domains"
 	"github.com/drycc/workflow-cli/internal/loader"
+	"github.com/drycc/workflow-cli/pkg/i18n"
 )
 
 // DomainsList lists domains registered with an app.
@@ -23,7 +24,7 @@ func (d *DryccCmd) DomainsList(appID string, results int) error {
 		return err
 	}
 	if count > 0 {
-		table := d.getDefaultFormatTable([]string{"APP", "PTYPE", "CREATED", "UPDATED", "DOMAIN"})
+		table := d.getDefaultFormatTable([]string{i18n.T("APP"), i18n.T("PTYPE"), i18n.T("CREATED"), i18n.T("UPDATED"), i18n.T("DOMAIN")})
 		for _, domain := range domains {
 			table.Append([]string{
 				domain.App,
@@ -35,7 +36,7 @@ func (d *DryccCmd) DomainsList(appID string, results int) error {
 		}
 		table.Render()
 	} else {
-		d.Println(fmt.Sprintf("No domains found in %s app.", appID))
+		d.Println(fmt.Sprintf(i18n.T("No domains found in %s app."), appID))
 	}
 	return nil
 }
@@ -47,7 +48,7 @@ func (d *DryccCmd) DomainsAdd(appID, domain, ptype string) error {
 		return err
 	}
 
-	d.Printf("Adding %s to %s... ", domain, appID)
+	d.Printf(i18n.T("Adding %s to %s... "), domain, appID)
 
 	quit := progress(d.WOut)
 	_, err = domains.New(s.Client, appID, domain, ptype)
@@ -57,7 +58,7 @@ func (d *DryccCmd) DomainsAdd(appID, domain, ptype string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
 
@@ -68,7 +69,7 @@ func (d *DryccCmd) DomainsRemove(appID, domain string) error {
 		return err
 	}
 
-	d.Printf("Removing %s from %s... ", domain, appID)
+	d.Printf(i18n.T("Removing %s from %s... "), domain, appID)
 
 	quit := progress(d.WOut)
 	err = domains.Delete(s.Client, appID, domain)
@@ -78,6 +79,6 @@ func (d *DryccCmd) DomainsRemove(appID, domain string) error {
 		return err
 	}
 
-	d.Println("done")
+	d.Println(i18n.T("done"))
 	return nil
 }
