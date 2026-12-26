@@ -6,7 +6,7 @@ require (
 	github.com/BurntSushi/toml v1.6.0
 	github.com/chai2010/gettext-go v1.0.3
 	github.com/containerd/console v1.0.5
-	github.com/drycc/controller-sdk-go v0.0.0-20261221085745-aea9181b0095
+	github.com/drycc/controller-sdk-go v0.0.0-20261226055457-8fcf7b0e935f
 	github.com/drycc/pkg v0.0.0-20261119022624-5732d8e5557b
 	github.com/minio/selfupdate v0.6.0
 	github.com/olekukonko/tablewriter v1.1.5

@@ -12,7 +12,7 @@ import (
 	"github.com/minio/selfupdate"
 )
 
-const workflowCliURL = "https://www.drycc.cc/workflow-cli.txt"
+const workflowCliURL = "https://www.drycc.dev/workflow-cli.txt"
 
 func (d *DryccCmd) latestVersion() (string, string, error) {
 	quit := progress(d.WOut)

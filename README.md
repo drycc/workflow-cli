@@ -1,13 +1,13 @@
 # Drycc Client
 
-[![Build Status](https://woodpecker.drycc.cc/api/badges/drycc/workflow-cli/status.svg)](https://woodpecker.drycc.cc/drycc/workflow-cli)
+[![Build Status](https://woodpecker.drycc.dev/api/badges/drycc/workflow-cli/status.svg)](https://woodpecker.drycc.dev/drycc/workflow-cli)
 [![Go Report Card](https://goreportcard.com/badge/github.com/drycc/workflow-cli)](https://goreportcard.com/report/github.com/drycc/workflow-cli)
 [![codebeat badge](https://codebeat.co/badges/b609cb7f-7b42-4214-8787-09298f553176)](https://codebeat.co/projects/github-com-drycc-workflow-cli-main)
 [![codecov](https://codecov.io/gh/drycc/workflow-cli/branch/main/graph/badge.svg)](https://codecov.io/gh/drycc/workflow-cli)
 
 Download Links: https://github.com/drycc/workflow-cli/releases
 
-`drycc` is a command line utility used to interact with the [Drycc](http://drycc.cc) open source PaaS.
+`drycc` is a command line utility used to interact with the [Drycc](http://drycc.dev) open source PaaS.
 
 Please add any [issues](https://github.com/drycc/workflow-cli/issues) you find with this software to the [Drycc Workflow CLI Project](https://github.com/drycc/workflow-cli).
 

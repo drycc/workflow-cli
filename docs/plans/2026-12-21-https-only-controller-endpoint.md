@@ -165,7 +165,7 @@ Ensure no `replace` remains.
 - [ ] **Step 3: Full verification**
 
 Run: `go vet ./... && go test ./...` in both repos; build binary and test on `root@server-7-8`:
-- `drycc login https://drycc.192.168.254.0.ip.drycc.cc --ssl-verify=false`
+- `drycc login https://drycc.192.168.254.0.ip.drycc.dev --ssl-verify=false`
 - scheme-less login
 - `--ca-cert` with downloaded `drycc-tls` cert
 - old `http://` profile upgraded with warning.

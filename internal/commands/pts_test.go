@@ -202,7 +202,7 @@ func TestPtsDescribe(t *testing.T) {
             "previous": null,
             "results": [{
                 "container": "web",
-                "image": "registry.drycc.cc/base/base",
+                "image": "registry.drycc.dev/base/base",
                 "command": ["bash", "-c"],
                 "args": ["sleep", "3600s"],
                 "readiness_probe": {

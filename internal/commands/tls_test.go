@@ -33,7 +33,7 @@ func TestTLSInfo(t *testing.T) {
 	"certs_auto_enabled": true,
 	"issuer": {
 		"server": "https://acme.zerossl.com/v2/DV90",
-		"email": "drycc@drycc.cc",
+		"email": "drycc@drycc.dev",
 		"key_id": "AA",
 		"key_secret": "BB"
 	},
@@ -47,7 +47,7 @@ func TestTLSInfo(t *testing.T) {
 CertsAuto:        true                                    
 HTTPSEnforced:    true                                    
 Issuer:                                                   
-                  Email:                                  drycc@drycc.cc                      
+                  Email:                                  drycc@drycc.dev` + `                     ` + `
                   Server:                                 https://acme.zerossl.com/v2/DV90    
 Events:                                                   
                   Name:                                   foo                                 
@@ -135,7 +135,7 @@ func TestTLSAutoIssuer(t *testing.T) {
 	server.Mux.HandleFunc("/v2/apps/numenor/tls/", func(w http.ResponseWriter, _ *http.Request) {
 		testutil.SetHeaders(w)
 		issuer := api.Issuer{
-			Email:     "drycc@drycc.cc",
+			Email:     "drycc@drycc.dev",
 			Server:    "https://acme.zerossl.com/v2/DV90",
 			KeyID:     "keyID",
 			KeySecret: "keySecret",
@@ -160,7 +160,7 @@ func TestTLSAutoIssuer(t *testing.T) {
 }`)
 	})
 
-	err = cmdr.TLSAutoIssuer("numenor", "drycc@drycc.cc", "https://acme.zerossl.com/v2/DV90", "keyID", "keySecret")
+	err = cmdr.TLSAutoIssuer("numenor", "drycc@drycc.dev", "https://acme.zerossl.com/v2/DV90", "keyID", "keySecret")
 	assert.NoError(t, err)
 	assert.Equal(t, testutil.StripProgress(b.String()), "Adding issuer requests for numenor... done\n", "output")
 }

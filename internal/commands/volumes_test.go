@@ -104,7 +104,7 @@ func TestVolumesInfo(t *testing.T) {
 	"type": "nfs",
 	"parameters": {
 		"nfs": {
-			"server": "nfs.drycc.cc",
+			"server": "nfs.drycc.dev",
 			"path": "/mnt",
 			"read_only": true
 		}
@@ -127,7 +127,7 @@ Parameters:
                [nfs]
                path = "/mnt"
                read_only = true
-               server = "nfs.drycc.cc"
+               server = "nfs.drycc.dev"
 
 Created:       2020-08-26T00:00:00UTC
 Updated:       2020-08-26T00:00:00UTC
